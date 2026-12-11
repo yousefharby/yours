@@ -6,7 +6,7 @@
    ===================================================================== */
 (function (global) {
   'use strict';
-  var D = global.SedraData;
+  var D = global.YoursData;
 
   var DICT = {
     /* ---- localization pass: every string the English audit found ---- */

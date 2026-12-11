@@ -1454,12 +1454,12 @@
           <form class="settings-card" id="storeSettingsForm">
             <h3>🏪 بيانات المتجر</h3>
             <div class="setting-row"><label class="setting-label" for="settingName">اسم المتجر</label><input type="text" class="setting-input" id="settingName"></div>
-            <div class="setting-row"><label class="setting-label" for="settingWA">رقم واتساب (اللي بيوصله استفسارات العملاء)</label><input type="tel" class="setting-input" id="settingWA" dir="ltr" placeholder="01033035681"></div>
-            <div class="setting-row"><label class="setting-label" for="settingPixel">رقم بيكسل فيسبوك (Meta Pixel ID)</label><input type="text" class="setting-input" id="settingPixel" dir="ltr" placeholder="1152563063529555"><small class="hint">سيبه فاضي عشان يستخدم الرقم الافتراضي، أو اكتب كلمة <b>off</b> عشان توقف التتبع تماماً. الأدمن نفسه مش بيتسجل في البيكسل أبداً.</small></div>
+            <div class="setting-row"><label class="setting-label" for="settingWA">رقم واتساب (اللي بيوصله استفسارات العملاء)</label><input type="tel" class="setting-input" id="settingWA" dir="ltr" placeholder="01026212478"></div>
+            <div class="setting-row"><label class="setting-label" for="settingPixel">رقم بيكسل فيسبوك (Meta Pixel ID)</label><input type="text" class="setting-input" id="settingPixel" dir="ltr" placeholder="مثلاً 123456789012345"><small class="hint">حطي رقم البيكسل بتاع YOURS من مدير الأحداث (Events Manager). لو سبتيه فاضي هيستخدم الرقم المكتوب في الكود لو موجود، ولو كتبتي <b>off</b> التتبع يقف تماماً. صفحة الأدمن نفسها مش بتتسجل في البيكسل.</small></div>
             <label class="switch-row"><input type="checkbox" id="settingTransfer"> <span>إظهار "تحويل إلكتروني" كطريقة دفع (لو مقفول: الدفع عند الاستلام بس)</span></label>
             <div class="setting-row"><label class="setting-label" for="settingInstapay">لينك إنستاباي</label><input type="text" class="setting-input" id="settingInstapay" dir="ltr" placeholder="https://ipn.eg/S/..."></div>
-            <div class="setting-row"><label class="setting-label" for="settingInstapayHandle">حساب إنستاباي</label><input type="text" class="setting-input" id="settingInstapayHandle" dir="ltr" placeholder="hasnaaa@instapay"></div>
-            <div class="setting-row"><label class="setting-label" for="settingWallet">رقم فودافون كاش / المحفظة</label><input type="text" class="setting-input" id="settingWallet" dir="ltr" placeholder="01146164155"></div>
+            <div class="setting-row"><label class="setting-label" for="settingInstapayHandle">حساب إنستاباي</label><input type="text" class="setting-input" id="settingInstapayHandle" dir="ltr" placeholder="monagalal8811@instapay"></div>
+            <div class="setting-row"><label class="setting-label" for="settingWallet">رقم فودافون كاش / المحفظة</label><input type="text" class="setting-input" id="settingWallet" dir="ltr" placeholder="01XXXXXXXXX"></div>
             <div class="setting-row"><label class="setting-label" for="settingShipCo">شركة الشحن (اختياري)</label><input type="text" class="setting-input" id="settingShipCo"></div>
             <button class="save-settings-btn" type="submit">💾 حفظ بيانات المتجر</button>
           </form>
@@ -1538,7 +1538,7 @@
                 <option value="storage">Firebase Storage فقط</option>
                 <option value="firestore">قاعدة البيانات Firestore فقط</option>
               </select>
-              <small class="hint">التلقائي بيجرب Firebase Storage، ولو مش متفعّل على مشروعك بيحفظ الصورة مضغوطة في قاعدة البيانات. لأفضل سرعة، ارفع الصور على الاستضافة واكتب مسارها (مثلاً images/masnad/5/main.jpg).</small>
+              <small class="hint">التلقائي بيجرب Firebase Storage، ولو مش متفعّل على مشروعك بيحفظ الصورة مضغوطة في قاعدة البيانات. لأفضل سرعة، ارفع الصور على الاستضافة واكتب مسارها (مثلاً images/luxury/main.jpg).</small>
             </div>
             <div class="hint" id="imgModeStatus"></div>
           </div>
@@ -1580,16 +1580,16 @@
   <form class="add-modal wide" id="catForm" novalidate>
     <div class="modal-top"><h2 id="catModalTitle">إضافة صنف</h2><button class="x-btn" type="button" data-close-modal aria-label="إغلاق">✕</button></div>
     <div class="form-grid">
-      <div class="add-modal-field span2"><label for="cName">اسم الصنف *</label><input type="text" id="cName" maxlength="80" placeholder="مثال: مصليات بمسند للظهر"></div>
-      <div class="add-modal-field"><label for="cShort">اسم مختصر (للتبويبات)</label><input type="text" id="cShort" maxlength="30" placeholder="مثال: بمسند"></div>
-      <div class="add-modal-field"><label for="cIcon">أيقونة</label><input type="text" id="cIcon" maxlength="8" placeholder="🕌" style="font-size:18px"></div>
-      <div class="add-modal-field span2"><label for="cTagline">جملة بتميز الصنف (بتظهر تحت الاسم)</label><input type="text" id="cTagline" maxlength="90" placeholder="مثال: مسند يريح ظهرك في الجلوس والأذكار"></div>
+      <div class="add-modal-field span2"><label for="cName">اسم الصنف *</label><input type="text" id="cName" maxlength="80" placeholder="مثال: YOURS Repair"></div>
+      <div class="add-modal-field"><label for="cShort">اسم مختصر (للتبويبات)</label><input type="text" id="cShort" maxlength="30" placeholder="مثال: Repair"></div>
+      <div class="add-modal-field"><label for="cIcon">أيقونة</label><input type="text" id="cIcon" maxlength="8" placeholder="✨" style="font-size:18px"></div>
+      <div class="add-modal-field span2"><label for="cTagline">جملة بتميز الصنف (بتظهر تحت الاسم)</label><input type="text" id="cTagline" maxlength="90" placeholder="مثال: ترميم وتغذية للشعر التالف"></div>
       <div class="add-modal-field span2"><label for="cDesc">وصف الصنف</label><textarea id="cDesc" rows="3" maxlength="600"></textarea></div>
-      <div class="add-modal-field"><label for="cBestFor">مناسبة لمين؟ (بتظهر في المقارنة)</label><input type="text" id="cBestFor" maxlength="80" placeholder="مثال: اللي ظهره بيتعب في الجلوس الطويل"></div>
-      <div class="add-modal-field"><label for="cChooser">إحساس العميل (زرار في "مش متأكد أي نوع يناسبك؟")</label><input type="text" id="cChooser" maxlength="60" placeholder="مثال: ظهري بيتعب وأنا قاعد"></div>
+      <div class="add-modal-field"><label for="cBestFor">مناسبة لمين؟ (بتظهر في المقارنة)</label><input type="text" id="cBestFor" maxlength="80" placeholder="مثال: الشعر المصبوغ والتالف"></div>
+      <div class="add-modal-field"><label for="cChooser">إحساس العميل (زرار في "مش متأكد أي نوع يناسبك؟")</label><input type="text" id="cChooser" maxlength="60" placeholder="مثال: شعري بيتقصف ويتكسر"></div>
       <div class="add-modal-field"><label for="cPrice">سعر المجموعة كاملة (جنيه) *</label><input type="number" id="cPrice" min="1" step="1"><small class="hint" id="cPriceWarn" hidden></small></div>
       <div class="add-modal-field"><label for="cOldPrice">السعر قبل الخصم (اختياري)</label><input type="number" id="cOldPrice" min="0" step="1"></div>
-      <div class="add-modal-field"><label for="cBadge">شارة على الكارت</label><input type="text" id="cBadge" maxlength="20" placeholder="مثال: ميموري فوم"></div>
+      <div class="add-modal-field"><label for="cBadge">شارة على الكارت</label><input type="text" id="cBadge" maxlength="20" placeholder="مثال: جديد"></div>
       <div class="add-modal-field span2">
         <label>📦 طريقة البيع</label>
         <label class="switch-row"><input type="checkbox" id="cSetOnly" checked> <span>تتباع كمجموعة كاملة (العميلة بتاخد كل منتجاتها مع بعض بالسعر اللي فوق)</span></label>
@@ -1623,7 +1623,7 @@
         <div class="single-img-thumb" id="cCoverThumb"></div>
         <div class="single-img-tools">
           <label class="btn-ghost file-btn">📤 رفع صورة<input type="file" accept="image/*" id="cCoverFile" hidden></label>
-          <div class="url-add"><input type="text" id="cCoverUrl" dir="ltr" placeholder="أو مسار/رابط: images/categories/masnad.jpg"><button type="button" class="btn-ghost" id="cCoverUrlBtn">استخدام</button></div>
+          <div class="url-add"><input type="text" id="cCoverUrl" dir="ltr" placeholder="أو مسار/رابط: images/categories/luxury.jpg"><button type="button" class="btn-ghost" id="cCoverUrlBtn">استخدام</button></div>
           <button type="button" class="link-btn danger" id="cCoverClear">إزالة الصورة (هيستخدم صورة أول منتج)</button>
           <div class="upload-status" id="cCoverStatus"></div>
         </div>
@@ -1651,7 +1651,7 @@
     <div class="modal-top"><h2 id="prodModalTitle">إضافة منتج</h2><button class="x-btn" type="button" data-close-modal aria-label="إغلاق">✕</button></div>
     <div class="form-grid">
       <div class="add-modal-field"><label for="pCategory">الصنف *</label><select id="pCategory"></select></div>
-      <div class="add-modal-field"><label for="pName">اسم التصميم *</label><input type="text" id="pName" maxlength="90" placeholder="مثال: مسند الكسوة"></div>
+      <div class="add-modal-field"><label for="pName">اسم التصميم *</label><input type="text" id="pName" maxlength="90" placeholder="مثال: شامبو Luxury — 500 مل"></div>
       <div class="add-modal-field"><label for="pColor">اللون / وصف قصير</label><input type="text" id="pColor" maxlength="60" placeholder="مثال: أسود ونقوش ذهبية"></div>
       <label class="switch-row inline"><input type="checkbox" id="pVisible"> <span>ظاهر للعملاء</span></label>
       <div class="add-modal-field span2"><label for="pDesc">وصف المنتج (اختياري — لو فاضي هيظهر وصف الصنف)</label><textarea id="pDesc" rows="2" maxlength="600"></textarea></div>
@@ -1673,7 +1673,7 @@
       <div class="img-list" id="pImages"></div>
       <div class="img-add-row">
         <label class="btn-ghost file-btn">📤 رفع صور (تقدر تختار أكتر من صورة)<input type="file" accept="image/*" id="pFiles" multiple hidden></label>
-        <div class="url-add"><input type="text" id="pUrl" dir="ltr" placeholder="أو مسار/رابط صورة: images/masnad/5/main.jpg"><button type="button" class="btn-ghost" id="pUrlBtn">إضافة</button></div>
+        <div class="url-add"><input type="text" id="pUrl" dir="ltr" placeholder="أو مسار/رابط صورة: images/luxury/main.jpg"><button type="button" class="btn-ghost" id="pUrlBtn">إضافة</button></div>
       </div>
       <div class="upload-status" id="pUploadStatus"></div>
       <div class="hint" id="pRatioHint"></div>
@@ -1740,7 +1740,7 @@
 </div>
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
-<script src="assets/sedra-data.js?v=14"></script>
-<script src="assets/admin.js?v=14"></script>
+<script src="assets/yours-data.js?v=15"></script>
+<script src="assets/admin.js?v=15"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Sedra Store — shared data layer
+   YOURS — shared data layer
    - Firebase config + Telegram config
    - Default catalog (used until the admin publishes the catalog, or if offline)
    - Lightweight Firestore REST client (no heavy SDK on customer pages)
@@ -37,7 +37,10 @@
       address: '٣ شارع محمد الدهان من شمس الدين الذهبي، أرض الجولف، بجوار مسجد حفصة — أقرب محطة مترو: كلية البنات',
       addressEn: '3 Mohamed El-Dahan St., off Shams El-Din El-Zahaby, Ard El-Golf — next to Hafsa Mosque (nearest metro: Kolleyet El-Banat)',
       shipping: 75,
-      shippingCompany: ''
+      shippingCompany: '',
+      // YOURS' own Meta Pixel. Leave empty until the pixel is created in YOURS'
+      // business portfolio; the admin panel setting overrides this.
+      pixelId: ''
     },
     catalogVersion: 3,   // admin applies data updates up to this version
     minLiveVersion: 2    // storefront trusts Firestore from this version
@@ -176,7 +179,7 @@
     },
     deliveryText: 'القاهرة والجيزة: من 1 إلى 3 أيام عمل\nباقي المحافظات: من 3 إلى 5 أيام عمل\nيوم الجمعة إجازة، وأوردرات المحافظات بتطلع يومي السبت والتلات.'
   };
-  var DEFAULT_COVER_RE = /^images\/(product\d+_thumb|masnad\/\d+\/main|memory\/\d+)\.jpg$/;
+  var DEFAULT_COVER_RE = /(?!)/; // no placeholder covers to replace
   // ---- Collection pricing (v2) ----------------------------------------
   // YOURS now sells each line as one complete set, at the set price below.
   // These values are applied over whatever the database holds until the owner
@@ -431,7 +434,7 @@
       shortName: d.shortName || '',
       nameEn: d.nameEn || '', taglineEn: d.taglineEn || '', descriptionEn: d.descriptionEn || '', bestForEn: d.bestForEn || '', chooserEn: d.chooserEn || '',
       usage: d.usage || '', usageEn: d.usageEn || '',
-      icon: d.icon || '🕌',
+      icon: d.icon || '✨',
       tagline: d.tagline || '',
       description: d.description || '',
       bestFor: d.bestFor || '',
@@ -706,6 +709,8 @@
         whatsapp: retiredNumber(normalizeWhatsapp(s.whatsapp)) || CONFIG.defaults.whatsapp,
         shipping: num(s.shipping, CONFIG.defaults.shipping),
         shippingCompany: s.shippingCompany || '',
+        // '' saved in the admin means "off"; nothing saved means the default
+        pixelId: s.pixelId === '' ? 'off' : (s.pixelId || CONFIG.defaults.pixelId || ''),
         // Electronic payment is on unless the owner turns it off in the admin.
         // (paymentV2 marks settings saved after this feature shipped.)
         allowTransfer: s.paymentV2 === true ? s.allowTransfer === true : true,
@@ -803,33 +808,12 @@
             store, 'seed-live');
         });
       }
-      // Very old database (before the 3-category rollout): show its data *plus* the
-      // defaults it is missing, so nothing ever disappears from the storefront.
-      if (num(meta.version, 0) < 2) {
-        var haveCat = {}, haveProd = {};
-        res[1].forEach(function (c) { haveCat[c.id] = 1; });
-        res[2].forEach(function (p) { haveProd[p.id] = 1; });
-        var sameKind = { sponge: /[اإ]سفنج/, masnad: /مسند/, memory: /ميموري/ };
-        SEED_CATEGORIES.forEach(function (c) {
-          if (haveCat[c.id]) return;
-          // the old database may hold the same kind under its own id: don't duplicate it
-          var exists = res[1].some(function (x) {
-            var n = (x.data && x.data.name) || '';
-            return sameKind[c.id] && sameKind[c.id].test(n) && !(c.id === 'sponge' && /مسند|ميموري/.test(n));
-          });
-          if (!exists) res[1].push({ id: c.id, data: c });
-        });
-        SEED_PRODUCTS.forEach(function (p) { if (!haveProd[p.id] && !haveCat[p.categoryId]) res[2].push({ id: p.id, data: p }); });
-      }
       var cats = res[1], prods = res[2];
       if (num(meta.version, 0) < CONFIG.catalogVersion) {
         // admin hasn't applied v3 yet: show the new details right away (in memory only)
         cats = cats.map(function (c) {
           var patch = seedCategoryPatch(c.id, c.data);
           return patch ? { id: c.id, data: Object.assign({}, c.data, patch) } : c;
-        });
-        prods = prods.map(function (p) {
-          return (p.id === 'memory-2' && p.data.name === 'ميموري فوم — أسود فحمي') ? { id: p.id, data: Object.assign({}, p.data, { name: 'ميموري فوم — رمادي', color: 'رمادي' }) } : p;
         });
       }
       return buildCatalog(applyPriceDefaults(cats), applyNameFixes(prods), store, 'live');
@@ -899,7 +883,6 @@
   function categoryById(cat, id) { return cat.categories.filter(function (c) { return c.id === id; })[0] || null; }
   function productById(cat, id) {
     id = String(id || '');
-    if (/^\d+$/.test(id)) id = 'sponge-' + id;          // old links: product.html?id=3
     return cat.products.filter(function (p) { return p.id === id; })[0] || null;
   }
   function productsOf(cat, categoryId, includeHidden) {
@@ -1142,7 +1125,7 @@
     return list;
   }
 
-  global.SedraData = {
+  global.YoursData = {
     CONFIG: CONFIG,
     SEED_CATEGORIES: SEED_CATEGORIES,
     SEED_PRODUCTS: SEED_PRODUCTS,
