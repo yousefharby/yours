@@ -40,7 +40,7 @@
       shippingCompany: '',
       // YOURS' own Meta Pixel. Leave empty until the pixel is created in YOURS'
       // business portfolio; the admin panel setting overrides this.
-      pixelId: ''
+      pixelId: '1189712990681335'
     },
     catalogVersion: 3,   // admin applies data updates up to this version
     minLiveVersion: 2    // storefront trusts Firestore from this version
