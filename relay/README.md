@@ -34,10 +34,7 @@
    | `ALLOWED` | `https://yoursegypt.com,https://www.yoursegypt.com` |
 
 5. انسخ لينك الـ Worker (شكله `https://yours-orders.<حسابك>.workers.dev`)
-   وحطه في `assets/sedra-data.js` مكان `relay`.
-
-لمتجر سدرة: نفس الخطوات بـ Worker تاني اسمه `sedra-orders`، وبتوكن البوت
-وشات سدرة، و `ALLOWED` يبقى `https://sedrastores.com,https://www.sedrastores.com`.
+   وحطه في `assets/yours-data.js` مكان `relay`.
 
 ## قاعدة واحدة من دلوقتي
 

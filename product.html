@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/sedra.css?v=14">
+<link rel="stylesheet" href="assets/yours-store.css?v=15">
 <link rel="stylesheet" href="assets/yours.css?v=14">
 <title>منتجات YOURS للعناية بالشعر</title>
 <meta name="description" content="تفاصيل منتجات YOURS للعناية بالشعر: المقاسات والتركيبة وطريقة الاستخدام، وشحن لكل محافظات مصر والدفع عند الاستلام.">
@@ -176,19 +176,20 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 </a>
 
-<script src="assets/sedra-data.js?v=14"></script>
-<script src="assets/sedra-store.js?v=14"></script>
+<script src="assets/yours-data.js?v=15"></script>
+<script src="assets/yours-pixel.js?v=1"></script>
+<script src="assets/yours-store.js?v=15"></script>
 <script src="assets/yours-lang.js?v=14"></script>
 <script>
 function renderFooterCats(cat) {
   var el = document.getElementById('footerCats'); if (!el) return;
-  el.innerHTML = SedraData.visibleCategories(cat).map(function (c) {
-    return '<a href="category.html?c=' + encodeURIComponent(c.id) + '">' + SedraData.esc(c.name) + '</a>';
+  el.innerHTML = YoursData.visibleCategories(cat).map(function (c) {
+    return '<a href="category.html?c=' + encodeURIComponent(c.id) + '">' + YoursData.esc(c.name) + '</a>';
   }).join('');
   var y = document.getElementById('yearNow'); if (y) y.textContent = new Date().getFullYear();
 }
 
-var D = SedraData;
+var D = YoursData;
 var params = new URLSearchParams(location.search);
 var productId = params.get('id') || '';
 var G = { images: [], idx: 0, product: null, qty: 1, renderedFor: '' };
@@ -240,7 +241,7 @@ function addSwipe(el, onPrev, onNext) {
 
 function updateInCart() {
   if (!G.product) return;
-  var q = Sedra.inCartQty(G.buyId || G.product.id);
+  var q = YoursStore.inCartQty(G.buyId || G.product.id);
   var note = document.getElementById('inCartNote');
   if (!note) return;
   note.classList.toggle('show', q > 0);
@@ -309,7 +310,7 @@ function renderProduct(cat) {
     document.getElementById('crumbName').textContent = 'غير متاح';
     root.innerHTML = '<div class="not-found"><h1 style="font-size:24px;margin-bottom:8px">المنتج ده مش متاح حالياً</h1>' +
       '<p style="color:var(--text-light);margin-bottom:24px">' + (pc && pc.visible ? 'شوف باقي منتجات <a href="category.html?c=' + encodeURIComponent(pc.id) + '" style="color:var(--gold-dark);font-weight:800">' + D.esc(pc.name) + '</a> أو اختاري نوع تاني:' : 'اختار من الأصناف المتاحة:') + '</p>' +
-      '<div class="cat-grid">' + cats.map(Sedra.categoryCardHTML).join('') + '</div></div>';
+      '<div class="cat-grid">' + cats.map(YoursStore.categoryCardHTML).join('') + '</div></div>';
     D.hydrateMedia(root);
     G.product = null;
     document.getElementById('stickyBuy').classList.remove('show');
@@ -326,7 +327,7 @@ function renderProduct(cat) {
   G.renderedFor = sameKey;
   G.images = D.productImages(p);
   if (G.idx >= G.images.length) G.idx = 0;
-  Sedra.state.activeCategory = c.id;
+  YoursStore.state.activeCategory = c.id;
 
   document.title = D.pick(p, 'name') + ' — ' + D.pick(c, 'name') + ' — YOURS';
   var crumbCat = document.getElementById('crumbCat');
@@ -362,11 +363,11 @@ function renderProduct(cat) {
             '<p class="set-box-note">المجموعة بتتباع كاملة: ' + setList.length + ' منتجات مع بعض.</p>' +
             '<ul class="set-contents big">' + setList.map(function (x) {
               return '<li' + (x.id === p.id ? ' class="here"' : '') + '><span>' + D.esc(D.pick(x, 'name')) + '</span></li>'; }).join('') + '</ul>' +
-            '<div class="price-block">' + Sedra.priceHTML(c) + Sedra.offerTimerHTML(c) +
+            '<div class="price-block">' + YoursStore.priceHTML(c) + YoursStore.offerTimerHTML(c) +
 
               '<div class="price-ship"><strong>+ الشحن <span data-shipping>من ' + D.money(D.minShipping(cat)) + '</span></strong>حسب المحافظة — <a href="shipping.html" style="color:var(--gold-dark);font-weight:800">التفاصيل</a></div></div>' +
           '</div>'
-        : '<div class="price-block">' + Sedra.priceHTML(p) + Sedra.offerTimerHTML(p) +
+        : '<div class="price-block">' + YoursStore.priceHTML(p) + YoursStore.offerTimerHTML(p) +
 
           '<div class="price-ship"><strong>+ الشحن <span data-shipping>من ' + D.money(D.minShipping(cat)) + '</span></strong>حسب المحافظة — <a href="shipping.html" style="color:var(--gold-dark);font-weight:800">التفاصيل</a></div></div>') +
       (specs.length ? '<div class="box"><h3>المواصفات</h3><div class="specs-grid">' + specs.map(function (sp) {
@@ -382,19 +383,19 @@ function renderProduct(cat) {
         '<div class="in-cart-note" id="inCartNote"><span>✓ في طلبك: <b id="inCartQty">0</b> ' + (inSet ? 'من المجموعة دي' : 'من المنتج ده') + '</span><button type="button" data-checkout>إتمام الطلب</button></div>' +
       '</div>' +
       '<div class="return-policy"><strong>👀 عاين قبل ما تستلم</strong>من حقك تفتحي الشحنة وتعايني المنتجات قدام المندوب قبل ما تدفعي. لو مش عاجباك ترجّعها وتدفع مصاريف الشحن بس، ولو فيها عيب إحنا بنتحمل الشحن كله. <a href="returns.html" style="color:var(--gold-dark);font-weight:800">التفاصيل</a></div>' +
-      '<a class="btn btn-gold-outline btn-block" id="inquiryBtn" target="_blank" rel="noopener" href="#">' + Sedra.WA_SVG + ' استفسري عن المنتج ده</a>' +
+      '<a class="btn btn-gold-outline btn-block" id="inquiryBtn" target="_blank" rel="noopener" href="#">' + YoursStore.WA_SVG + ' استفسري عن المنتج ده</a>' +
     '</div>' +
   '</div>' + detailsHTML(cat, p, c);
 
   var siblings = D.productsOf(cat, c.id).filter(function (x) { return x.id !== p.id; });
   if (siblings.length) {
-    var g = Sedra.gridAttrs(c);
+    var g = YoursStore.gridAttrs(c);
     html += '<section class="more"><h2>منتجات تانية من ' + D.esc(D.pick(c, 'name')) + '</h2><div class="' + g.cls + '" style="' + g.style + '">' +
-      siblings.slice(0, 8).map(function (x) { return Sedra.productCardHTML(x); }).join('') + '</div>' +
+      siblings.slice(0, 8).map(function (x) { return YoursStore.productCardHTML(x); }).join('') + '</div>' +
       (siblings.length > 8 ? '<div style="text-align:center;margin-top:18px"><a class="btn btn-outline" href="category.html?c=' + encodeURIComponent(c.id) + '">شوف كل المنتجات (' + (siblings.length + 1) + ')</a></div>' : '') + '</section>';
   }
   var otherCats = D.visibleCategories(cat).filter(function (x) { return x.id !== c.id; });
-  if (otherCats.length) html += '<section class="more"><h2>أنواع تانية ممكن تعجبك</h2><div class="cat-grid">' + otherCats.map(Sedra.categoryCardHTML).join('') + '</div></section>';
+  if (otherCats.length) html += '<section class="more"><h2>أنواع تانية ممكن تعجبك</h2><div class="cat-grid">' + otherCats.map(YoursStore.categoryCardHTML).join('') + '</div></section>';
 
   root.innerHTML = html;
   D.hydrateMedia(root);
@@ -420,7 +421,7 @@ function renderProduct(cat) {
     if (!box) return;
     var inCartSameCat = 0;
     try {
-      inCartSameCat = (JSON.parse(localStorage.getItem('sedra_cart_v2') || '[]') || []).reduce(function (n, it) {
+      inCartSameCat = (JSON.parse(localStorage.getItem('yours_cart_v2') || '[]') || []).reduce(function (n, it) {
         var op = D.productById(cat, it.productId);
         return n + ((op && op.categoryId === p.categoryId && !op.price) ? it.qty : 0);
       }, 0);
@@ -437,16 +438,16 @@ function renderProduct(cat) {
   showQtyPrice();
   var buyId = inSet ? D.setIdOf(c.id) : p.id;
   G.buyId = buyId;
-  function buyNow() { if (Sedra.addToCart(buyId, G.qty, true)) { G.qty = 1; qv.textContent = 1; Sedra.openCheckout(); } }
+  function buyNow() { if (YoursStore.addToCart(buyId, G.qty, true)) { G.qty = 1; qv.textContent = 1; YoursStore.openCheckout(); } }
   document.getElementById('buyNow').addEventListener('click', buyNow);
   document.getElementById('sbBuy').onclick = buyNow;
-  document.getElementById('addOnly').addEventListener('click', function () { if (Sedra.addToCart(buyId, G.qty)) { G.qty = 1; qv.textContent = 1; updateInCart(); } });
-  document.getElementById('addOther').addEventListener('click', function () { Sedra.openPicker(c.id); });
-  document.getElementById('inquiryBtn').href = Sedra.waLink('السلام عليكم، عندي استفسار عن: ' + c.name + ' — ' + p.name);
+  document.getElementById('addOnly').addEventListener('click', function () { if (YoursStore.addToCart(buyId, G.qty)) { G.qty = 1; qv.textContent = 1; updateInCart(); } });
+  document.getElementById('addOther').addEventListener('click', function () { YoursStore.openPicker(c.id); });
+  document.getElementById('inquiryBtn').href = YoursStore.waLink('السلام عليكم، عندي استفسار عن: ' + c.name + ' — ' + p.name);
   document.getElementById('sbPrice').textContent = D.money(inSet ? c.price : price);
   document.getElementById('sbBuy').textContent = inSet ? '🛍️ اطلبي المجموعة' : '🛍️ اطلبي الآن';
   updateInCart();
-  if (window.SedraPixel && G.pixelFor !== p.id) { G.pixelFor = p.id; SedraPixel.viewContent(D, cat, p); }
+  if (window.YoursPixel && G.pixelFor !== p.id) { G.pixelFor = p.id; YoursPixel.viewContent(D, cat, p); }
 }
 
 // lightbox wiring (static)
@@ -480,8 +481,8 @@ window.addEventListener('scroll', function () {
   tick();
 })();
 
-Sedra.on('cart', updateInCart);
-Sedra.init({ page: 'product', onCatalog: renderProduct });
+YoursStore.on('cart', updateInCart);
+YoursStore.init({ page: 'product', onCatalog: renderProduct });
 </script>
 </body>
 </html>

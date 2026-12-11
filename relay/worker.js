@@ -1,9 +1,9 @@
 /* =====================================================================
-   YOURS / Sedra — Telegram order relay (Cloudflare Worker)
+   YOURS — Telegram order relay (Cloudflare Worker)
 
    WHY THIS EXISTS
    The shop sites are static: whatever the browser needs, the public can read.
-   The bot token used to sit in assets/sedra-data.js, so anyone who opened the
+   The bot token used to sit in assets/yours-data.js, so anyone who opened the
    site had full control of the bot. One of them took it and renamed the bot.
 
    This Worker holds the token instead. The site posts an order here and this

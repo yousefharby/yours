@@ -1,14 +1,16 @@
 /* =====================================================================
-   Sedra Store — Admin panel
+   YOURS — Admin panel
    ===================================================================== */
 (function () {
   'use strict';
-  var D = window.SedraData;
+  var D = window.YoursData;
   var esc = D.esc, money = D.money, num = D.num;
 
+  // The password is never kept in this file: everything the site loads is
+  // public. Typing "admin" signs in to this Firebase account; any other email
+  // signs in as itself. Passwords live in Firebase Authentication only.
   var ADMIN_USERNAME = 'admin';
-  var ADMIN_PASSWORD = 'harby';
-  var FIREBASE_ADMIN_EMAIL = 'admin@sedra.com';
+  var FIREBASE_ADMIN_EMAIL = 'admin@sedra.com'; // TODO: move to an account on yoursegypt.com (Firebase console)
   var STATUSES = ['جديد', 'قيد التجهيز', 'تم الشحن', 'تم التسليم', 'مرتجع', 'ملغي'];
   // Display only — the value saved in the database stays the plain Arabic text,
   // so nothing that is already stored changes.
@@ -164,15 +166,11 @@
     var u = $('#loginEmail').value.trim(), p = $('#loginPass').value;
     var errEl = $('#loginError'), btn = $('#loginBtn');
     errEl.classList.remove('show');
-    if (u === ADMIN_USERNAME && p === ADMIN_PASSWORD) {
-      try { sessionStorage.setItem('sedra_admin_logged', '1'); } catch (x) {}
-      if (auth) auth.signInWithEmailAndPassword(FIREBASE_ADMIN_EMAIL, ADMIN_PASSWORD).catch(function () {});
-      return showDashboard('أدمن');
-    }
+    if (u === ADMIN_USERNAME) u = FIREBASE_ADMIN_EMAIL;
     if (auth && u.indexOf('@') > -1) {
       btn.disabled = true; btn.textContent = 'جاري الدخول...';
       auth.signInWithEmailAndPassword(u, p).then(function (cred) {
-        try { sessionStorage.setItem('sedra_admin_logged', '1'); } catch (x) {}
+        try { sessionStorage.setItem('yours_admin_logged', '1'); } catch (x) {}
         showDashboard(cred.user.email);
       }).catch(function () { errEl.classList.add('show'); }).then(function () { btn.disabled = false; btn.textContent = 'دخول'; });
       return;
@@ -180,7 +178,7 @@
     errEl.classList.add('show');
   }
   function logout() {
-    try { sessionStorage.removeItem('sedra_admin_logged'); } catch (x) {}
+    try { sessionStorage.removeItem('yours_admin_logged'); } catch (x) {}
     if (auth) auth.signOut().catch(function () {});
     location.reload();
   }
@@ -194,7 +192,7 @@
     $('#pageTitle').textContent = TAB_TITLES[tab];
     if (history.replaceState) history.replaceState(null, '', '#' + tab);
     setSidebar(false);
-    if (tab === 'orders') { S.lastSeenOrders = Date.now(); try { localStorage.setItem('sedra_admin_seen', String(S.lastSeenOrders)); } catch (e) {} updateNewBadge(); }
+    if (tab === 'orders') { S.lastSeenOrders = Date.now(); try { localStorage.setItem('yours_admin_seen', String(S.lastSeenOrders)); } catch (e) {} updateNewBadge(); }
     if (tab === 'analytics') loadAnalytics();
     window.scrollTo(0, 0);
   }
@@ -207,7 +205,7 @@
   function startApp() {
     if (S.started) return;
     S.started = true;
-    try { S.lastSeenOrders = parseInt(localStorage.getItem('sedra_admin_seen') || '0', 10) || 0; } catch (e) {}
+    try { S.lastSeenOrders = parseInt(localStorage.getItem('yours_admin_seen') || '0', 10) || 0; } catch (e) {}
     showTab((location.hash || '').replace('#', '') || 'overview');
     if (!db) {
       banner('تعذر الاتصال بـ Firebase. اتأكد من الإنترنت وحدّث الصفحة.');
@@ -233,7 +231,7 @@
     return metaRef.get().then(function (meta) {
       var ver = meta.exists ? num((meta.data() || {}).version, 0) : 0;
       if (ver >= D.CONFIG.catalogVersion) return false;
-      return (ver >= 2 ? Promise.resolve() : migrateV2()).then(migrateV3).then(function () { return true; });
+      return migrateV3().then(function () { return true; });
     });
   }
   // v3: fill category details, banners and shipping zones (prices are never touched)
@@ -245,8 +243,6 @@
         if (!cats[sc.id]) return; // deleted on purpose: respect it
         ops.push({ type: 'set', col: 'categories', id: sc.id, merge: true, data: D.seedCategoryPatch(sc.id, cats[sc.id]) });
       });
-      var m2 = r[1].docs.filter(function (d) { return d.id === 'memory-2'; })[0];
-      if (m2 && (m2.data() || {}).name === 'ميموري فوم — أسود فحمي') ops.push({ type: 'update', col: 'products', id: 'memory-2', data: { name: 'ميموري فوم — رمادي', color: 'رمادي' } });
       if (!r[2].exists) {
         var sh = JSON.parse(JSON.stringify(D.SEED_SHIPPING)); sh.updatedAt = serverTs();
         ops.push({ type: 'set', col: 'settings', id: 'shipping', data: sh });
@@ -255,91 +251,6 @@
       return commitOps(ops);
     });
   }
-  function migrateV2() {
-    {
-      return Promise.all([db.collection('categories').get(), db.collection('products').get()]).then(function (res) {
-        var cats = res[0].docs.map(function (d) { return { id: d.id, data: d.data() || {} }; });
-        var prods = res[1].docs.map(function (d) { return { id: d.id, data: d.data() || {} }; });
-        var ops = [];
-        var seedCatIds = D.SEED_CATEGORIES.map(function (c) { return c.id; });
-        var seedProdIds = D.SEED_PRODUCTS.map(function (p) { return p.id; });
-        var existingCatIds = cats.map(function (c) { return c.id; });
-        var existingProdIds = prods.map(function (p) { return p.id; });
-        var catMap = {}, legacyCatData = {};
-
-        // 1) map legacy categories onto the 3 main categories by name
-        cats.forEach(function (c) {
-          if (seedCatIds.indexOf(c.id) > -1) return;
-          var n = String(c.data.name || '');
-          var target = /ميموري/.test(n) ? 'memory' : /مسند/.test(n) ? 'masnad' : /[اإ]سفنج|مبطن/.test(n) ? 'sponge' : null;
-          var taken = target && (existingCatIds.indexOf(target) > -1 || Object.keys(catMap).some(function (k) { return catMap[k] === target; }));
-          if (target && !taken) {
-            catMap[c.id] = target; legacyCatData[target] = c.data;
-            ops.push({ type: 'delete', col: 'categories', id: c.id });
-          } else {
-            var norm = D.normalizeCategory(c.id, c.data);
-            ops.push({ type: 'set', col: 'categories', id: c.id, merge: true, data: {
-              name: norm.name, icon: norm.icon, price: norm.price, cardRatio: norm.cardRatio, imageFit: norm.imageFit,
-              specs: norm.specs, visible: norm.visible, order: isFinite(num(c.data.order, NaN)) ? num(c.data.order, 10) : 10 } });
-          }
-        });
-        // 2) create missing main categories
-        D.SEED_CATEGORIES.forEach(function (sc) {
-          if (existingCatIds.indexOf(sc.id) > -1) return;
-          var data = JSON.parse(JSON.stringify(sc)); delete data.id;
-          var legacy = legacyCatData[sc.id];
-          if (legacy) { if (legacy.visible === false) data.visible = false; }
-          data.createdAt = serverTs();
-          ops.push({ type: 'set', col: 'categories', id: sc.id, data: data });
-        });
-        // 3) products
-        var usedSeed = {}, legacyCount = {};
-        var seedPriceOf = function (catId) {
-          var sc = D.SEED_CATEGORIES.filter(function (c) { return c.id === catId; })[0];
-          if (sc) return sc.price;
-          var ec = cats.filter(function (c) { return c.id === catId; })[0];
-          return ec ? num(ec.data.price, 0) : 0;
-        };
-        prods.forEach(function (p) {
-          if (seedProdIds.indexOf(p.id) > -1) { legacyCount[p.data.categoryId] = (legacyCount[p.data.categoryId] || 0) + 1; return; }
-          var d = p.data;
-          var newCat = catMap[d.categoryId] || d.categoryId || 'sponge';
-          if (existingCatIds.indexOf(newCat) === -1 && seedCatIds.indexOf(newCat) === -1 && !catMap[d.categoryId]) newCat = 'sponge';
-          var main = d.mainImg || d.imageUrl || d.img || '';
-          var price = num(d.price, 0);
-          var data = {
-            categoryId: newCat, name: d.name || 'منتج', color: d.color || '', description: d.description || '',
-            price: price && price !== seedPriceOf(newCat) ? price : null,
-            oldPrice: num(d.oldPrice, 0) || null,
-            mainImg: main, gallery: Array.isArray(d.gallery) ? d.gallery : [],
-            order: isFinite(num(d.order, NaN)) ? num(d.order, 0) : 999, visible: d.visible !== false
-          };
-          legacyCount[newCat] = (legacyCount[newCat] || 0) + 1;
-          var m = String(main).match(/images\/product(\d+)_thumb\.jpg$/);
-          var seedId = m ? 'sponge-' + m[1] : null;
-          if (newCat === 'sponge' && seedId && seedProdIds.indexOf(seedId) > -1 && existingProdIds.indexOf(seedId) === -1 && !usedSeed[seedId]) {
-            usedSeed[seedId] = true;
-            data.mainImg = 'images/product' + m[1] + '_thumb.jpg';
-            data.createdAt = serverTs();
-            ops.push({ type: 'set', col: 'products', id: seedId, data: data });
-            ops.push({ type: 'delete', col: 'products', id: p.id });
-          } else {
-            ops.push({ type: 'set', col: 'products', id: p.id, merge: true, data: data });
-          }
-        });
-        // 4) seed products only into categories that had no products
-        D.SEED_PRODUCTS.forEach(function (sp) {
-          if (existingProdIds.indexOf(sp.id) > -1 || usedSeed[sp.id] || legacyCount[sp.categoryId]) return;
-          var data = JSON.parse(JSON.stringify(sp)); delete data.id;
-          data.createdAt = serverTs();
-          ops.push({ type: 'set', col: 'products', id: sp.id, data: data });
-        });
-        ops.push({ type: 'set', col: 'meta', id: 'catalog', data: { version: 2, migratedAt: serverTs() } });
-        return commitOps(ops);
-      });
-    }
-  }
-
   function restoreDefaults() {
     var missingCats = D.SEED_CATEGORIES.filter(function (c) { return !catById(c.id); });
     var missingProds = D.SEED_PRODUCTS.filter(function (p) { return !prodById(p.id); });
@@ -798,14 +709,7 @@
   }
 
   /* ---------- one-click repair: attach the images hosted on the site ---------- */
-  var SITE_IMAGES = [
-    { match: ['الروضة الشريفة', 'الروضه الشريفه'], path: 'images/sponge/olive.jpg' },
-    { match: ['السلطانة', 'السلطانه'], path: 'images/sponge/beige.jpg' },
-    { match: ['المحراب الذهبي'], path: 'images/sponge/gold.jpg' },
-    { match: ['نجوم الأندلس', 'الأندلس', 'الاندلس'], path: 'images/sponge/white-gold.jpg' },
-    { match: ['برج الساعة', 'برج الساعه'], path: 'images/masnad/burj.jpg' },
-    { match: ['الحجر الأسود', 'الحجر الاسود'], path: 'images/masnad/hajar.jpg' }
-  ];
+  var SITE_IMAGES = []; // product names → image files hosted on the site
   function normName(t) { return String(t || '').replace(/[ًٌٍَُِّْ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim(); }
   function siteImageFor(name) {
     var n = normName(name);
@@ -873,7 +777,7 @@
 
   function exportFeed() {
     if (!S.catsLoaded || !S.prodsLoaded) return toast('استنى لحد ما المنتجات تحمّل', 'error');
-    var base = 'https://sedrastores.com/';
+    var base = 'https://yoursegypt.com/';
     var abs = function (u) { return !u ? '' : (/^https?:\/\//i.test(u) ? u : (D.isMedia(u) ? '' : base + String(u).replace(/^\//, ''))); };
     var head = ['id', 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link', 'brand', 'item_group_id', 'product_type', 'quantity_to_sell_on_facebook'];
     var rows = [head], skipped = 0;
@@ -889,7 +793,7 @@
         'in stock', 'new',
         ((D.num(p.price, 0) || c.price) || 0).toFixed(2) + ' EGP',
         base + 'product.html?id=' + encodeURIComponent(p.id),
-        img, 'Sedra Store', c.id, c.name, 100
+        img, 'YOURS', c.id, c.name, 100
       ]);
     });
     if (rows.length < 2) return toast('مفيش منتجات صالحة للتصدير', 'error');
@@ -898,7 +802,7 @@
     }).join('\n');
     var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     var a = document.createElement('a');
-    a.href = url; a.download = 'sedra-facebook-catalog.csv'; a.click();
+    a.href = url; a.download = 'yours-facebook-catalog.csv'; a.click();
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
     toast('✅ اتنزّل ' + (rows.length - 1) + ' منتج' + (skipped ? ' — ' + skipped + ' منتج اتساب لأن صورته محفوظة في قاعدة البيانات' : ''));
   }
@@ -918,7 +822,7 @@
     var blob = new Blob(['\ufeff' + cols.map(cell).join(',') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'sedra-orders-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.download = 'yours-orders-' + new Date().toISOString().slice(0, 10) + '.csv';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
@@ -1007,7 +911,7 @@
     $('#catModalTitle').textContent = c ? 'تعديل صنف: ' + c.name : 'إضافة صنف جديد';
     $('#cName').value = c ? c.name : '';
     $('#cShort').value = c ? c.shortName : '';
-    $('#cIcon').value = c ? c.icon : '🕌';
+    $('#cIcon').value = c ? c.icon : '✨';
     $('#cTagline').value = c ? c.tagline : '';
     $('#cDesc').value = c ? c.description : '';
     $('#cBestFor').value = c ? c.bestFor : '';
@@ -1061,7 +965,7 @@
     if (errs.length) return setFormError('catFormError', errs.join(' — '));
     setFormError('catFormError', '');
     var data = {
-      name: name, shortName: $('#cShort').value.trim(), icon: $('#cIcon').value.trim() || '🕌',
+      name: name, shortName: $('#cShort').value.trim(), icon: $('#cIcon').value.trim() || '✨',
       tagline: $('#cTagline').value.trim(), description: $('#cDesc').value.trim(),
       bestFor: $('#cBestFor').value.trim(), chooser: $('#cChooser').value.trim(),
       price: Math.round(price), oldPrice: old ? Math.round(old) : null, badge: $('#cBadge').value.trim(),
@@ -1433,10 +1337,10 @@
   }
 
   /* ================= IMAGES ================= */
-  function getImgMode() { try { return localStorage.getItem('sedra_img_mode') || 'auto'; } catch (e) { return 'auto'; } }
+  function getImgMode() { try { return localStorage.getItem('yours_img_mode') || 'auto'; } catch (e) { return 'auto'; } }
   function renderImgModeStatus() {
     $('#imgModeSelect').value = getImgMode();
-    var failed = false; try { failed = localStorage.getItem('sedra_storage_failed') === '1'; } catch (e) {}
+    var failed = false; try { failed = localStorage.getItem('yours_storage_failed') === '1'; } catch (e) {}
     $('#imgModeStatus').textContent = !storage ? 'Firebase Storage مش متاح — الصور هتتحفظ في قاعدة البيانات.'
       : failed ? 'آخر تجربة لـ Firebase Storage فشلت، فالصور بتتحفظ في قاعدة البيانات.' : '';
   }
@@ -1502,16 +1406,16 @@
     if (file.size > 25 * 1024 * 1024) return Promise.reject(new Error('الصورة أكبر من 25 ميجا'));
     return loadImageFile(file).then(function (loaded) {
       var mode = getImgMode(), failedBefore = false;
-      try { failedBefore = localStorage.getItem('sedra_storage_failed') === '1'; } catch (e) {}
+      try { failedBefore = localStorage.getItem('yours_storage_failed') === '1'; } catch (e) {}
       var tryStorage = storage && (mode === 'storage' || (mode === 'auto' && !failedBefore));
       var p = tryStorage
         ? uploadToStorage(loaded.img).then(function (url) {
-            try { localStorage.removeItem('sedra_storage_failed'); } catch (e) {}
+            try { localStorage.removeItem('yours_storage_failed'); } catch (e) {}
             return url;
           }).catch(function (e) {
             console.warn('Storage upload failed', e);
             if (mode === 'storage') throw e;
-            try { localStorage.setItem('sedra_storage_failed', '1'); } catch (x) {}
+            try { localStorage.setItem('yours_storage_failed', '1'); } catch (x) {}
             renderImgModeStatus();
             return uploadToFirestore(loaded.img);
           })
@@ -2146,7 +2050,7 @@
       $('#color' + k + 'Text').addEventListener('input', function () { if (/^#[0-9a-f]{6}$/i.test(this.value)) $('#color' + k).value = this.value; });
     });
     $('#imgModeSelect').addEventListener('change', function () {
-      try { localStorage.setItem('sedra_img_mode', this.value); if (this.value !== 'firestore') localStorage.removeItem('sedra_storage_failed'); } catch (e) {}
+      try { localStorage.setItem('yours_img_mode', this.value); if (this.value !== 'firestore') localStorage.removeItem('yours_storage_failed'); } catch (e) {}
       renderImgModeStatus(); toast('✅ اتحفظ');
     });
     $('#restoreDefaultsBtn').addEventListener('click', restoreDefaults);
@@ -2161,7 +2065,7 @@
   /* ================= BOOT ================= */
   bind();
   var logged = false;
-  try { logged = sessionStorage.getItem('sedra_admin_logged') === '1'; } catch (e) {}
+  try { logged = sessionStorage.getItem('yours_admin_logged') === '1'; } catch (e) {}
   if (logged) showDashboard('أدمن');
-  else if (auth) auth.onAuthStateChanged(function (u) { if (u && !S.started) { try { sessionStorage.setItem('sedra_admin_logged', '1'); } catch (e) {} showDashboard(u.email); } });
+  else if (auth) auth.onAuthStateChanged(function (u) { if (u && !S.started) { try { sessionStorage.setItem('yours_admin_logged', '1'); } catch (e) {} showDashboard(u.email); } });
 })();

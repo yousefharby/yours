@@ -18,7 +18,7 @@
    ===================================================================== */
 (function (global) {
   'use strict';
-  var D = global.SedraData;
+  var D = global.YoursData;
 
   // The owner has confirmed the supplied product information for two items:
   // the Hydration conditioner and the Hydration mask are described as free from
@@ -180,7 +180,7 @@
   /* ---------------- engine ---------------- */
   // Returns { path, picks:[{cat,score}], addons:[product], assist:bool, note }
   function recommend(ans) {
-    var cat = global.Sedra.state.catalog;
+    var cat = global.YoursStore.state.catalog;
     var live = D.visibleCategories(cat);
     var liveIds = {}; live.forEach(function (c) { liveIds[c.id] = true; });
     var concerns = ans.concerns || [];
@@ -298,7 +298,7 @@
   function esc(s) { return D.esc(s); }
   function en() { return D.isEn(); }
   function tx(o, k) { return en() ? (o[k + 'En'] || o[k]) : o[k]; }
-  function emit(k) { try { if (global.Sedra && Sedra.track) Sedra.track(k); } catch (e) {} }
+  function emit(k) { try { if (global.YoursStore && YoursStore.track) YoursStore.track(k); } catch (e) {} }
 
   function steps() { return Q.filter(function (q) { return !q.when || q.when(S.ans); }); }
   function cur() { return steps()[S.i]; }
@@ -435,7 +435,7 @@
   }
 
   function result() {
-    var cat = global.Sedra.state.catalog, body = $('#quizBody'), head = $('#quizTitle');
+    var cat = global.YoursStore.state.catalog, body = $('#quizBody'), head = $('#quizTitle');
     head.textContent = en() ? 'Your routine' : 'روتينك';
     var r = recommend(S.ans);
     emit('quizCompletes');
@@ -447,9 +447,9 @@
                        : 'السلام عليكم، عملت اختبار الشعر وعملت معالجة في الصالون وعايزة مساعدة في العناية بعدها.\n')
         + summaryText();
       var aw = body.querySelector('.quiz-wa'); if (aw) aw.setAttribute('data-wa-text', amsg);
-      if (global.Sedra && Sedra.refreshWaLinks) Sedra.refreshWaLinks(body);
+      if (global.YoursStore && YoursStore.refreshWaLinks) YoursStore.refreshWaLinks(body);
       D.hydrateMedia(body);
-      if (global.Sedra && Sedra.refreshAddButtons) Sedra.refreshAddButtons();
+      if (global.YoursStore && YoursStore.refreshAddButtons) YoursStore.refreshAddButtons();
       return;
     }
     if (r.assist) {
@@ -457,7 +457,7 @@
       var msg = (en() ? 'Hi! I did the hair quiz on the site and would like help choosing.\n' : 'السلام عليكم، عملت اختبار الشعر على الموقع وعايزة مساعدة في الاختيار.\n')
         + summaryText();
       var w = body.querySelector('.quiz-wa'); if (w) w.setAttribute('data-wa-text', msg);
-      if (global.Sedra && Sedra.refreshWaLinks) Sedra.refreshWaLinks(body);
+      if (global.YoursStore && YoursStore.refreshWaLinks) YoursStore.refreshWaLinks(body);
       return;
     }
 
@@ -484,9 +484,9 @@
 
     var msg = (en() ? 'Hi! The quiz suggested ' : 'السلام عليكم، الاختبار رشّحلي ') + D.pick(main.cat, 'name') + '.\n' + summaryText();
     var w = body.querySelector('.quiz-wa'); if (w) w.setAttribute('data-wa-text', msg);
-    if (global.Sedra && Sedra.refreshWaLinks) Sedra.refreshWaLinks(body);
+    if (global.YoursStore && YoursStore.refreshWaLinks) YoursStore.refreshWaLinks(body);
     D.hydrateMedia(body);
-    if (global.Sedra && Sedra.refreshAddButtons) Sedra.refreshAddButtons();
+    if (global.YoursStore && YoursStore.refreshAddButtons) YoursStore.refreshAddButtons();
   }
 
   function collectionCard(cat, c, primary) {

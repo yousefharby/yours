@@ -1,9 +1,9 @@
 /* =====================================================================
-   Sedra Store — storefront UI shared by index / category / product pages
+   YOURS — storefront UI shared by index / category / product pages
    ===================================================================== */
 (function (global) {
   'use strict';
-  var D = global.SedraData;
+  var D = global.YoursData;
   var esc = D.esc, money = D.money;
 
   var state = { catalog: null, page: 'home', activeCategory: null, listeners: [] };
@@ -102,10 +102,16 @@
   }
 
   /* ================= CART ================= */
-  var CART_KEY = 'sedra_cart_v2';
+  var CART_KEY = 'yours_cart_v2';
   var cart = [];
   function loadCart() {
-    try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch (e) { cart = []; }
+    try {
+      // Carts saved under the storefront's previous key are carried over once.
+      var raw = localStorage.getItem(CART_KEY), old = localStorage.getItem('sedra' + '_cart_v2');
+      if (raw === null && old !== null) { raw = old; localStorage.setItem(CART_KEY, old); }
+      if (old !== null) localStorage.removeItem('sedra' + '_cart_v2');
+      cart = JSON.parse(raw || '[]');
+    } catch (e) { cart = []; }
     if (!Array.isArray(cart)) cart = [];
     cart = cart.filter(function (i) { return i && i.productId && i.qty > 0; });
   }
@@ -171,7 +177,7 @@
     if (existing) existing.qty = Math.min(99, existing.qty + qty);
     else cart.push(snapshotItem(p, qty));
     saveCart();
-    if (global.SedraPixel) SedraPixel.addToCart(D, cat, p, qty);
+    if (global.YoursPixel) YoursPixel.addToCart(D, cat, p, qty);
     var badge = $('#cartCount');
     if (badge) { badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); }
     if (!silent) toast('اتضاف "' + D.pick(p, 'name') + '" للطلب', { label: 'عرض الطلب', fn: openCart });
@@ -574,9 +580,9 @@
     openLayer('checkout');
     checkoutOpenedAt = Date.now();
     track({ modalOpens: 1 });
-    if (global.SedraPixel) {
+    if (global.YoursPixel) {
       var prc = cartPricing(), ratio = prc.gross > 0 ? prc.net / prc.gross : 1;
-      SedraPixel.initiateCheckout(cart.map(function (i) {
+      YoursPixel.initiateCheckout(cart.map(function (i) {
         return { id: i.productId, quantity: i.qty, item_price: Math.round(i.price * ratio * 100) / 100 };
       }));
     }
@@ -870,10 +876,10 @@
         alertBox.classList.add('show');
         return;
       }
-      if (global.SedraPixel) {
+      if (global.YoursPixel) {
         var nameParts = String(o.name).trim().split(/\s+/);
-        SedraPixel.identify({ phone: o.phone, firstName: nameParts[0], lastName: nameParts.slice(1).join(' '), city: o.city, state: o.governorate });
-        SedraPixel.purchase(o);
+        YoursPixel.identify({ phone: o.phone, firstName: nameParts[0], lastName: nameParts.slice(1).join(' '), city: o.city, state: o.governorate });
+        YoursPixel.purchase(o);
       }
       var openedAt = checkoutOpenedAt; checkoutOpenedAt = 0;
       track({ orders: 1, modalTime: openedAt ? Math.min(3600, Math.round((Date.now() - openedAt) / 1000)) : 0, modalTimeSamples: openedAt ? 1 : 0 }, true); // orders are written immediately
@@ -918,11 +924,11 @@
   }
   function initAnalytics() {
     try {
-      if (!sessionStorage.getItem('sedra_visit')) { sessionStorage.setItem('sedra_visit', '1'); track({ visitors: 1 }); }
+      if (!sessionStorage.getItem('yours_visit')) { sessionStorage.setItem('yours_visit', '1'); track({ visitors: 1 }); }
     } catch (e) {}
     var viewKey = { home: 'homeViews', category: 'categoryViews', product: 'productViews' }[state.page];
     var firstOfSession = false;
-    try { firstOfSession = !sessionStorage.getItem('sedra_presence'); if (firstOfSession) sessionStorage.setItem('sedra_presence', '1'); } catch (e) {}
+    try { firstOfSession = !sessionStorage.getItem('yours_presence'); if (firstOfSession) sessionStorage.setItem('yours_presence', '1'); } catch (e) {}
     if (viewKey) track((function () { var o = {}; o[viewKey] = 1; return o; })());
     var start = Date.now(), sent = false;
     function leave() {
@@ -937,7 +943,7 @@
 
     // presence (real "online now" counter in admin)
     var sid;
-    try { sid = sessionStorage.getItem('sedra_sid') || D.randomId(16); sessionStorage.setItem('sedra_sid', sid); } catch (e) { sid = D.randomId(16); }
+    try { sid = sessionStorage.getItem('yours_sid') || D.randomId(16); sessionStorage.setItem('yours_sid', sid); } catch (e) { sid = D.randomId(16); }
     function beat() {
       if (location.protocol === 'file:') return;
       D.fs.commit([D.fs.writeMerge('presence/' + sid, { page: state.page }, ['lastSeen'])]).catch(function () {});
@@ -1197,7 +1203,7 @@
     });
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
-      if (a && global.SedraPixel) SedraPixel.contact('whatsapp');
+      if (a && global.YoursPixel) YoursPixel.contact('whatsapp');
     }, true);
     window.addEventListener('storage', function (e) { if (e.key === CART_KEY) { loadCart(); renderCartUI(); refreshAddButtons(); } });
   }
@@ -1222,10 +1228,11 @@
     renderCartUI();
     renderMenu();
     bindGlobal();
-    try { var th = JSON.parse(localStorage.getItem('sedra_catalog_v2') || 'null'); if (th && th.data) applyTheme(th.data.theme); } catch (e) {}
+    try { var th = JSON.parse(localStorage.getItem('yours_catalog_v2') || 'null'); if (th && th.data) applyTheme(th.data.theme); } catch (e) {}
 
     D.loadCatalog(function (catalog, fromCache) {
       state.catalog = catalog;
+      if (global.YoursPixel) YoursPixel.setup(catalog.settings.pixelId);
       applyTheme(catalog.theme);
       applySettingsDOM();
       reconcileCart();
@@ -1238,7 +1245,7 @@
     initAnalytics();
   }
 
-  global.Sedra = {
+  global.YoursStore = {
     init: init,
     state: state,
     toast: toast,
