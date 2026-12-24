@@ -1236,15 +1236,51 @@
     var head = document.querySelector('.site-header');
     if (!head || head.querySelector('.top-nav')) return;
     var home = page === 'home' ? '' : 'index.html';
-    var links = [['index.html', 'الرئيسية'], [home + '#collections', 'المجموعات'], [home + '#problems', 'لاقي روتينك'],
-                 [home + '#reviews', 'آراء العملاء'], ['shipping.html', 'الشحن'], [home + '#visit', 'زورينا']];
+    // [address, label, the home section that lights it up], in page order
+    var links = [['index.html', 'الرئيسية', ''], [home + '#collections', 'المجموعات', 'collections'], [home + '#reviews', 'آراء العملاء', 'reviews'],
+                 [home + '#problems', 'لاقي روتينك', 'problems'], ['shipping.html', 'الشحن', 'shipping-info'], [home + '#visit', 'زورينا', 'visit']];
     var nav = document.createElement('nav');
     nav.className = 'top-nav'; nav.setAttribute('aria-label', 'روابط سريعة');
-    nav.innerHTML = links.map(function (l, i) {
-      var on = (i === 0 && page === 'home') || (l[0] === 'shipping.html' && /shipping\.html/.test(location.pathname));
-      return '<a href="' + l[0] + '"' + (on ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
-    }).join('');
+    nav.innerHTML = links.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + '</a>'; }).join('');
     head.appendChild(nav);
+    var items = nav.children, now = -1;
+    function mark(i) {
+      if (i === now) return;
+      if (items[now]) items[now].removeAttribute('aria-current');
+      if (items[i]) items[i].setAttribute('aria-current', page === 'home' ? 'true' : 'page');
+      now = i;
+    }
+    if (page !== 'home') {
+      mark(/shipping\.html/.test(location.pathname) ? 4 : (page === 'category' || page === 'product') ? 1 : -1);
+      return;
+    }
+    // home: the pill follows the section being read; after a click it goes
+    // straight to its target instead of stepping through what scrolls past
+    var target = -1, idle = null, queued = false;
+    function spy() {
+      queued = false;
+      if (target > -1) return mark(target);
+      var line = innerHeight * 0.4, at = 0;
+      links.forEach(function (l, i) {
+        var el = l[2] && document.getElementById(l[2]);
+        if (el && el.getBoundingClientRect().top <= line) at = i;
+      });
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) at = links.length - 1;
+      mark(at);
+    }
+    function settle() { clearTimeout(idle); idle = setTimeout(function () { target = -1; }, 180); }
+    addEventListener('scroll', function () {
+      if (target > -1) settle();
+      if (!queued) { queued = true; requestAnimationFrame(spy); }
+    }, { passive: true });
+    addEventListener('resize', spy);
+    nav.addEventListener('click', function (e) {
+      var i = Array.prototype.indexOf.call(items, e.target.closest('a'));
+      if (i < 0 || i === 4 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (i === 0) { e.preventDefault(); history.replaceState(null, '', location.pathname); scrollTo({ top: 0, behavior: 'smooth' }); }
+      target = i; mark(i); settle();
+    });
+    spy();
   }
   function init(opts) {
     mountNav((opts || {}).page);
