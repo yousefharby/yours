@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://firestore.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/yours-store.css?v=15">
-<link rel="stylesheet" href="assets/yours.css?v=22">
+<link rel="stylesheet" href="assets/yours.css?v=25">
 <title>YOURS — منتجات العناية بالشعر من خبرة الصالون | شحن لكل مصر</title>
 <meta name="description" content="YOURS: شامبو وبلسم وماسك وسيروم بتركيبات زيت الزيتون والأرچان. مجموعات Luxury و Hydration و Go كاملة بأسعار المجموعة. شحن لكل محافظات مصر والدفع عند الاستلام.">
 <link rel="canonical" href="https://yoursegypt.com/">
@@ -114,8 +114,12 @@
     <h1 id="heroTitle" dir="ltr">Make it <em>yours</em>.</h1>
     <p>كل مجموعة روتين كامل: شامبو وبلسم وماسك وسيروم. وتقدري تعايني قبل ما تدفعي.</p>
   </div>
+  <div class="rail-wrap">
   <div class="shop-rail" id="catGrid" role="list">
     <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+  </div>
+    <button class="slide-btn rail-btn prev" type="button" data-rail="-1" aria-label="السابق" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>
+    <button class="slide-btn rail-btn next" type="button" data-rail="1" aria-label="التالي" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button>
   </div>
 </section>
 
@@ -133,7 +137,11 @@
     <span class="hero-eyebrow">آراء العملاء</span>
     <h2>اللي جرّبوا بيقولوا إيه</h2>
     <p class="reviews-note">دي سكرين شوتس حقيقية من رسايل عملاء على واتساب وإنستجرام وفيسبوك، زي ما وصلت بالظبط.</p>
+    <div class="rail-wrap reviews-wrap">
     <div class="reviews-rail" id="reviewsRail" role="list"></div>
+    <button class="slide-btn rail-btn prev" type="button" data-rail="-1" aria-label="السابق" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>
+    <button class="slide-btn rail-btn next" type="button" data-rail="1" aria-label="التالي" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button>
+  </div>
     <div class="reviews-dots" id="reviewsDots" aria-hidden="true"></div>
     <p class="reviews-hint">دوسي على أي صورة تكبر</p>
   </div>
@@ -335,10 +343,10 @@
 
 <script src="assets/yours-data.js?v=17"></script>
 <script src="assets/yours-pixel.js?v=1"></script>
-<script src="assets/yours-store.js?v=23"></script>
+<script src="assets/yours-store.js?v=25"></script>
 <script src="assets/yours-reviews.js?v=3"></script>
 <script src="assets/yours-quiz.js?v=15"></script>
-<script src="assets/yours-lang.js?v=22"></script>
+<script src="assets/yours-lang.js?v=25"></script>
 <script>
 function renderFooterCats(cat) {
   var el = document.getElementById('footerCats'); if (!el) return;
@@ -470,6 +478,29 @@ function bindShotViewer(list) {
     else if (e.key === 'ArrowRight') show(at - 1);
   });
 }
+
+/* arrows for the sideways rows: a mouse has nothing to swipe with. Each one
+   shows only while there is more to see on its side, in either direction. */
+Array.prototype.forEach.call(document.querySelectorAll('.rail-wrap'), function (wrap) {
+  var rail = wrap.firstElementChild, prev = wrap.querySelector('.prev'), next = wrap.querySelector('.next');
+  function update() {
+    var a = rail.getBoundingClientRect(), first = rail.firstElementChild, last = rail.lastElementChild;
+    if (!first) return;
+    var f = first.getBoundingClientRect(), l = last.getBoundingClientRect();
+    prev.hidden = Math.min(f.left, l.left) >= a.left - 2;
+    next.hidden = Math.max(f.right, l.right) <= a.right + 2;
+  }
+  wrap.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rail]');
+    if (!b) return;
+    var step = rail.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 0);
+    rail.scrollBy({ left: Number(b.getAttribute('data-rail')) * step * Math.max(1, Math.floor(rail.clientWidth / step) - 1), behavior: 'smooth' });
+  });
+  rail.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  new MutationObserver(update).observe(rail, { childList: true });
+  update();
+});
 
 /* the photo slider is a native scroller: swiping works by itself, and the
    buttons, dots and slow auto-advance only call scrollTo on it */

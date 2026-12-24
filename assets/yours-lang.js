@@ -45,7 +45,7 @@
     "روابط سريعة": "Quick links",
     "افتح الموقع على الخريطة": "Open in Maps",
     "آراء العملاء": "What customers say",
-    "سعر العرض النهارده": "Today’s offer price",
+    "سعر العرض": "Offer price",
     "تقييمات المنتج": "Product reviews",
     "لسه مفيش تقييمات للمنتج ده. جربتيه؟ قوليلنا رأيك.": "No reviews for this product yet. Tried it? Tell us what you think.",
     "جربتي المنتج ده؟": "Tried this product?",

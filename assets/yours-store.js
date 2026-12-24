@@ -1015,7 +1015,7 @@
     var p = countdownParts(o.endsAt - Date.now());
     return '<div class="offer-timer' + (opts.small ? ' small' : '') + '" data-ends="' + o.endsAt + '">' +
       '<span class="offer-timer-label">' +
-        (o.mode === 'daily' ? 'سعر العرض النهارده' : 'العرض بينتهي خلال') +
+        (o.mode === 'daily' ? 'سعر العرض' : 'العرض بينتهي خلال') +
       '</span>' +
       '<span class="offer-clock" aria-live="off">' +
         '<b class="t-h">' + twoDigits(p.h) + '</b><i>:</i><b class="t-m">' + twoDigits(p.m) + '</b><i>:</i><b class="t-s">' + twoDigits(p.s) + '</b>' +
