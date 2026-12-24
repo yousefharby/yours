@@ -240,7 +240,7 @@
     "أقرب محطة مترو: كلية البنات.": "Nearest metro station: Kolleyet El Banat.",
     "لو حابة استشارة قبل ما تختاري، كلمينا على واتساب أو عدّي علينا وإحنا نرشّحلك المناسب لشعرك.": "If you would like advice before choosing, message us on WhatsApp or drop by and we will help you pick what suits your hair.",
     "📍 افتح الموقع على الخريطة": "📍 Open the location on the map",
-    "شوفي آراء العملاء على إنستجرام": "See what customers say on Instagram",
+    "تابعينا على إنستجرام": "Follow us on Instagram",
     "إنستجرام": "Instagram",
     "بنشحن لكل محافظات مصر. المصاريف بتتحسب حسب المحافظة وتبدأ من": "We ship to every governorate in Egypt. Fees are calculated by governorate and start from",
     "القاهرة والجيزة من 1 لـ 3 أيام عمل، وباقي المحافظات من 3 لـ 5 أيام عمل.": "Cairo and Giza take 1 to 3 working days; all other governorates take 3 to 5 working days.",
