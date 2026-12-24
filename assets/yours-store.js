@@ -966,7 +966,7 @@
   }
   function applySettingsDOM() {
     refreshWaLinks();
-    Array.prototype.forEach.call(document.querySelectorAll('[data-shipping]'), function (el) { el.textContent = 'من ' + money(minShip()); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-shipping]'), function (el) { el.textContent = (el.hasAttribute('data-bare') ? '' : 'من ') + money(minShip()); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa-display]'), function (el) {
       el.textContent = '0' + waNumber().replace(/^20/, '');
     });
@@ -1219,7 +1219,23 @@
   }
 
   /* ================= INIT ================= */
+  // the desktop link row under the logo, the same on every page
+  function mountNav(page) {
+    var head = document.querySelector('.site-header');
+    if (!head || head.querySelector('.top-nav')) return;
+    var home = page === 'home' ? '' : 'index.html';
+    var links = [['index.html', 'الرئيسية'], [home + '#collections', 'المجموعات'], [home + '#problems', 'لاقي روتينك'],
+                 [home + '#reviews', 'آراء العملاء'], ['shipping.html', 'الشحن'], [home + '#visit', 'زورينا']];
+    var nav = document.createElement('nav');
+    nav.className = 'top-nav'; nav.setAttribute('aria-label', 'روابط سريعة');
+    nav.innerHTML = links.map(function (l, i) {
+      var on = (i === 0 && page === 'home') || (l[0] === 'shipping.html' && /shipping\.html/.test(location.pathname));
+      return '<a href="' + l[0] + '"' + (on ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
+    }).join('');
+    head.appendChild(nav);
+  }
   function init(opts) {
+    mountNav((opts || {}).page);
     opts = opts || {};
     state.page = opts.page || 'home';
     state.activeCategory = opts.activeCategory || null;
@@ -1247,6 +1263,7 @@
 
   global.YoursStore = {
     init: init,
+    refreshAddButtons: refreshAddButtons,
     state: state,
     toast: toast,
     openCart: openCart,
