@@ -63,7 +63,7 @@
       chooserEn: 'I want a complete, premium routine at home',
       usage: 'اغسلي بالشامبو مرتين، وبعدين البلسم من نص الطول للأطراف دقيقتين. الماسك مرة أو مرتين في الأسبوع من 5 لـ 10 دقايق. السيروم في الآخر على الشعر النص نشفان.',
       usageEn: 'Shampoo twice, then apply conditioner from mid-length to ends for 2 minutes. Use the mask once or twice a week for 5–10 minutes. Finish with the serum on towel-dried hair.',
-      price: 1700, oldPrice: null, badge: 'Luxury',
+      price: 2000, oldPrice: null, badge: 'Luxury',
       setName: 'مجموعة YOURS Luxury كاملة',
       setNameEn: 'YOURS Luxury — Complete Set',
       cardRatio: '1/1', imageFit: 'contain',
@@ -133,10 +133,10 @@
   // the full price of its set, so the saving shown on a set is what a customer
   // really saves against buying the same four pieces one by one.
   var YOURS_PRODUCTS = [
-    ['luxury-shampoo-500', 'luxury', 'شامبو Luxury — 500 مل', 'Luxury Shampoo — 500 ml', 'تنظيف وترميم ولمعان', 'Cleanse · repair · shine', 0, 425],
-    ['luxury-conditioner-500', 'luxury', 'بلسم Luxury — 500 مل', 'Luxury Conditioner — 500 ml', 'تغذية ونعومة وترميم', 'Nourish · smooth · repair', 1, 425],
-    ['luxury-mask-500', 'luxury', 'ماسك شعر Luxury — 500 مل', 'Luxury Hair Mask — 500 ml', 'تغذية وترميم واستعادة', 'Nourish · repair · restore', 2, 425],
-    ['luxury-serum-75', 'luxury', 'سيروم Luxury — 75 مل', 'Luxury Serum — 75 ml', 'نعومة ولمعان وحماية', 'Smooth · shine · protect', 3, 425],
+    ['luxury-shampoo-500', 'luxury', 'شامبو Luxury — 500 مل', 'Luxury Shampoo — 500 ml', 'تنظيف وترميم ولمعان', 'Cleanse · repair · shine', 0, 500],
+    ['luxury-conditioner-500', 'luxury', 'بلسم Luxury — 500 مل', 'Luxury Conditioner — 500 ml', 'تغذية ونعومة وترميم', 'Nourish · smooth · repair', 1, 500],
+    ['luxury-mask-500', 'luxury', 'ماسك شعر Luxury — 500 مل', 'Luxury Hair Mask — 500 ml', 'تغذية وترميم واستعادة', 'Nourish · repair · restore', 2, 500],
+    ['luxury-serum-75', 'luxury', 'سيروم Luxury — 75 مل', 'Luxury Serum — 75 ml', 'نعومة ولمعان وحماية', 'Smooth · shine · protect', 3, 500],
 
     ['hydration-shampoo-1000', 'hydration', 'شامبو Hydration — 1 لتر', 'Hydration Shampoo — 1 L', 'شامبو أرچان للشعر الجاف والتالف', 'Argan shampoo for dry and damaged hair', 0, 950],
     ['hydration-conditioner-1000', 'hydration', 'بلسم Hydration — 1 لتر', 'Hydration Conditioner — 1 L', 'بلسم ترميم بالأرچان', 'Argan repair conditioner', 1, 950],
