@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://firestore.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/yours-store.css?v=15">
-<link rel="stylesheet" href="assets/yours.css?v=51">
+<link rel="stylesheet" href="assets/yours.css?v=63">
 <title data-ar="YOURS — منتجات العناية بالشعر من خبرة الصالون | شحن لكل مصر">YOURS | Salon-grade hair care, delivered across Egypt</title>
 <meta name="description" content="YOURS shampoo, conditioner, mask and serum. Choose the Luxury, Hydration or Go set, inspect it on delivery, then pay. Shipping to every governorate in Egypt." data-ar="YOURS: شامبو وبلسم وماسك وسيروم بتركيبات زيت الزيتون والأرچان. مجموعات Luxury و Hydration و Go كاملة بأسعار المجموعة. شحن لكل محافظات مصر والدفع عند الاستلام.">
 <link rel="canonical" href="https://yoursegypt.com/">
@@ -111,11 +111,12 @@
   <div class="slider">
     <div class="slides" id="slides" dir="ltr" tabindex="0" role="region" aria-label="صور YOURS">
       <a class="slide slide-model" href="category.html?c=go"><img src="images/hero/model-go-1536.webp" width="1536" height="1024" alt="بنت ماسكة شامبو وبلسم وسيروم YOURS Go" fetchpriority="high" decoding="async"></a>
+      <a class="slide slide-luxury" href="category.html?c=luxury"><img src="images/hero/girl-luxury-face-2048.webp" srcset="images/hero/girl-luxury-face-1100.webp 1100w, images/hero/girl-luxury-face-2048.webp 2048w" sizes="(max-width: 899px) 130vw, 100vw" width="2048" height="2048" alt="بنت بشعر كيرلي ماسكة شامبو YOURS Luxury جنب وشها" loading="lazy" decoding="async"></a>
       <a class="slide slide-sets" href="#collections"><img src="images/hero/collections-2200.webp" srcset="images/hero/collections-1600.webp 1600w, images/hero/collections-2200.webp 2200w" sizes="(max-width: 699px) 190vw, 100vw" width="2200" height="1467" alt="مجموعتين YOURS Go و YOURS Luxury على رخام مع غصن زيتون" decoding="async"></a>
     </div>
     <button class="slide-btn prev" type="button" data-slide="-1" aria-label="السابق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>
     <button class="slide-btn next" type="button" data-slide="1" aria-label="التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button>
-    <div class="slide-dots" id="slideDots" aria-hidden="true"><i class="on"></i><i></i></div>
+    <div class="slide-dots" id="slideDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   </div>
 </section>
 
@@ -146,6 +147,21 @@
     <button class="slide-btn rail-btn prev" type="button" data-rail="-1" aria-label="السابق" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>
     <button class="slide-btn rail-btn next" type="button" data-rail="1" aria-label="التالي" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button>
   </div>
+  </div>
+</section>
+
+<section class="lean" aria-labelledby="leanTitle">
+  <div class="lean-inner">
+    <img class="lean-girl" src="images/hero/girl-luxury.webp" width="600" height="1411" alt="بنت لابسة أسود وماسكة شامبو YOURS Luxury وساندة على الكارت" loading="lazy" decoding="async">
+    <div class="lean-wall">
+      <div class="lean-text">
+        <h2 id="leanTitle">اتسندي على Luxury</h2>
+        <p>شامبو وبلسم وماسك 500 مل، وسيروم 75 مل. الروتين كله في مجموعة واحدة.</p>
+        <div id="leanPrice"></div>
+        <div id="leanBuy"></div>
+      </div>
+      <a class="lean-set" href="category.html?c=luxury"><img id="leanSet" alt="مجموعة YOURS Luxury" loading="lazy" decoding="async"></a>
+    </div>
   </div>
 </section>
 
@@ -219,19 +235,25 @@
 </section>
 
 <section class="moments">
-  <a class="moment" href="category.html?c=go"><img src="images/hero/go-bag-1200.webp" width="1200" height="1200" alt="مجموعة YOURS Go جوه شنطة سفر" loading="lazy" decoding="async"><span><b>Go في شنطتك</b><small>للسفر والچيم والسباحة</small></span></a>
-  <a class="moment" href="category.html?c=hydration"><img src="images/hero/hydration-shelf-1200.webp" width="1200" height="1200" alt="شامبو وبلسم YOURS Hydration لتر على رف حمام جنب كباية" loading="lazy" decoding="async"><span><b>Hydration باللتر</b><small>للشعر الجاف، ويكفي البيت كله</small></span></a>
+  <a class="moment" href="category.html?c=go"><img src="images/hero/girl-go-1600.webp" srcset="images/hero/girl-go-900.webp 900w, images/hero/girl-go-1600.webp 1600w" sizes="(max-width: 699px) 130vw, 60vw" width="1600" height="1067" alt="بنت محجبة بتطلع سيروم YOURS Go من شنطة سفر في كافيه" loading="lazy" decoding="async"><span><b>Go في شنطتك</b><small>للسفر والچيم والسباحة</small></span></a>
+  <a class="moment moment-serum" href="product.html?id=hydration-serum-100"><img src="images/hero/girl-serum-1400.webp" srcset="images/hero/girl-serum-900.webp 900w, images/hero/girl-serum-1400.webp 1400w" sizes="(max-width: 699px) 100vw, 50vw" width="1400" height="1867" alt="بنت بروب حمام ماسكة سيروم YOURS Hydration" loading="lazy" decoding="async"><span><b>سيروم Hydration</b><small>آخر خطوة، ومن غير شطف</small></span></a>
 </section>
 
 <section class="quiz-band" id="quiz">
   <div class="quiz-band-inner">
-    <figure class="strand">
+    <div class="stage">
+      <img class="stage-girl" src="images/hero/girl-quiz.webp" width="520" height="1490" alt="بنت بشعر كيرلي واقفة بتفكر" loading="lazy" decoding="async">
+      <figure class="lens">
       <video id="strandVideo" poster="images/brand/hero-poster.jpg" muted loop playsinline preload="none" width="576" height="720" aria-label="رسم توضيحي متحرك لشعرة من قريب">
         <source src="images/brand/hero.webm" type="video/webm">
         <source src="images/brand/hero.mp4" type="video/mp4">
       </video>
-      <figcaption>الشعرة من قريب · رسم توضيحي</figcaption>
-    </figure>
+        <figcaption>شعرتك من قريب · رسم توضيحي</figcaption>
+      </figure>
+      <button type="button" class="think t1" data-open-quiz>جاف؟</button>
+      <button type="button" class="think t2" data-open-quiz>هايش؟</button>
+      <button type="button" class="think t3" data-open-quiz>متقصف؟</button>
+    </div>
     <div class="quiz-band-text">
     <h2>مش عارفة تختاري؟ <em>اعملي الاختبار</em></h2>
     <p>أسئلة قصيرة عن شعرك واحتياجه، ونقولك المجموعة اللي تناسبك ليه بالظبط — ولو إجاباتك محتاجة رأي حد من الفريق، هنقولك.</p>
@@ -336,6 +358,16 @@
   </div>
 </section>
 
+<section class="finale">
+  <span class="finale-word" aria-hidden="true" dir="ltr">yours</span>
+  <img class="finale-girl" src="images/hero/girl-hydration.webp?v=2" width="760" height="1891" alt="بنت بتضحك وماسكة شامبو وماسك YOURS Hydration" loading="lazy" decoding="async">
+  <div class="finale-text">
+    <h2>شعرك، على طريقتك</h2>
+    <p>شامبو لتر، بلسم لتر، ماسك وسيروم. مجموعة Hydration للشعر الجاف والتالف.</p>
+    <a class="btn btn-dark" href="category.html?c=hydration">شوفي مجموعة Hydration</a>
+  </div>
+</section>
+
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -372,7 +404,7 @@
 <script src="assets/yours-store.js?v=50"></script>
 <script src="assets/yours-reviews.js?v=3"></script>
 <script src="assets/yours-quiz.js?v=915"></script>
-<script src="assets/yours-lang.js?v=53"></script>
+<script src="assets/yours-lang.js?v=60"></script>
 <script src="assets/yours-icons.js?v=1"></script>
 <script>
 function renderFooterCats(cat) {
@@ -428,6 +460,16 @@ function renderHome(cat) {
   document.getElementById('soonGrid').innerHTML = soon.join('');
   document.getElementById('soon').hidden = !soon.length;
   YoursStore.refreshAddButtons();
+
+  var lux = D.categoryById(cat, 'luxury');
+  document.querySelector('.lean').hidden = !(lux && lux.visible);
+  if (lux) {
+    document.getElementById('leanPrice').innerHTML = YoursStore.priceHTML(lux) + YoursStore.savingHTML(lux);
+    document.getElementById('leanBuy').innerHTML = D.stockOf(cat, lux) ? YoursStore.notifyHTML(lux, 'btn btn-dark')
+      : '<button type="button" class="btn btn-dark p-add" data-add="' + D.esc(D.setIdOf(lux.id)) + '">+ أضف المجموعة للطلب</button>';
+    if (!D.isMedia(lux.coverImg)) document.getElementById('leanSet').src = lux.coverImg;
+    YoursStore.refreshAddButtons();
+  }
 
   var hyd = D.categoryById(cat, 'hydration');
   if (hyd) document.getElementById('activesPrice').innerHTML = YoursStore.priceHTML(hyd);
@@ -514,6 +556,14 @@ function bindShotViewer(list) {
     else if (e.key === 'ArrowLeft') show(at + 1);
     else if (e.key === 'ArrowRight') show(at - 1);
   });
+}
+
+/* the cut-out women step in the first time their section is seen */
+if ('IntersectionObserver' in window) {
+  var enter = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); enter.unobserve(e.target); } });
+  }, { threshold: 0.18 });
+  Array.prototype.forEach.call(document.querySelectorAll('.lean, .quiz-band, .finale'), function (s) { s.classList.add('js-in'); enter.observe(s); });
 }
 
 /* arrows for the sideways rows: a mouse has nothing to swipe with. Each one
