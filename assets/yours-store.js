@@ -233,7 +233,7 @@
       foot.innerHTML = '';
       return;
     }
-    body.innerHTML = cart.map(lineItemHTML).join('') +
+    body.innerHTML = cart.map(lineItemHTML).join('') + cartUpgrades() +
       '<button class="add-more-btn" type="button" data-open-picker>+ أضيفي منتج تاني من أي صنف</button>';
     var pr = cartPricing();
     var sub = pr.net;
@@ -1000,6 +1000,36 @@
       '</div>';
   }
 
+  function savingHTML(c) {
+    var v = D.setSaving(state.catalog, c);
+    return v ? '<div class="set-saving"><span>القطع لوحدها ' + money(v.apart) + '</span><b>وفّري ' + money(v.saves) + '</b></div>' : '';
+  }
+  // the nudge from pieces to the whole set: how little is left to pay
+  function upgradeHTML(c, paid, attr) {
+    var v = D.setSaving(state.catalog, c);
+    if (!v) return '';
+    var more = c.price - paid;
+    return '<div class="set-upgrade"><div><b>' + esc(D.pick(c, 'setName') || D.pick(c, 'name')) + ' ' + money(c.price) + '</b><span>' +
+      (more > 0 ? 'زوّدي ' + money(more) + ' وخدي المجموعة كلها' : 'المجموعة كلها أوفر من القطع اللي اخترتيها') + '</span></div>' +
+      '<button type="button" class="btn btn-gold" ' + attr + '>' + 'خدي المجموعة' + '</button></div>';
+  }
+  function cartUpgrades() {
+    var cat = state.catalog; if (!cat) return '';
+    return D.visibleCategories(cat).map(function (c) {
+      if (!D.isSetCategory(c) || inCartQty(D.setIdOf(c.id))) return '';
+      // one of each piece is what the set replaces; extra copies stay in the cart
+      var paid = cart.reduce(function (s, i) { return s + (i.categoryId === c.id && !i.isSet ? i.price : 0); }, 0);
+      return paid ? upgradeHTML(c, paid, 'data-upgrade="' + esc(c.id) + '"') : '';
+    }).join('');
+  }
+  function upgradeToSet(catId) {
+    cart.forEach(function (i) { if (i.categoryId === catId && !i.isSet) i.qty -= 1; });
+    cart = cart.filter(function (i) { return i.qty > 0; });
+    addToCart(D.setIdOf(catId), 1, true);
+    refreshAddButtons();
+    toast('المجموعة كلها بقت في طلبك');
+  }
+
   function twoDigits(n) { return (n < 10 ? '0' : '') + n; }
   function countdownParts(ms) {
     var s = Math.max(0, Math.floor(ms / 1000));
@@ -1072,7 +1102,6 @@
     return '<article class="p-card' + (inSet ? ' in-set' : '') + '" style="--ratio:' + c.cardRatio + ';--fit:' + c.imageFit + '">' +
       '<a href="' + href + '" class="p-img' + (c.imageFit === 'contain' ? ' fit-contain' : '') + '" aria-label="' + esc(D.pick(p, 'name')) + '">' +
         D.imgTag(p.mainImg, { alt: D.pick(p, 'name'), variant: 't', loading: opts.eager ? 'eager' : 'lazy' }) +
-        (p.solo ? '<span class="p-badge solo">✦ يتباع لوحده</span>' : '') +
       '</a>' +
       '<div class="p-info">' +
         '<a href="' + href + '" style="text-decoration:none;color:inherit"><h3 class="p-name">' + esc(D.pick(p, 'name')) + '</h3></a>' +
@@ -1100,7 +1129,7 @@
         (isSet && list.length ? '<ul class="set-contents">' + list.map(function (p) {
           return '<li>' + esc(D.pick(p, 'name')) + '</li>';
         }).join('') + '</ul>' : '') +
-        '<div class="cat-card-foot">' + priceHTML(c) + offerTimerHTML(c, { small: true }) + '</div>' +
+        '<div class="cat-card-foot">' + priceHTML(c) + savingHTML(c) + offerTimerHTML(c, { small: true }) + '</div>' +
         (isSet
           ? '<div class="cat-card-actions">' +
               '<button type="button" class="btn btn-gold btn-block p-add' + (inCart ? ' added' : '') + '" data-add="' + esc(D.setIdOf(c.id)) + '">' +
@@ -1193,6 +1222,7 @@
         if (addToCart(el.getAttribute('data-add'), 1)) refreshAddButtons();
         return;
       }
+      if ((el = t.closest('[data-upgrade]'))) return upgradeToSet(el.getAttribute('data-upgrade'));
       if ((el = t.closest('[data-qty]'))) {
         var id = el.getAttribute('data-qty'), cur = inCartQty(id) + parseInt(el.getAttribute('data-delta'), 10);
         if (cur <= 0) removeItem(id); else setQty(id, cur);
@@ -1332,6 +1362,8 @@
     gridAttrs: gridAttrs,
     ratioValue: ratioValue,
     waLink: waLink,
+    savingHTML: savingHTML,
+    upgradeHTML: upgradeHTML,
     starsHTML: starsHTML,
     ratingHTML: ratingHTML,
     on: onEvent,

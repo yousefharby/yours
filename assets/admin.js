@@ -1291,7 +1291,7 @@
     var data = {
       categoryId: catId, name: name, color: $('#pColor').value.trim(), description: $('#pDesc').value.trim(),
       price: useCat ? null : Math.round(price), oldPrice: useCat ? null : (old ? Math.round(old) : null),
-      solo: setOnly ? solo : true, priceV2: true, priceV3: true,
+      solo: setOnly ? solo : true, priceV2: true, priceV3: true, priceV4: true,
       mainImg: PM.images[0], gallery: PM.images.slice(1), visible: $('#pVisible').checked, updatedAt: serverTs()
     };
     if (!existing || existing.categoryId !== catId) {

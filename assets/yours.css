@@ -961,3 +961,16 @@ body .cat-hero-media img { mix-blend-mode: multiply; }
 .ico.lead { margin-inline-end: .45em; } .ico.trail { margin-inline-start: .45em; }
 .menu-item-icon, .payment-opt-icon, .quiz-opt-ico, .cmp-icon, .drawer-empty > div, .success-icon, .quiz-assist-ico { color: #7A5F22; }
 .menu-item.active .menu-item-icon { color: var(--ink); }
+
+/* the set against its pieces */
+.set-saving { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 14.5px; color: var(--soft); width: 100%; }
+.set-saving b { color: #2F6B3A; font-weight: 800; font-size: 15.5px; }
+.set-upgrade { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 14px; padding: 16px; border-radius: 18px; background: #EADBB8; color: var(--ink); }
+.set-upgrade > div { flex: 1 1 170px; } .set-upgrade b { display: block; font-size: 15.5px; } .set-upgrade span { font-size: 14.5px; }
+.set-upgrade .btn, .set-upgrade .btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; min-height: 44px; }
+.pieces { padding-top: 56px; } .pieces[hidden] { display: none; }
+.pieces h2 { padding: 0 20px; margin-bottom: 28px; text-align: center; font-size: clamp(24px, 3vw, 36px); font-weight: 700; color: var(--ink); }
+.pieces .shop-card { flex-basis: clamp(220px, 21vw, 320px); } .pieces .rail-btn { top: calc(clamp(220px, 21vw, 320px) / 2); }
+.pieces .shop-card-name { font-size: 17px; }
+@media (min-width: 1000px) { #catGrid .shop-card { flex: 1 1 0; max-width: 560px; } #catGrid { justify-content: center; } }
+@media (max-width: 699px) { .pieces { padding-top: 40px; } .pieces .shop-card { flex-basis: 58vw; } .shop .pieces .rail-btn { top: 29vw; } }

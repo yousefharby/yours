@@ -112,6 +112,13 @@
     "+ أضيفي منتج تاني من أي صنف": "+ Add something else",
     "كمّلي تسوق": "Keep shopping",
     "— اختاري المحافظة —": "— Choose your governorate —",
+    "أو خدي القطعة لوحدها": "Or buy a single piece",
+    "خدي المجموعة": "Get the set",
+    "المجموعة كلها أوفر من القطع اللي اخترتيها": "The full set costs less than the pieces you picked",
+    "المجموعة كلها بقت في طلبك": "The full set is now in your order",
+    "في طلبك:": "In your order:",
+    "من المنتج ده": "of this product",
+    "من المجموعة دي": "of this set",
     "اختاري المحافظة": "Please choose your governorate",
     "اختاري المدينة": "Please choose your city",
     "تخطي للمحتوى": "Skip to content",
@@ -380,6 +387,9 @@
 /* Strings the site builds at runtime. Each rule rebuilds the English from the
      same parts, so a new product or a changed price needs no new entry. */
   var PATTERNS = [
+    [/^القطع لوحدها ([\d,.]+ EGP)$/, function (m) { return 'Bought separately ' + m[1]; }],
+    [/^وفّري ([\d,.]+ EGP)$/, function (m) { return 'Save ' + m[1]; }],
+    [/^زوّدي ([\d,.]+ EGP) وخدي المجموعة كلها$/, function (m) { return 'Add ' + m[1] + ' and get the whole set'; }],
     [/^([\d,.]+ EGP) (للمجموعة|للقطعة)$/, function (m) { return m[1] + (m[2] === 'للمجموعة' ? ' per set' : ' each'); }],
     [/^عرض −(\d+)%$/, function (m) { return m[1] + '% off'; }],
     [/^اتضاف "(.+)" للطلب$/, function (m) { return '"' + m[1] + '" added to your order'; }],

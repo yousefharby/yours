@@ -128,24 +128,25 @@
     }
   ];
 
-  // [id, categoryId, name, nameEn, blurb, blurbEn, order, soloPrice, soloOldPrice]
-  // soloPrice is set only for the products that may also be bought on their own.
-  // Everything else is sold as part of its collection and carries no price.
+  // [id, categoryId, name, nameEn, blurb, blurbEn, order, soloPrice]
+  // Every piece can be bought on its own. The four prices of a line add up to
+  // the full price of its set, so the saving shown on a set is what a customer
+  // really saves against buying the same four pieces one by one.
   var YOURS_PRODUCTS = [
-    ['luxury-shampoo-500', 'luxury', 'شامبو Luxury — 500 مل', 'Luxury Shampoo — 500 ml', 'تنظيف وترميم ولمعان', 'Cleanse · repair · shine', 0],
-    ['luxury-conditioner-500', 'luxury', 'بلسم Luxury — 500 مل', 'Luxury Conditioner — 500 ml', 'تغذية ونعومة وترميم', 'Nourish · smooth · repair', 1],
-    ['luxury-mask-500', 'luxury', 'ماسك شعر Luxury — 500 مل', 'Luxury Hair Mask — 500 ml', 'تغذية وترميم واستعادة', 'Nourish · repair · restore', 2],
-    ['luxury-serum-75', 'luxury', 'سيروم Luxury — 75 مل', 'Luxury Serum — 75 ml', 'نعومة ولمعان وحماية', 'Smooth · shine · protect', 3],
+    ['luxury-shampoo-500', 'luxury', 'شامبو Luxury — 500 مل', 'Luxury Shampoo — 500 ml', 'تنظيف وترميم ولمعان', 'Cleanse · repair · shine', 0, 425],
+    ['luxury-conditioner-500', 'luxury', 'بلسم Luxury — 500 مل', 'Luxury Conditioner — 500 ml', 'تغذية ونعومة وترميم', 'Nourish · smooth · repair', 1, 425],
+    ['luxury-mask-500', 'luxury', 'ماسك شعر Luxury — 500 مل', 'Luxury Hair Mask — 500 ml', 'تغذية وترميم واستعادة', 'Nourish · repair · restore', 2, 425],
+    ['luxury-serum-75', 'luxury', 'سيروم Luxury — 75 مل', 'Luxury Serum — 75 ml', 'نعومة ولمعان وحماية', 'Smooth · shine · protect', 3, 425],
 
-    ['hydration-shampoo-1000', 'hydration', 'شامبو Hydration — 1 لتر', 'Hydration Shampoo — 1 L', 'شامبو أرچان للشعر الجاف والتالف', 'Argan shampoo for dry and damaged hair', 0],
-    ['hydration-conditioner-1000', 'hydration', 'بلسم Hydration — 1 لتر', 'Hydration Conditioner — 1 L', 'بلسم ترميم بالأرچان', 'Argan repair conditioner', 1],
-    ['hydration-mask-500', 'hydration', 'ماسك Hydration — 500 مل', 'Hydration Hair Mask — 500 ml', 'تغذية مركزة للشعر الجاف', 'Intensive nutrition for dry hair', 2, 450, 750],
-    ['hydration-serum-100', 'hydration', 'سيروم Hydration — 100 مل', 'Hydration Serum — 100 ml', 'تغذية وحماية للشعر التالف', 'Nutrition and protection for damaged hair', 3, 450, 750],
+    ['hydration-shampoo-1000', 'hydration', 'شامبو Hydration — 1 لتر', 'Hydration Shampoo — 1 L', 'شامبو أرچان للشعر الجاف والتالف', 'Argan shampoo for dry and damaged hair', 0, 950],
+    ['hydration-conditioner-1000', 'hydration', 'بلسم Hydration — 1 لتر', 'Hydration Conditioner — 1 L', 'بلسم ترميم بالأرچان', 'Argan repair conditioner', 1, 950],
+    ['hydration-mask-500', 'hydration', 'ماسك Hydration — 500 مل', 'Hydration Hair Mask — 500 ml', 'تغذية مركزة للشعر الجاف', 'Intensive nutrition for dry hair', 2, 450],
+    ['hydration-serum-100', 'hydration', 'سيروم Hydration — 100 مل', 'Hydration Serum — 100 ml', 'تغذية وحماية للشعر التالف', 'Nutrition and protection for damaged hair', 3, 450],
 
-    ['go-shampoo-250', 'go', 'شامبو Go — 250 مل', 'Go Shampoo — 250 ml', 'تنظيف وانتعاش وترميم', 'Cleanse · refresh · repair', 0],
-    ['go-conditioner-250', 'go', 'بلسم Go — 250 مل', 'Go Conditioner — 250 ml', 'تغذية ونعومة وفك التشابك', 'Nourish · soften · detangle', 1],
-    ['go-mask-250', 'go', 'ماسك شعر Go — 250 مل', 'Go Hair Mask — 250 ml', 'تغذية وترميم وتقوية', 'Nourish · repair · strengthen', 2],
-    ['go-serum-50', 'go', 'سيروم Go — 50 مل', 'Go Serum — 50 ml', 'نعومة ولمعان وحماية', 'Smooth · shine · protect', 3]
+    ['go-shampoo-250', 'go', 'شامبو Go — 250 مل', 'Go Shampoo — 250 ml', 'تنظيف وانتعاش وترميم', 'Cleanse · refresh · repair', 0, 200],
+    ['go-conditioner-250', 'go', 'بلسم Go — 250 مل', 'Go Conditioner — 250 ml', 'تغذية ونعومة وفك التشابك', 'Nourish · soften · detangle', 1, 200],
+    ['go-mask-250', 'go', 'ماسك شعر Go — 250 مل', 'Go Hair Mask — 250 ml', 'تغذية وترميم وتقوية', 'Nourish · repair · strengthen', 2, 200],
+    ['go-serum-50', 'go', 'سيروم Go — 50 مل', 'Go Serum — 50 ml', 'نعومة ولمعان وحماية', 'Smooth · shine · protect', 3, 200]
   ];
 
   var SEED_PRODUCTS = YOURS_PRODUCTS.map(function (p) {
@@ -201,14 +202,13 @@
       return { id: c.id, data: merged };
     });
   }
-  // Same idea for products: only the ones marked solo in the seed carry a price
-  // of their own; the rest are sold inside their set and must not show one.
+  // Same idea for products, stamped priceV4 once the owner saves one himself.
   function applyProductPriceDefaults(rawProds) {
     return rawProds.map(function (p) {
       var sp = SEED_PRODUCTS.filter(function (x) { return x.id === p.id; })[0];
       if (!sp) return p;
       var d = p.data || {};
-      if (d.priceV3 === true) return p;
+      if (d.priceV4 === true) return p;
       var merged = {};
       Object.keys(d).forEach(function (k) { merged[k] = d[k]; });
       merged.price = sp.price || null;
@@ -458,7 +458,9 @@
         return { label: sp.label || '', value: sp.value || '', labelEn: sp.labelEn || '', valueEn: sp.valueEn || '' };
       }),
       order: num(d.order, 999),
-      visible: d.visible !== false
+      visible: d.visible !== false,
+      // carried through the snapshot, or the site would undo a price set in the admin
+      priceV3: d.priceV3 === true
     };
   }
   function normalizeProduct(id, d) {
@@ -494,7 +496,8 @@
       faqsEn: Array.isArray(d.faqsEn) ? d.faqsEn.filter(function (f) { return f && f.q; }) : [],
       afterTreatment: d.afterTreatment === true,
       detailsPending: d.pending === true,
-      detailsV1: d.detailsV1 === true
+      detailsV1: d.detailsV1 === true,
+      priceV4: d.priceV4 === true
     };
   }
   function byOrder(a, b) { return (a.order - b.order) || String(a.name).localeCompare(String(b.name), 'ar'); }
@@ -690,7 +693,7 @@
   }
 
   /* ---------------- Catalog ---------------- */
-  var CACHE_KEY = 'yours_catalog_v3';   // bumped with the collection pricing: no visitor keeps an old cached price
+  var CACHE_KEY = 'yours_catalog_v4';   // bumped with the collection pricing: no visitor keeps an old cached price
 
   function buildCatalog(rawCats, rawProds, settings, source) {
     var categories = rawCats.map(function (c) { return normalizeCategory(c.id, c.data); }).sort(byOrder);
@@ -972,6 +975,15 @@
     var old = (p && p.oldPrice) || (p && !p.price && c ? c.oldPrice : null);
     return old && old > price ? old : null;
   }
+  // What the set saves against its pieces bought one by one. Null unless every
+  // piece really is on sale at its own price, so the figure is always true.
+  function setSaving(cat, c) {
+    if (!c || !isSetCategory(c)) return null;
+    var list = productsOf(cat, c.id);
+    if (list.length < 2 || !list.every(function (p) { return p.solo && p.price; })) return null;
+    var apart = list.reduce(function (s, p) { return s + p.price; }, 0);
+    return apart > c.price ? { apart: apart, saves: apart - c.price, count: list.length } : null;
+  }
   function shippingZoneFor(cat, gov) {
     var sh = (cat && cat.shipping) || normalizeShipping(null);
     var zid = sh.govZones[gov];
@@ -1152,7 +1164,7 @@
     isMedia: isMedia, imgTag: imgTag, hydrateMedia: hydrateMedia,
     primeMedia: function (key, dataUrl) { mediaCache[key] = dataUrl; }, mediaDocId: mediaDocId, absoluteUrl: absoluteUrl, BLANK: BLANK,
     loadCatalog: loadCatalog, refreshCatalog: refreshCatalog, seedCatalog: seedCatalog,
-    visibleCategories: visibleCategories, categoryById: categoryById, productById: productById, normalizeReviews: normalizeReviews, reviewsOf: reviewsOf, productsOf: productsOf,
+    visibleCategories: visibleCategories, categoryById: categoryById, productById: productById, normalizeReviews: normalizeReviews, reviewsOf: reviewsOf, productsOf: productsOf, setSaving: setSaving,
     isProductAvailable: isProductAvailable, isBuyable: isBuyable, effectivePrice: effectivePrice, effectiveOldPrice: effectiveOldPrice, productImages: productImages,
     isSetId: isSetId, setIdOf: setIdOf, categoryOfSetId: categoryOfSetId, isSetCategory: isSetCategory,
     setProductOf: setProductOf, buyableById: buyableById, buyables: buyables,
