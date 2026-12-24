@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://firestore.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/yours-store.css?v=15">
-<link rel="stylesheet" href="assets/yours.css?v=14">
+<link rel="stylesheet" href="assets/yours.css?v=16">
 <title>YOURS — منتجات العناية بالشعر من خبرة الصالون | شحن لكل مصر</title>
 <meta name="description" content="YOURS: شامبو وبلسم وماسك وسيروم بتركيبات زيت الزيتون والأرچان. مجموعات Luxury و Hydration و Go كاملة بأسعار المجموعة. شحن لكل محافظات مصر والدفع عند الاستلام.">
 <link rel="canonical" href="https://yoursegypt.com/">
@@ -98,11 +98,9 @@
 <main id="main">
 
 <section class="hero">
-  <div class="hero-video" aria-hidden="true">
-    <video poster="images/brand/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" tabindex="-1">
-      <source src="images/brand/hero.webm" type="video/webm">
-      <source src="images/brand/hero.mp4" type="video/mp4">
-    </video>
+  <div class="hero-duo">
+    <a href="category.html?c=go"><img src="images/hero/model-go-1536.webp" srcset="images/hero/model-go-768.webp 768w, images/hero/model-go-1536.webp 1536w" sizes="(max-width: 699px) 150vw, 50vw" width="1536" height="1024" alt="بنت ماسكة شامبو وبلسم وسيروم YOURS Go" fetchpriority="high" decoding="async"></a>
+    <a href="#collections"><img src="images/hero/collections-1600.webp" srcset="images/hero/collections-800.webp 800w, images/hero/collections-1600.webp 1600w" sizes="(max-width: 699px) 100vw, 50vw" width="1600" height="1067" alt="مجموعتين YOURS Go و YOURS Luxury على رخام مع غصن زيتون" decoding="async"></a>
   </div>
   <div class="hero-content">
     <span class="hero-rule" aria-hidden="true"></span>
@@ -113,11 +111,6 @@
       <a href="#collections" class="btn btn-gold">اكتشفي مجموعات YOURS</a>
       <a class="btn btn-gold-outline" data-wa-link data-wa-text="السلام عليكم، عايزة استشارة عن العناية بشعري ومنتجات YOURS المناسبة ليا" href="https://wa.me/201026212478" target="_blank" rel="noopener">استشيري خبراء العناية بشعرك</a>
     </div>
-  </div>
-  <div class="hero-lineup" aria-hidden="true">
-    <figure><img src="images/products/hydration-shampoo-1000.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure><img src="images/products/luxury-shampoo-500.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure><img src="images/products/go-shampoo-250.jpg" alt="" loading="eager" decoding="async"></figure>
   </div>
 </section>
 
@@ -145,6 +138,32 @@
   </div>
 </section>
 
+<section class="actives" id="actives">
+  <div class="actives-inner">
+    <div class="actives-head">
+      <h2>الأرچان وبروتين الحرير</h2>
+      <p>من المكونات الفعّالة في شامبو YOURS Hydration، زي ما هي مكتوبة على العبوة.</p>
+    </div>
+    <div class="actives-grid">
+      <div class="actives-chain">
+        <div class="active-card"><h3>تغذية وحماية</h3><p>زيت الأرچان بيغذّي الشعر ويحميه.</p></div>
+        <div class="active-core">زيت الأرچان<i>+</i>بروتين الحرير</div>
+        <div class="active-card"><h3>لمعان ونعومة</h3><p>بروتين الحرير بيزوّد لمعان الشعر ونعومته.</p></div>
+      </div>
+      <figure class="actives-photo">
+        <img src="images/hero/argan-1200.webp" width="1200" height="800" alt="حبوب أرچان وطبق صغير فيه زيت أرچان" loading="lazy" decoding="async">
+        <figcaption><b>ومعاهم في نفس العبوة</b><span>كيراتين متحلل، بانثينول (برو-فيتامين B5)، وخلاصة ألوفيرا.</span></figcaption>
+      </figure>
+    </div>
+    <div class="actives-buy">
+      <img src="images/products/hydration-shampoo-1000.jpg" width="96" height="96" alt="شامبو YOURS Hydration لتر" loading="lazy" decoding="async">
+      <div class="actives-buy-text"><b>مجموعة YOURS Hydration</b><span>شامبو وبلسم وماسك وسيروم</span></div>
+      <div id="activesPrice"></div>
+      <a class="btn btn-gold" href="category.html?c=hydration">شوفي المجموعة</a>
+    </div>
+  </div>
+</section>
+
 <section class="problems" id="problems">
   <div class="problems-inner">
     <div class="section-head">
@@ -166,11 +185,19 @@
 
 <section class="quiz-band" id="quiz">
   <div class="quiz-band-inner">
-    <span class="hero-rule" aria-hidden="true"></span>
+    <figure class="strand">
+      <video id="strandVideo" poster="images/brand/hero-poster.jpg" muted loop playsinline preload="none" width="576" height="720" aria-label="رسم توضيحي متحرك لشعرة من قريب">
+        <source src="images/brand/hero.webm" type="video/webm">
+        <source src="images/brand/hero.mp4" type="video/mp4">
+      </video>
+      <figcaption>الشعرة من قريب · رسم توضيحي</figcaption>
+    </figure>
+    <div class="quiz-band-text">
     <h2>مش عارفة تختاري؟ <em>اعملي الاختبار</em></h2>
     <p>أسئلة قصيرة عن شعرك واحتياجه، ونقولك المجموعة اللي تناسبك ليه بالظبط — ولو إجاباتك محتاجة رأي حد من الفريق، هنقولك.</p>
     <button type="button" class="btn btn-gold" data-open-quiz>ابدئي الاختبار</button>
     <small>أقل من دقيقة · من غير تسجيل ولا بيانات</small>
+    </div>
   </div>
 </section>
 
@@ -316,7 +343,7 @@
 <script src="assets/yours-store.js?v=15"></script>
 <script src="assets/yours-reviews.js?v=1"></script>
 <script src="assets/yours-quiz.js?v=15"></script>
-<script src="assets/yours-lang.js?v=14"></script>
+<script src="assets/yours-lang.js?v=16"></script>
 <script>
 function renderFooterCats(cat) {
   var el = document.getElementById('footerCats'); if (!el) return;
@@ -345,6 +372,9 @@ function renderHome(cat) {
     document.getElementById('soloGrid').innerHTML =
       '<div class="' + g.cls + '" style="' + g.style + '">' + solo.map(function (p) { return YoursStore.productCardHTML(p); }).join('') + '</div>';
   }
+
+  var hyd = D.categoryById(cat, 'hydration');
+  if (hyd) document.getElementById('activesPrice').innerHTML = YoursStore.priceHTML(hyd);
 
   var ht = cat.theme && cat.theme.heroText;
   if (ht) {
@@ -429,6 +459,16 @@ function bindShotViewer(list) {
     else if (e.key === 'ArrowRight') show(at - 1);
   });
 }
+
+/* the strand video loads and plays only while it is on screen, and stays a
+   still picture for anyone who asked their phone for less motion */
+(function () {
+  var v = document.getElementById('strandVideo');
+  if (!v || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+  }, { threshold: .25 }).observe(v);
+})();
 
 YoursStore.init({ page: 'home', onCatalog: renderHome });
 </script>
