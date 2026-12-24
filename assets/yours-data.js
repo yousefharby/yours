@@ -32,7 +32,7 @@
       instapayLink: 'https://ipn.eg/S/monagalal8811/instapay/7m13Kd',
       instapayHandle: 'monagalal8811@instapay',
       walletNumber: '01069000231',
-      instagram: 'https://www.instagram.com/monagalal_beauty_treatment/',
+      instagram: 'https://www.instagram.com/yours_hair_care/',
       mapLink: 'https://maps.google.com/maps?q=30.081823348999023%2C31.334108352661133&z=17&hl=en',
       address: '٣ شارع محمد الدهان من شمس الدين الذهبي، أرض الجولف، بجوار مسجد حفصة — أقرب محطة مترو: كلية البنات',
       addressEn: '3 Mohamed El-Dahan St., off Shams El-Din El-Zahaby, Ard El-Golf — next to Hafsa Mosque (nearest metro: Kolleyet El-Banat)',
