@@ -1002,7 +1002,7 @@
 
   function savingHTML(c) {
     var v = D.setSaving(state.catalog, c);
-    return v ? '<div class="set-saving"><span>القطع لوحدها ' + money(v.apart) + '</span><b>وفّري ' + money(v.saves) + '</b></div>' : '';
+    return v ? '<div class="set-saving"><span>المجموعة كاملة قبل الخصم ' + money(v.apart) + '</span><b>وفّري ' + money(v.saves) + '</b></div>' : '';
   }
   // the nudge from pieces to the whole set: how little is left to pay
   function upgradeHTML(c, paid, attr) {

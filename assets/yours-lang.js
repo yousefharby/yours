@@ -387,7 +387,7 @@
 /* Strings the site builds at runtime. Each rule rebuilds the English from the
      same parts, so a new product or a changed price needs no new entry. */
   var PATTERNS = [
-    [/^القطع لوحدها ([\d,.]+ EGP)$/, function (m) { return 'Bought separately ' + m[1]; }],
+    [/^المجموعة كاملة قبل الخصم ([\d,.]+ EGP)$/, function (m) { return 'Full set before discount ' + m[1]; }],
     [/^وفّري ([\d,.]+ EGP)$/, function (m) { return 'Save ' + m[1]; }],
     [/^زوّدي ([\d,.]+ EGP) وخدي المجموعة كلها$/, function (m) { return 'Add ' + m[1] + ' and get the whole set'; }],
     [/^([\d,.]+ EGP) (للمجموعة|للقطعة)$/, function (m) { return m[1] + (m[2] === 'للمجموعة' ? ' per set' : ' each'); }],
