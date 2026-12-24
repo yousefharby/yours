@@ -1009,11 +1009,11 @@
 
   function stockBadgeHTML(thing) {
     var st = D.stockOf(state.catalog, thing);
-    return st ? '<span class="stock-badge">' + (st === 'soon' ? 'قريبًا' : 'نفذ من المخزون') + '</span>' : '';
+    return st ? '<span class="stock-badge">' + (st === 'soon' ? 'قريبًا' : 'Sold Out') + '</span>' : '';
   }
   // takes the place of every buy button on something that cannot be bought
   function notifyHTML(thing, cls) {
-    return '<a class="' + cls + ' notify" target="_blank" rel="noopener" href="' + esc(waLink('السلام عليكم، بلّغوني لما يتوفر: ' + thing.name)) + '">بلّغيني لما يتوفر</a>';
+    return '<a class="' + cls + ' notify" target="_blank" rel="noopener" href="' + esc(waLink((D.isEn() ? 'Hello, please tell me when this is available: ' : 'السلام عليكم، بلّغوني لما يتوفر: ') + D.pick(thing, 'name'))) + '">بلّغيني لما يتوفر</a>';
   }
   function savingHTML(c) {
     var v = D.setSaving(state.catalog, c);

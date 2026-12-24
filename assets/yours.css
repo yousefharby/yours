@@ -983,3 +983,14 @@ body .cat-hero-media img { mix-blend-mode: multiply; }
 .shop-card-img[href^="product"] img[src*="/care-"] { mix-blend-mode: normal; }
 .stock-box { margin: 16px 0; padding: 20px; border-radius: 20px; background: var(--cream); } .stock-box .stock-badge { position: static; display: inline-block; } .stock-box p { margin: 12px 0 14px; font-size: 15.5px; line-height: 1.8; color: var(--ink); } .stock-box .btn { justify-content: center; }
 .no-stock .buy-row, .no-stock .btn-stack, .no-stock #stickyBuy, .no-stock .viewers, .no-stock .price-ship { display: none !important; }
+
+/* English type: Jost for reading, Playfair for headings, after the packaging */
+html[lang="en"] body, html[lang="en"] button, html[lang="en"] input, html[lang="en"] select, html[lang="en"] textarea { font-family: 'Jost', 'Cairo', sans-serif; }
+html[lang="en"] body { font-size: 17px; }
+html[lang="en"] :is(.shop-head h1, .section-head h2, .actives-head h2, .reviews-inner > h2, .about-inner h2, .visit-body h2, .quiz-band h2, .pieces h2, .p-reviews h2, .pd-head, .more h2, .cat-info h1, .cat-products h2, .cat-routine h2, .compare-block h2, .pi h1, .moment b, .page h1) { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; letter-spacing: -.005em; line-height: 1.2; }
+html[lang="en"] .shop-head h1 em, html[lang="en"] .quiz-band h2 em { font-family: inherit; }
+html[lang="en"] .shop-head h1 em { font-style: italic; }
+html[lang="en"] :is(.shop-card-name, .p-name, .cat-card-name, .active-card h3, .routine-steps h3, .sp-card h3, .faq-item summary, .problem-card span, .menu-item, .top-nav a, .btn, .price-now, .trust-item b) { font-weight: 600; }
+html[lang="en"] .top-nav a { font-weight: 500; font-size: 16.5px; }
+html[lang="en"] .btn { letter-spacing: .01em; font-size: 16.5px; }
+html[lang="en"] body { font-variant-numeric: lining-nums; }

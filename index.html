@@ -1,31 +1,41 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
+<script>
+/* language before first paint: English unless Arabic was chosen. The page stays
+   hidden only until its text is in the right language. */
+(function (h) {
+  var ar = false; try { ar = localStorage.getItem('yours_lang') === 'ar'; } catch (e) {}
+  h.lang = ar ? 'ar' : 'en'; h.dir = ar ? 'rtl' : 'ltr';
+  if (!ar) { h.className += ' tr'; setTimeout(function () { h.classList.remove('tr'); }, 2500); }
+})(document.documentElement);
+</script>
+<style>html.tr body { visibility: hidden; }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="images/brand/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/yours-store.css?v=15">
-<link rel="stylesheet" href="assets/yours.css?v=40">
-<title>YOURS — منتجات العناية بالشعر من خبرة الصالون | شحن لكل مصر</title>
-<meta name="description" content="YOURS: شامبو وبلسم وماسك وسيروم بتركيبات زيت الزيتون والأرچان. مجموعات Luxury و Hydration و Go كاملة بأسعار المجموعة. شحن لكل محافظات مصر والدفع عند الاستلام.">
+<link rel="stylesheet" href="assets/yours.css?v=51">
+<title data-ar="YOURS — منتجات العناية بالشعر من خبرة الصالون | شحن لكل مصر">YOURS | Salon-grade hair care, delivered across Egypt</title>
+<meta name="description" content="YOURS shampoo, conditioner, mask and serum. Choose the Luxury, Hydration or Go set, inspect it on delivery, then pay. Shipping to every governorate in Egypt." data-ar="YOURS: شامبو وبلسم وماسك وسيروم بتركيبات زيت الزيتون والأرچان. مجموعات Luxury و Hydration و Go كاملة بأسعار المجموعة. شحن لكل محافظات مصر والدفع عند الاستلام.">
 <link rel="canonical" href="https://yoursegypt.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YOURS">
-<meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="YOURS — منتجات العناية بالشعر من خبرة الصالون | شحن لكل مصر">
-<meta property="og:description" content="YOURS: شامبو وبلسم وماسك وسيروم بتركيبات زيت الزيتون والأرچان. مجموعات Luxury و Hydration و Go كاملة بأسعار المجموعة. شحن لكل محافظات مصر والدفع عند الاستلام.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="YOURS | Salon-grade hair care, delivered across Egypt">
+<meta property="og:description" content="YOURS shampoo, conditioner, mask and serum. Choose the Luxury, Hydration or Go set, inspect it on delivery, then pay. Shipping to every governorate in Egypt.">
 <meta property="og:url" content="https://yoursegypt.com/">
 <meta property="og:image" content="https://yoursegypt.com/images/brand/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="YOURS — منتجات العناية بالشعر من خبرة الصالون | شحن لكل مصر">
-<meta name="twitter:description" content="YOURS: شامبو وبلسم وماسك وسيروم بتركيبات زيت الزيتون والأرچان. مجموعات Luxury و Hydration و Go كاملة بأسعار المجموعة. شحن لكل محافظات مصر والدفع عند الاستلام.">
+<meta name="twitter:title" content="YOURS | Salon-grade hair care, delivered across Egypt">
+<meta name="twitter:description" content="YOURS shampoo, conditioner, mask and serum. Choose the Luxury, Hydration or Go set, inspect it on delivery, then pay. Shipping to every governorate in Egypt.">
 <meta name="twitter:image" content="https://yoursegypt.com/images/brand/og.jpg">
 <script type="application/ld+json">
 {
@@ -130,7 +140,7 @@
   </div>
   </div>
   <div class="pieces" id="soon" hidden>
-  <h2>جاي قريب من YOURS</h2>
+  <h2>YOURS Care</h2>
   <div class="rail-wrap">
   <div class="shop-rail" id="soonGrid" role="list"></div>
     <button class="slide-btn rail-btn prev" type="button" data-rail="-1" aria-label="السابق" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>
@@ -357,12 +367,12 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 </a>
 
-<script src="assets/yours-data.js?v=40"></script>
+<script src="assets/yours-data.js?v=50"></script>
 <script src="assets/yours-pixel.js?v=1"></script>
-<script src="assets/yours-store.js?v=41"></script>
+<script src="assets/yours-store.js?v=50"></script>
 <script src="assets/yours-reviews.js?v=3"></script>
 <script src="assets/yours-quiz.js?v=915"></script>
-<script src="assets/yours-lang.js?v=41"></script>
+<script src="assets/yours-lang.js?v=51"></script>
 <script src="assets/yours-icons.js?v=1"></script>
 <script>
 function renderFooterCats(cat) {
@@ -405,7 +415,7 @@ function renderHome(cat) {
   var pieces = [], soon = [];
   cats.forEach(function (c) {
     D.productsOf(cat, c.id).forEach(function (p) {
-      if (p.solo) (p.stock === 'soon' ? soon : pieces).push(shopCard({
+      if (p.solo) (D.isSetCategory(c) ? pieces : soon).push(shopCard({
         thing: p, href: 'product.html?id=' + encodeURIComponent(p.id), img: p.mainImg, name: D.pick(p, 'name'),
         tag: D.pick(p, 'color') || D.pick(c, 'tagline'), ids: [p.id], add: p.id, label: '+ أضف للطلب'
       }));

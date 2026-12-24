@@ -352,7 +352,7 @@
         reviews: D.normalizeReviews(S.store.reviews),
         // The offers are prices and deadlines — public by nature, and the
         // storefront needs them to show the right price and the right clock.
-        extrasV1: S.extrasDone === true,
+        extrasV1: S.extrasDone === true, extrasV2: S.extrasDone === true,
         offersV1: S.store.offersV1 === true,
         offers: D.normalizeOffers(S.store.offersV1 === true ? S.store.offers : D.SEED_OFFERS)
       },
@@ -374,12 +374,14 @@
     S.extrasAsked = true;
     var ref = db.collection('meta').doc('extras');
     ref.get().then(function (d) {
-      if (d.exists) return;
-      var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); delete o.id; o.createdAt = serverTs(); return o; };
+      var ver = d.exists ? num(d.data().version, 1) : 0;
+      if (ver >= 2) return;
+      var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); delete o.id; if (!ver) o.createdAt = serverTs(); return o; };
       var ops = [];
-      if (!catById(D.EXTRA_CATEGORY.id)) ops.push({ type: 'set', col: 'categories', id: D.EXTRA_CATEGORY.id, data: strip(D.EXTRA_CATEGORY) });
-      D.EXTRA_PRODUCTS.forEach(function (p) { if (!prodById(p.id)) ops.push({ type: 'set', col: 'products', id: p.id, data: strip(p) }); });
-      ops.push({ type: 'set', col: 'meta', id: 'extras', data: { addedAt: serverTs() } });
+      // first run adds them all; the second version refreshes only those still there
+      if (!!catById(D.EXTRA_CATEGORY.id) === !!ver) ops.push({ type: 'set', col: 'categories', id: D.EXTRA_CATEGORY.id, data: strip(D.EXTRA_CATEGORY), merge: true });
+      D.EXTRA_PRODUCTS.forEach(function (p) { if (!!prodById(p.id) === !!ver) ops.push({ type: 'set', col: 'products', id: p.id, data: strip(p), merge: true }); });
+      ops.push({ type: 'set', col: 'meta', id: 'extras', data: { version: 2, addedAt: serverTs() } });
       return commitOps(ops);
     }).then(function () { S.extrasDone = true; scheduleSnapshot(); }).catch(function (e) { S.extrasAsked = false; console.warn('extras', e); });
   }

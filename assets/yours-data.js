@@ -157,12 +157,12 @@
     };
   });
 
-  /* ---------------- YOURS Care: announced, not on sale yet --------------
-     Every one carries stock 'soon', so nothing here can be ordered. The admin
+  /* ---------------- YOURS Care: listed, out of stock --------------
+     Every one is out of stock, so nothing here can be ordered. The admin
      writes them to the database on its first run (meta/extras); until then
      the storefront adds them itself. After that the owner's copy is the only
      one, including anything he deletes. */
-  var EXTRA_CATEGORY = {"id": "care", "order": 3, "visible": true, "icon": "🎁", "name": "YOURS Care", "nameEn": "YOURS Care", "shortName": "Care", "tagline": "إكسسوارات الشعر والعناية بالجسم", "taglineEn": "Hair accessories and body care", "description": "منتجات جديدة بنجهزها دلوقتي. دوسي \"بلّغيني\" على اللي يعجبك وهنكلمك أول ما ينزل.", "descriptionEn": "New products on the way. Tap \"Tell me when it's here\" on the ones you like and we will message you as soon as they arrive.", "price": 0, "oldPrice": null, "setOnly": false, "imageFit": "cover", "cardRatio": "1/1", "coverImg": "images/products/care-towel-cream.jpg", "specs": []};
+  var EXTRA_CATEGORY = {"id": "care", "order": 3, "visible": true, "icon": "🎁", "name": "YOURS Care", "nameEn": "YOURS Care", "shortName": "Care", "tagline": "إكسسوارات الشعر والعناية بالجسم", "taglineEn": "Hair accessories and body care", "description": "إكسسوارات للشعر ومنتجات للعناية بالجسم. دوسي \"بلّغيني\" على اللي يعجبك وهنكلمك أول ما يتوفر.", "descriptionEn": "Hair accessories and body care. Tap \"Tell me when it's here\" on the ones you like and we will message you as soon as they are available.", "price": 0, "oldPrice": null, "setOnly": false, "imageFit": "cover", "cardRatio": "1/1", "coverImg": "images/products/care-towel-cream.jpg", "specs": []};
   var EXTRA_PRODUCTS = [
    {
     "id": "care-towel-olive",
@@ -174,7 +174,7 @@
     "price": 249,
     "oldPrice": null,
     "solo": true,
-    "stock": "soon",
+    "stock": "out",
     "description": "تربون مايكروفايبر بيتلف على الشعر المبلول ويتقفل بزرار، بلوجو YOURS مطرز.",
     "descriptionEn": "A microfiber turban that wraps wet hair and fastens with a button, with the YOURS logo embroidered.",
     "order": 0,
@@ -194,7 +194,7 @@
     "price": 249,
     "oldPrice": null,
     "solo": true,
-    "stock": "soon",
+    "stock": "out",
     "description": "تربون مايكروفايبر بيتلف على الشعر المبلول ويتقفل بزرار، بلوجو YOURS مطرز.",
     "descriptionEn": "A microfiber turban that wraps wet hair and fastens with a button, with the YOURS logo embroidered.",
     "order": 1,
@@ -214,7 +214,7 @@
     "price": 249,
     "oldPrice": null,
     "solo": true,
-    "stock": "soon",
+    "stock": "out",
     "description": "تربون مايكروفايبر بيتلف على الشعر المبلول ويتقفل بزرار، بلوجو YOURS مطرز.",
     "descriptionEn": "A microfiber turban that wraps wet hair and fastens with a button, with the YOURS logo embroidered.",
     "order": 2,
@@ -232,7 +232,7 @@
     "price": 180,
     "oldPrice": null,
     "solo": true,
-    "stock": "soon",
+    "stock": "out",
     "description": "بونيه واسع بأستك حوالين الشعر، بلوجو YOURS مطرز.",
     "descriptionEn": "A roomy bonnet with an elastic edge and the YOURS logo embroidered.",
     "order": 3,
@@ -250,7 +250,7 @@
     "price": 120,
     "oldPrice": null,
     "solo": true,
-    "stock": "soon",
+    "stock": "out",
     "description": "مشط شفاف بأسنان واسعة، لتسريح الشعر من غير شد.",
     "descriptionEn": "A clear comb with wide-set teeth, for combing without pulling.",
     "order": 4,
@@ -268,7 +268,7 @@
     "price": 140,
     "oldPrice": null,
     "solo": true,
-    "stock": "soon",
+    "stock": "out",
     "description": "مشط شفاف بأسنان واسعة وإيد مريحة وفتحة للتعليق.",
     "descriptionEn": "A clear wide-tooth comb with a handle and a hole for hanging.",
     "order": 5,
@@ -279,16 +279,16 @@
    {
     "id": "care-souffle-500",
     "categoryId": "care",
-    "name": "بودي سوفليه — 500 مل",
-    "nameEn": "Body Soufflé — 500 ml",
+    "name": "بودي سوفليه — العبوة السودا",
+    "nameEn": "Body Soufflé — Black Bottle",
     "color": "كريم ترطيب للجسم",
     "colorEn": "Moisturising body cream",
-    "price": 390,
+    "price": 490,
     "oldPrice": null,
     "solo": true,
-    "stock": "soon",
-    "description": "كريم ترطيب للجسم في عبوة 500 مل بمضخة.",
-    "descriptionEn": "A moisturising body cream in a 500 ml pump bottle.",
+    "stock": "out",
+    "description": "كريم ترطيب للجسم، حجم كبير، في عبوة سودا بمضخة.",
+    "descriptionEn": "A moisturising body cream in a large black pump bottle.",
     "order": 6,
     "visible": true,
     "mainImg": "images/products/care-souffle-500.jpg",
@@ -297,16 +297,16 @@
    {
     "id": "care-souffle-300",
     "categoryId": "care",
-    "name": "بودي سوفليه — 300 مل",
-    "nameEn": "Body Soufflé — 300 ml",
+    "name": "بودي سوفليه — العبوة الشفافة",
+    "nameEn": "Body Soufflé — Clear Bottle",
     "color": "كريم ترطيب للجسم",
     "colorEn": "Moisturising body cream",
-    "price": 280,
+    "price": 490,
     "oldPrice": null,
     "solo": true,
-    "stock": "soon",
-    "description": "كريم ترطيب للجسم في عبوة 300 مل بمضخة.",
-    "descriptionEn": "A moisturising body cream in a 300 ml pump bottle.",
+    "stock": "out",
+    "description": "كريم ترطيب للجسم، حجم كبير، في عبوة شفافة بمضخة.",
+    "descriptionEn": "A moisturising body cream in a large clear pump bottle.",
     "order": 7,
     "visible": true,
     "mainImg": "images/products/care-souffle-300.jpg",
@@ -315,16 +315,16 @@
    {
     "id": "care-polish-300",
     "categoryId": "care",
-    "name": "بودي بوليش — 300 مل",
-    "nameEn": "Body Polish — 300 ml",
+    "name": "بودي بوليش",
+    "nameEn": "Body Polish",
     "color": "مقشر للجسم",
     "colorEn": "Body scrub",
-    "price": 300,
+    "price": 490,
     "oldPrice": null,
     "solo": true,
-    "stock": "soon",
-    "description": "مقشر للجسم في برطمان 300 مل.",
-    "descriptionEn": "A body scrub in a 300 ml jar.",
+    "stock": "out",
+    "description": "مقشر للجسم، حجم كبير، في برطمان.",
+    "descriptionEn": "A body scrub in a large jar.",
     "order": 8,
     "visible": true,
     "mainImg": "images/products/care-polish-300.jpg",
@@ -332,9 +332,11 @@
    }
   ];
   function withExtras(rows, extra, settings) {
-    if (settings && settings.extrasV1 === true) return rows;
-    var have = {}; rows.forEach(function (r) { have[r.id] = 1; });
-    return rows.concat(extra.filter(function (x) { return !have[x.id]; }).map(function (x) { return { id: x.id, data: x }; }));
+    if (settings && settings.extrasV2 === true) return rows;
+    var seed = {}, have = {}, seen = settings && settings.extrasV1 === true;
+    extra.forEach(function (x) { seed[x.id] = x; });
+    rows = rows.map(function (r) { have[r.id] = 1; return seed[r.id] ? { id: r.id, data: seed[r.id] } : r; });
+    return seen ? rows : rows.concat(extra.filter(function (x) { return !have[x.id]; }).map(function (x) { return { id: x.id, data: x }; }));
   }
 
   /* ---------------- Shipping zones ---------------- */
@@ -566,12 +568,13 @@
 
   /* ---------------- Utils ---------------- */
   var LANG_KEY = 'yours_lang';
+  // English unless the visitor picked Arabic. The admin page pins Arabic.
   function lang() {
-    try { var v = localStorage.getItem(LANG_KEY); if (v === 'en' || v === 'ar') return v; } catch (e) {}
-    return 'ar';
+    if (global.YOURS_LANG) return global.YOURS_LANG;
+    try { return localStorage.getItem(LANG_KEY) === 'ar' ? 'ar' : 'en'; } catch (e) { return 'en'; }
   }
   function setLang(v) {
-    try { localStorage.setItem(LANG_KEY, v === 'en' ? 'en' : 'ar'); } catch (e) {}
+    try { localStorage.setItem(LANG_KEY, v === 'ar' ? 'ar' : 'en'); } catch (e) {}
   }
   function isEn() { return lang() === 'en'; }
   // pick('name') → name in Arabic, nameEn in English (falls back to Arabic if missing)

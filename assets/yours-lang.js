@@ -125,8 +125,18 @@
     "جاي قريب من YOURS": "Coming soon from YOURS",
     "جاي قريب": "Coming soon",
     "المنتج ده لسه منزلش. ابعتيلنا وهنكلمك أول ما يتوفر.": "This one isn't out yet. Message us and we will tell you when it arrives.",
-    "المنتج ده خلص دلوقتي. ابعتيلنا وهنكلمك أول ما يرجع.": "This one is sold out right now. Message us and we will tell you when it is back.",
+    "المنتج ده مش متاح دلوقتي. ابعتيلنا وهنكلمك أول ما يتوفر.": "This one isn't available right now. Message us and we will tell you when it is.",
     "كل المنتجات": "All products",
+    "ده المناسب ليك": "This one suits you",
+    "شوفي المنتجات": "See the products",
+    "زوايا التصوير": "Photo angles",
+    "غير متاح": "Not available",
+    "اختار من الأصناف المتاحة:": "Choose from what is available:",
+    "أو اختاري نوع تاني:": "or choose another line:",
+    "شوف باقي منتجات": "See the rest of",
+    "المنتج غير متاح — YOURS": "Product not available | YOURS",
+    "الصنف غير متاح — YOURS": "Not available | YOURS",
+    "— اختر المدينة —": "— Choose your city —",
     "اختاري المحافظة": "Please choose your governorate",
     "اختاري المدينة": "Please choose your city",
     "تخطي للمحتوى": "Skip to content",
@@ -395,6 +405,8 @@
 /* Strings the site builds at runtime. Each rule rebuilds the English from the
      same parts, so a new product or a changed price needs no new entry. */
   var PATTERNS = [
+    [/^الشحن \((.+)\)$/, function (m) { return 'Shipping (' + (GOV_EN[m[1]] || m[1]) + ')'; }],
+    [/^صورة (\d+)$/, function (m) { return 'Photo ' + m[1]; }],
     [/^(?:📷 )?(\d+) صور من زوايا مختلفة — دوسي على الصورة لتكبيرها$/, function (m) { return m[1] + ' photos from different angles. Tap one to enlarge it'; }],
     [/^المجموعة كاملة قبل الخصم ([\d,.]+ EGP)$/, function (m) { return 'Full set before discount ' + m[1]; }],
     [/^وفّري ([\d,.]+ EGP)$/, function (m) { return 'Save ' + m[1]; }],
@@ -436,6 +448,9 @@
     'أسوان': 'Aswan', 'البحر الأحمر': 'Red Sea', 'الوادي الجديد': 'New Valley', 'مطروح': 'Matrouh',
     'شمال سيناء': 'North Sinai', 'جنوب سيناء': 'South Sinai'
   };
+  // the cities of the order form; the order itself keeps the Arabic name
+  var CITY_EN = {"مدينة نصر": "Nasr City", "النزهة": "El Nozha", "المطرية": "El Matareya", "حلوان": "Helwan", "المعادي": "Maadi", "مصر الجديدة": "Heliopolis", "عين شمس": "Ain Shams", "شبرا": "Shubra", "الزيتون": "El Zeitoun", "السلام": "El Salam", "الأميرية": "El Amireya", "المرج": "El Marg", "المقطم": "Mokattam", "دار السلام": "Dar El Salam", "الوايلي": "El Waili", "الخليفة": "El Khalifa", "الموسكي": "El Mosky", "الجمالية": "El Gamaleya", "عابدين": "Abdeen", "بولاق": "Boulaq", "الساحل": "El Sahel", "روض الفرج": "Rod El Farag", "الزاوية الحمراء": "El Zawya El Hamra", "الظاهر": "El Zaher", "باب الشعرية": "Bab El Shaareya", "الأزبكية": "Azbakeya", "وسط القاهرة": "Downtown Cairo", "التجمع الخامس": "Fifth Settlement", "الشروق": "El Shorouk", "مدينتي": "Madinaty", "بدر": "Badr", "القاهرة الجديدة": "New Cairo", "الجيزة": "Giza", "إمبابة": "Imbaba", "بولاق الدكرور": "Boulaq El Dakrour", "الدقي": "Dokki", "الهرم": "Haram", "فيصل": "Faisal", "العجوزة": "Agouza", "الزمالك": "Zamalek", "أكتوبر": "6th of October", "الشيخ زايد": "Sheikh Zayed", "الواحات البحرية": "Bahariya Oasis", "أبو النمرس": "Abu El Nomros", "العياط": "El Ayat", "أوسيم": "Ausim", "كرداسة": "Kerdasa", "منشأة القناطر": "Monshaat El Qanater", "الصف": "El Saff", "أطفيح": "Atfih", "الحوامدية": "El Hawamdeya", "الإسكندرية": "Alexandria", "المنتزه": "El Montaza", "سيدي جابر": "Sidi Gaber", "باب شرق": "Bab Sharq", "اللبان": "El Labban", "الجمرك": "El Gomrok", "الأنفوشي": "El Anfoushy", "المنشية": "El Mansheya", "كرموز": "Karmoz", "العامرية": "El Amreya", "برج العرب": "Borg El Arab", "أبو قير": "Abu Qir", "الدخيلة": "El Dekheila", "العجمي": "El Agamy", "البيطاش": "El Bitash", "المكس": "El Max", "سيدي كرير": "Sidi Kerir", "بنها": "Benha", "شبرا الخيمة": "Shubra El Kheima", "القناطر الخيرية": "El Qanater El Khayreya", "كفر شكر": "Kafr Shukr", "طوخ": "Tukh", "قليوب": "Qalyub", "الخانكة": "El Khanka", "الخصوص": "El Khosous", "أبو زعبل": "Abu Zaabal", "بسوس": "Bassous", "مسطرد": "Mostorod", "العبور": "El Obour", "الزقازيق": "Zagazig", "أبو حماد": "Abu Hammad", "أبو كبير": "Abu Kebir", "بلبيس": "Belbeis", "الصالحية الجديدة": "New Salhia", "القنايات": "El Qenayat", "الحسينية": "El Husseiniya", "فاقوس": "Faqous", "مشتول السوق": "Mashtoul El Souq", "كفر صقر": "Kafr Saqr", "السنبلاوين": "El Senbellawein", "العاشر من رمضان": "10th of Ramadan", "هيهيا": "Hehia", "منيا القمح": "Minya El Qamh", "أولاد صقر": "Awlad Saqr", "الإبراهيمية": "El Ibrahimiya", "المنصورة": "Mansoura", "ميت غمر": "Mit Ghamr", "أجا": "Aga", "بلقاس": "Belqas", "دكرنس": "Dikirnis", "شربين": "Sherbin", "طلخا": "Talkha", "منية النصر": "Minyet El Nasr", "نبروه": "Nabaroh", "ميت سلسيل": "Mit Salsil", "بني عبيد": "Beni Ebeid", "شبين الكوم": "Shebin El Kom", "أشمون": "Ashmoun", "الباجور": "El Bagour", "بركة السبع": "Berket El Sabaa", "تلا": "Tala", "الشهداء": "El Shohada", "قويسنا": "Quesna", "منوف": "Menouf", "السادات": "Sadat City", "طنطا": "Tanta", "المحلة الكبرى": "El Mahalla El Kubra", "سمنود": "Samannoud", "بسيون": "Basyoun", "زفتى": "Zefta", "كفر الزيات": "Kafr El Zayat", "السنطة": "El Santa", "قطور": "Qotour", "كفر الشيخ": "Kafr El Sheikh", "بلطيم": "Baltim", "برج البرلس": "Burg El Burullus", "دسوق": "Desouk", "الرياض": "El Riyad", "سيدي سالم": "Sidi Salem", "فوه": "Fuwwah", "قلين": "Qallin", "مطوبس": "Motobas", "بيلا": "Biyala", "الحامول": "El Hamoul", "دمنهور": "Damanhour", "أبو حمص": "Abu Hummus", "أبو المطامير": "Abu El Matamir", "حوش عيسى": "Hosh Issa", "الدلنجات": "El Delengat", "الرحمانية": "El Rahmaniya", "رشيد": "Rashid", "شبراخيت": "Shubrakhit", "إيتاي البارود": "Itay El Baroud", "كفر الدوار": "Kafr El Dawar", "كوم حمادة": "Kom Hamada", "المحمودية": "El Mahmoudiya", "وادي النطرون": "Wadi El Natrun", "النوبارية": "El Nubariya", "إدكو": "Edku", "الإسماعيلية": "Ismailia", "أبو صوير": "Abu Suwir", "التل الكبير": "El Tall El Kebir", "فايد": "Fayed", "القصاصين": "El Qassasin", "القنطرة": "El Qantara", "السويس": "Suez", "عتاقة": "Ataqah", "الجناين": "El Ganayen", "بورسعيد": "Port Said", "بورفؤاد": "Port Fouad", "الزهور": "El Zohour", "الضواحي": "El Dawahy", "دمياط": "Damietta", "الزرقا": "El Zarqa", "فارسكور": "Faraskour", "كفر سعد": "Kafr Saad", "رأس البر": "Ras El Bar", "عزبة البرج": "Ezbet El Borg", "كفر البطيخ": "Kafr El Battikh", "السرو": "El Sarw", "دمياط الجديدة": "New Damietta", "بني سويف": "Beni Suef", "ببا": "Beba", "الفشن": "El Fashn", "إهناسيا": "Ehnasia", "الواسطى": "El Wasta", "سمسطا": "Somosta", "بني سويف الجديدة": "New Beni Suef", "الفيوم": "Faiyum", "أبشواي": "Ibsheway", "إطسا": "Itsa", "سنورس": "Sinnuris", "طامية": "Tamiya", "يوسف الصديق": "Youssef El Seddik", "المنيا": "Minya", "أبو قرقاص": "Abu Qurqas", "بني مزار": "Beni Mazar", "دير مواس": "Deir Mawas", "سمالوط": "Samalut", "مطاي": "Matai", "ملوي": "Mallawi", "العدوة": "El Edwa", "مغاغة": "Maghagha", "أسيوط": "Asyut", "أبنوب": "Abnoub", "أبو تيج": "Abu Tig", "البداري": "El Badari", "الفتح": "El Fath", "ديروط": "Dairut", "القوصية": "El Qusiya", "منفلوط": "Manfalut", "ساحل سليم": "Sahel Selim", "سوهاج": "Sohag", "أخميم": "Akhmim", "البلينا": "El Balyana", "جرجا": "Girga", "الكوثر": "El Kawthar", "المنشأة": "El Monshah", "ساقلتة": "Saqultah", "طما": "Tama", "طهطا": "Tahta", "قنا": "Qena", "أبو تشت": "Abu Tesht", "الوقف": "El Waqf", "دشنا": "Deshna", "فرشوط": "Farshut", "نقادة": "Naqada", "نجع حمادي": "Nag Hammadi", "قفط": "Qift", "قوص": "Qus", "الأقصر": "Luxor", "إسنا": "Esna", "أرمنت": "Armant", "البياضية": "El Bayadiya", "القرنة": "El Qurna", "الطود": "El Tod", "أسوان": "Aswan", "إدفو": "Edfu", "دراو": "Daraw", "كوم أمبو": "Kom Ombo", "نصر النوبة": "Nasr El Nuba", "الغردقة": "Hurghada", "الجونة": "El Gouna", "سفاجا": "Safaga", "القصير": "El Quseir", "مرسى علم": "Marsa Alam", "رأس غارب": "Ras Gharib", "الخارجة": "Kharga", "الداخلة": "Dakhla", "الفرافرة": "Farafra", "موط": "Mut", "مطروح": "Matrouh", "الحمام": "El Hammam", "سيوة": "Siwa", "الضبعة": "El Dabaa", "العلمين": "El Alamein", "العريش": "Arish", "الشيخ زويد": "Sheikh Zuweid", "بئر العبد": "Bir El Abd", "رفح": "Rafah", "نخل": "Nakhl", "الطور": "El Tor", "أبو رديس": "Abu Rudeis", "سانت كاترين": "Saint Catherine", "شرم الشيخ": "Sharm El Sheikh", "دهب": "Dahab", "نويبع": "Nuweiba", "طابا": "Taba"};
+  Object.keys(CITY_EN).forEach(function (c) { if (!DICT[c]) DICT[c] = CITY_EN[c]; });
   // every governorate name on its own, as the dropdown renders them
   Object.keys(GOV_EN).forEach(function (g) { if (!DICT[g]) DICT[g] = GOV_EN[g]; });
   function govs(list) {
@@ -499,7 +514,15 @@
   }
   // the page's own title and description, which search results and tabs show
   function translateHead() {
-    if (!D.isEn()) return;
+    if (!D.isEn()) {
+      // the pages ship with an English head; the Arabic text rides beside it
+      Array.prototype.forEach.call(document.querySelectorAll('head [data-ar]'), function (el) {
+        var v = el.getAttribute('data-ar');
+        if (el.tagName !== 'TITLE') el.setAttribute('content', v);
+        else if (el.textContent === document.title && !el.dataset.done) { el.dataset.done = '1'; if (/^YOURS|^Shipping|^Returns/.test(document.title)) document.title = v; }
+      });
+      return;
+    }
     var t = deep(document.title);
     if (t !== null) document.title = t;
     var md = document.querySelector('meta[name="description"]');
@@ -538,6 +561,7 @@
     injectToggle();
     translateTree(document.body);
     translateHead();
+    document.documentElement.classList.remove('tr');
     // translate anything rendered later (cards, cart, checkout)
     if (D.isEn() && window.MutationObserver) {
       var mo = new MutationObserver(function (muts) {
