@@ -155,6 +155,7 @@
     "شعرك، على طريقتك": "Your hair, your way",
     "شامبو لتر، بلسم لتر، ماسك وسيروم. مجموعة Hydration للشعر الجاف والتالف.": "A litre of shampoo, a litre of conditioner, mask and serum. The Hydration set, for dry and damaged hair.",
     "شوفي مجموعة Hydration": "See the Hydration set",
+    "بنت بشعر مموج حاضنة شامبو YOURS Hydration وماسكة الماسك": "A woman with wavy hair hugging YOURS Hydration shampoo and holding the mask",
     "اختاري المحافظة": "Please choose your governorate",
     "اختاري المدينة": "Please choose your city",
     "تخطي للمحتوى": "Skip to content",
