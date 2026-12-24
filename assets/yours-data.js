@@ -89,7 +89,7 @@
       chooserEn: 'My hair is dry and needs deep hydration',
       usage: 'للشعر الجاف جداً: شامبو مرتين، وبلسم من نص الطول للأطراف، والماسك مرتين في الأسبوع. السيروم يومياً على الأطراف.',
       usageEn: 'For very dry hair: shampoo twice, condition from mid-length to ends, and use the mask twice a week. Apply the serum daily on the ends.',
-      price: 2800, oldPrice: null, badge: 'Hydration',
+      price: 2850, oldPrice: null, badge: 'Hydration',
       setName: 'مجموعة YOURS Hydration كاملة',
       setNameEn: 'YOURS Hydration — Complete Set',
       cardRatio: '1/1', imageFit: 'contain',
@@ -140,7 +140,7 @@
 
     ['hydration-shampoo-1000', 'hydration', 'شامبو Hydration — 1 لتر', 'Hydration Shampoo — 1 L', 'شامبو أرچان للشعر الجاف والتالف', 'Argan shampoo for dry and damaged hair', 0, 950],
     ['hydration-conditioner-1000', 'hydration', 'بلسم Hydration — 1 لتر', 'Hydration Conditioner — 1 L', 'بلسم ترميم بالأرچان', 'Argan repair conditioner', 1, 950],
-    ['hydration-mask-500', 'hydration', 'ماسك Hydration — 500 مل', 'Hydration Hair Mask — 500 ml', 'تغذية مركزة للشعر الجاف', 'Intensive nutrition for dry hair', 2, 450],
+    ['hydration-mask-500', 'hydration', 'ماسك Hydration — 500 مل', 'Hydration Hair Mask — 500 ml', 'تغذية مركزة للشعر الجاف', 'Intensive nutrition for dry hair', 2, 500],
     ['hydration-serum-100', 'hydration', 'سيروم Hydration — 100 مل', 'Hydration Serum — 100 ml', 'تغذية وحماية للشعر التالف', 'Nutrition and protection for damaged hair', 3, 450],
 
     ['go-shampoo-250', 'go', 'شامبو Go — 250 مل', 'Go Shampoo — 250 ml', 'تنظيف وانتعاش وترميم', 'Cleanse · refresh · repair', 0, 250],
