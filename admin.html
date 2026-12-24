@@ -1347,6 +1347,8 @@
 .icon-action, .action-btn { border-radius: 999px; background: #fff; border: 1.5px solid rgba(23,18,10,.16); color: var(--ink); font-family: 'Cairo', sans-serif; font-weight: 700; transition: background-color .2s, color .2s, border-color .2s; }
 .icon-action:hover:not(:disabled), .action-btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .action-btn.danger { color: #8E1F19; } .action-btn.danger:hover { background: #8E1F19; border-color: #8E1F19; color: #fff; }
+.move-card { margin-bottom: 20px; } .move-card[hidden], .move-card [hidden] { display: none; } .move-card p { font-size: 14.5px; line-height: 1.8; color: var(--soft); }
+.move-card .save-settings-btn { width: auto; margin: 0; } #moveStatus { margin-top: 10px; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -1407,6 +1409,15 @@
 
       <!-- ============ OVERVIEW ============ -->
       <section class="tab-panel" id="tab-overview">
+        <div class="settings-card move-card" id="moveCard" hidden>
+          <h3>نقل البيانات للمشروع الجديد</h3>
+          <p>المنتجات والإعدادات والأوردرات لسه في قاعدة البيانات القديمة. النقل بيعمل نسخة هنا ومش بيمسح حاجة.</p>
+          <div class="btn-row">
+            <button type="button" class="add-product-btn" id="moveRun">انقل البيانات</button>
+            <button type="button" class="save-settings-btn danger" id="moveClean" hidden>امسح بيانات العميلات من القديم</button>
+          </div>
+          <p id="moveStatus" role="status"></p>
+        </div>
         <div class="health-bar" id="healthBar" hidden></div>
         <div class="stats-grid">
           <div class="stat-card gold"><div class="stat-icon">🛍️</div><div class="stat-label">إجمالي الأوردرات</div><div class="stat-value" id="statTotal">0</div><div class="stat-sub">كل الأوردرات</div></div>
@@ -1820,7 +1831,7 @@
 </div>
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
-<script src="assets/yours-data.js?v=17"></script>
-<script src="assets/admin.js?v=17"></script>
+<script src="assets/yours-data.js?v=18"></script>
+<script src="assets/admin.js?v=18"></script>
 </body>
 </html>

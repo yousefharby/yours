@@ -10,7 +10,7 @@
   // public. Typing "admin" signs in to this Firebase account; any other email
   // signs in as itself. Passwords live in Firebase Authentication only.
   var ADMIN_USERNAME = 'admin';
-  var FIREBASE_ADMIN_EMAIL = 'admin@sedra.com'; // TODO: move to an account on yoursegypt.com (Firebase console)
+  var FIREBASE_ADMIN_EMAIL = 'admin@yoursegypt.com';
   var STATUSES = ['جديد', 'قيد التجهيز', 'تم الشحن', 'تم التسليم', 'مرتجع', 'ملغي'];
   // Display only — the value saved in the database stays the plain Arabic text,
   // so nothing that is already stored changes.
@@ -229,6 +229,7 @@
     listenOrders();
     listenPresence();
     loadSettings();
+    loadMove();
     loadAnalytics();
     renderImgModeStatus();
   }
@@ -334,7 +335,8 @@
     snapTimer = setTimeout(publishSnapshot, 1500);
   }
   function publishSnapshot(manual) {
-    if (!db || !S.catsLoaded || !S.prodsLoaded) return Promise.resolve();
+    // never publish before the settings arrive: it would wipe offers and codes from the site
+    if (!db || !S.catsLoaded || !S.prodsLoaded || !S.settingsLoaded) return Promise.resolve();
     var data = {
       version: D.CONFIG.catalogVersion,
       categories: S.categories.map(function (c) { return JSON.parse(JSON.stringify(c)); }),
@@ -1538,6 +1540,7 @@
   var DEFAULT_THEME = { gold: '#C9A84C', bg: '#F5F0E8', header: '#0A0A0A' };
   function loadSettings() {
     Promise.all([db.collection('settings').doc('store').get(), db.collection('settings').doc('theme').get(), db.collection('settings').doc('shipping').get()]).then(function (r) {
+      S.settingsLoaded = true;
       S.store = r[0].exists ? (r[0].data() || {}) : {};
       S.theme = r[1].exists ? (r[1].data() || {}) : {};
       S.shipping = D.normalizeShipping(r[2].exists ? r[2].data() : null);
@@ -1755,6 +1758,108 @@
       if (i === null || !list[+i] || !confirm('تحذف التقييم ده؟')) return;
       list.splice(+i, 1); revSave(list, '🗑️ التقييم اتمسح').catch(function () {});
     });
+  }
+
+  /* ---------------- Move from the old Firebase project ---------------
+     The shop ran on yours-b808d, whose database was open to anyone. This
+     copies everything across once, can be pressed again to fetch orders that
+     landed there late, and then empties the customer data left behind.
+     Nothing is deleted there until it is confirmed to exist here. */
+  var OLD = { id: 'yours-b808d', key: 'AIzaSyD_-u72QCkepRP_w2uYWqN0bBNolNgAWAo' };
+  var OLD_ROOT = 'projects/' + OLD.id + '/databases/(default)/documents';
+  var OLD_URL = 'https://firestore.googleapis.com/v1/' + OLD_ROOT;
+  function oldValue(v) {
+    if ('timestampValue' in v) return firebase.firestore.Timestamp.fromDate(new Date(v.timestampValue));
+    if ('mapValue' in v) return oldFields(v.mapValue.fields);
+    if ('arrayValue' in v) return (v.arrayValue.values || []).map(oldValue);
+    if ('integerValue' in v || 'doubleValue' in v) return Number('integerValue' in v ? v.integerValue : v.doubleValue);
+    if ('nullValue' in v) return null;
+    return v[Object.keys(v)[0]];
+  }
+  function oldFields(f) { var o = {}; Object.keys(f || {}).forEach(function (k) { o[k] = oldValue(f[k]); }); return o; }
+  function oldList(col) {
+    var out = [];
+    return (function page(token) {
+      return fetch(OLD_URL + '/' + col + '?pageSize=100&key=' + OLD.key + (token ? '&pageToken=' + encodeURIComponent(token) : ''), { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('المشروع القديم مردش (' + r.status + ')');
+        return r.json();
+      }).then(function (r) {
+        (r.documents || []).forEach(function (d) { out.push({ id: d.name.split('/').pop(), data: oldFields(d.fields) }); });
+        return r.nextPageToken ? page(r.nextPageToken) : out;
+      });
+    })(null);
+  }
+  // what is already here is never overwritten, so a status changed after the move stays
+  // The first run does replace the defaults this empty project started with.
+  function copyCollection(col, replace) {
+    return Promise.all([oldList(col), db.collection(col).get()]).then(function (r) {
+      var have = {}; r[1].docs.forEach(function (d) { have[d.id] = 1; });
+      var todo = r[0].filter(function (d) { return replace || !have[d.id]; });
+      // one by one: images are large and a batch has a size limit
+      return todo.reduce(function (p, d) { return p.then(function () { return db.collection(col).doc(d.id).set(d.data); }); }, Promise.resolve())
+        .then(function () { return { found: r[0].length, copied: todo.length }; });
+    });
+  }
+  function copyCounter() {
+    return Promise.all([oldList('meta'), db.collection('meta').doc('orderCounter').get()]).then(function (r) {
+      var old = r[0].filter(function (d) { return d.id === 'orderCounter'; })[0];
+      var was = old ? num(old.data.count, 0) : 0, now = r[1].exists ? num(r[1].data().count, 0) : 0;
+      return was > now ? db.collection('meta').doc('orderCounter').set({ count: was }) : null;
+    });
+  }
+  function moveStatus(text, bad) { var el = $('#moveStatus'); el.textContent = text; el.style.color = bad ? '#8E1F19' : ''; }
+  function moveRun() {
+    var btn = $('#moveRun'), names = { settings: 'الإعدادات', categories: 'الأصناف', products: 'المنتجات', media: 'الصور', orders: 'الأوردرات', analytics: 'الإحصائيات' }, lines = [];
+    btn.disabled = true;
+    var first = false;
+    return db.collection('meta').doc('migration').get().then(function (m) { first = !(m.exists && m.data().copiedAt); }).then(function () { return Object.keys(names).reduce(function (p, col) {
+      return p.then(function () {
+        moveStatus('بننقل ' + names[col] + '...');
+        return copyCollection(col, first && col !== 'orders').then(function (n) { lines.push(names[col] + ': ' + n.found + (n.copied ? ' (اتنقل ' + n.copied + ')' : ' (موجودين)')); });
+      });
+    }, Promise.resolve()); }).then(copyCounter)
+      .then(function () { return db.collection('meta').doc('migration').set({ from: OLD.id, copiedAt: serverTs() }, { merge: true }); })
+      .then(function () {
+        moveStatus('✅ النقل خلص. ' + lines.join('، ') + '. الصفحة هتتحدث دلوقتي...');
+        setTimeout(function () { location.reload(); }, 5000);
+      }).catch(function (e) { moveStatus('النقل وقف: ' + errMsg(e) + ' مفيش حاجة اتمسحت، دوس تاني.', true); btn.disabled = false; });
+  }
+  function moveClean() {
+    askConfirm({ title: 'مسح بيانات العميلات من القديم', text: 'هيتمسح كل الأوردرات والإعدادات من المشروع القديم المفتوح، بعد ما نتأكد إنها موجودة هنا. المسح نهائي.', okText: 'امسح', danger: true, typeText: 'امسح' }).then(function (ok) {
+      if (!ok) return;
+      var btn = $('#moveClean'); btn.disabled = true; moveStatus('بنتأكد إن كل حاجة موجودة هنا...');
+      ['orders', 'settings'].reduce(function (p, col) {
+        return p.then(function (total) {
+          return copyCollection(col).then(function () { return Promise.all([oldList(col), db.collection(col).get()]); }).then(function (r) {
+            var have = {}; r[1].docs.forEach(function (d) { have[d.id] = 1; });
+            var safe = r[0].filter(function (d) { return have[d.id]; });
+            if (safe.length !== r[0].length) throw new Error('فيه بيانات لسه ماتنقلتش.');
+            return chunk(safe, 200).reduce(function (q, part) {
+              return q.then(function () {
+                return fetch(OLD_URL + ':commit?key=' + OLD.key, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ writes: part.map(function (d) { return { delete: OLD_ROOT + '/' + col + '/' + d.id }; }) }) })
+                  .then(function (x) { if (!x.ok) throw new Error('المشروع القديم رفض المسح (' + x.status + ')'); });
+              });
+            }, Promise.resolve()).then(function () { return oldList(col); }).then(function (left) {
+              if (left.length) throw new Error('لسه فيه ' + left.length + ' في القديم.');
+              return total + safe.length;
+            });
+          });
+        });
+      }, Promise.resolve(0)).then(function (n) {
+        return db.collection('meta').doc('migration').set({ cleanedAt: serverTs() }, { merge: true }).then(function () { moveStatus('✅ اتمسح ' + n + ' من المشروع القديم، وكلهم موجودين هنا.'); });
+      }).catch(function (e) { moveStatus('المسح وقف: ' + errMsg(e), true); }).then(function () { btn.disabled = false; });
+    });
+  }
+  function loadMove() {
+    var card = $('#moveCard'); if (!card || !db) return;
+    db.collection('meta').doc('migration').get().then(function (m) {
+      var x = m.exists ? m.data() : {};
+      card.hidden = !!x.cleanedAt;
+      $('#moveClean').hidden = !x.copiedAt;
+      $('#moveRun').textContent = x.copiedAt ? 'هات أي أوردرات اتأخرت' : 'انقل البيانات';
+      if (x.copiedAt) moveStatus('البيانات اتنقلت. اعمل أوردر تجربة، وبعدها امسح القديم.');
+    }).catch(function () {});
   }
 
   /* ---------------- Timed offers -------------------------------------
@@ -2073,6 +2178,8 @@
     $('#storeSettingsForm').addEventListener('submit', saveStore);
     bindDiscounts();
     bindProductReviews();
+    $('#moveRun').addEventListener('click', moveRun);
+    $('#moveClean').addEventListener('click', moveClean);
     bindOffers();
     $('#shippingForm').addEventListener('submit', saveShipping);
     $('#addZoneBtn').addEventListener('click', function () {
@@ -2120,8 +2227,6 @@
 
   /* ================= BOOT ================= */
   bind();
-  var logged = false;
-  try { logged = sessionStorage.getItem('yours_admin_logged') === '1'; } catch (e) {}
-  if (logged) showDashboard('أدمن');
-  else if (auth) auth.onAuthStateChanged(function (u) { if (u && !S.started) { try { sessionStorage.setItem('yours_admin_logged', '1'); } catch (e) {} showDashboard(u.email); } });
+  // only a real Firebase session opens the panel: the database refuses everyone else
+  if (auth) auth.onAuthStateChanged(function (u) { if (u && !S.started) { try { sessionStorage.setItem('yours_admin_logged', '1'); } catch (e) {} showDashboard(u.email); } });
 })();

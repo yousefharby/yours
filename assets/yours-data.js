@@ -11,12 +11,12 @@
 
   var CONFIG = {
     firebase: {
-      apiKey: "AIzaSyD_-u72QCkepRP_w2uYWqN0bBNolNgAWAo",
-      authDomain: "yours-b808d.firebaseapp.com",
-      projectId: "yours-b808d",
-      storageBucket: "yours-b808d.firebasestorage.app",
-      messagingSenderId: "871914701657",
-      appId: "1:871914701657:web:024c8d09e59fee86ca4248"
+      apiKey: "AIzaSyAjCyaEKRLK8EMWoaBmuNckfoimCUKLHZs",
+      authDomain: "yours-ebc41.firebaseapp.com",
+      projectId: "yours-ebc41",
+      storageBucket: "yours-ebc41.firebasestorage.app",
+      messagingSenderId: "1080966519444",
+      appId: "1:1080966519444:web:2400dd61939ffeae8cb281"
     },
     // The bot token is NOT here and must never come back. A static site hands
     // every byte it loads to the public, so a token in this file is a token
