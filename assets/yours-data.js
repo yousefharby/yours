@@ -115,7 +115,7 @@
       chooserEn: 'I want to try it first, or take it travelling',
       usage: 'نفس الروتين بالظبط بأحجام أصغر: شامبو ← بلسم ← ماسك ← سيروم.',
       usageEn: 'Exactly the same routine in smaller sizes: shampoo → conditioner → mask → serum.',
-      price: 800, oldPrice: null, badge: 'Go',
+      price: 1000, oldPrice: null, badge: 'Go',
       setName: 'مجموعة YOURS Go كاملة',
       setNameEn: 'YOURS Go — Complete Set',
       cardRatio: '1/1', imageFit: 'contain',
@@ -143,10 +143,10 @@
     ['hydration-mask-500', 'hydration', 'ماسك Hydration — 500 مل', 'Hydration Hair Mask — 500 ml', 'تغذية مركزة للشعر الجاف', 'Intensive nutrition for dry hair', 2, 450],
     ['hydration-serum-100', 'hydration', 'سيروم Hydration — 100 مل', 'Hydration Serum — 100 ml', 'تغذية وحماية للشعر التالف', 'Nutrition and protection for damaged hair', 3, 450],
 
-    ['go-shampoo-250', 'go', 'شامبو Go — 250 مل', 'Go Shampoo — 250 ml', 'تنظيف وانتعاش وترميم', 'Cleanse · refresh · repair', 0, 200],
-    ['go-conditioner-250', 'go', 'بلسم Go — 250 مل', 'Go Conditioner — 250 ml', 'تغذية ونعومة وفك التشابك', 'Nourish · soften · detangle', 1, 200],
-    ['go-mask-250', 'go', 'ماسك شعر Go — 250 مل', 'Go Hair Mask — 250 ml', 'تغذية وترميم وتقوية', 'Nourish · repair · strengthen', 2, 200],
-    ['go-serum-50', 'go', 'سيروم Go — 50 مل', 'Go Serum — 50 ml', 'نعومة ولمعان وحماية', 'Smooth · shine · protect', 3, 200]
+    ['go-shampoo-250', 'go', 'شامبو Go — 250 مل', 'Go Shampoo — 250 ml', 'تنظيف وانتعاش وترميم', 'Cleanse · refresh · repair', 0, 250],
+    ['go-conditioner-250', 'go', 'بلسم Go — 250 مل', 'Go Conditioner — 250 ml', 'تغذية ونعومة وفك التشابك', 'Nourish · soften · detangle', 1, 250],
+    ['go-mask-250', 'go', 'ماسك شعر Go — 250 مل', 'Go Hair Mask — 250 ml', 'تغذية وترميم وتقوية', 'Nourish · repair · strengthen', 2, 250],
+    ['go-serum-50', 'go', 'سيروم Go — 50 مل', 'Go Serum — 50 ml', 'نعومة ولمعان وحماية', 'Smooth · shine · protect', 3, 250]
   ];
 
   var SEED_PRODUCTS = YOURS_PRODUCTS.map(function (p) {
@@ -1055,7 +1055,7 @@
   // The offers running now. The owner changes these in the admin; the moment
   // he saves that panel these stop being used.
   var SEED_OFFERS = [
-    { categoryId: 'go',        price: 499,  mode: 'daily', active: true },
+    { categoryId: 'go',        price: 800,  mode: 'daily', active: true },
     { categoryId: 'luxury',    price: 1199, mode: 'daily', active: true },
     { categoryId: 'hydration', price: 1999, mode: 'daily', active: true }
   ];
