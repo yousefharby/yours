@@ -109,6 +109,9 @@
     "المدينة / المركز": "City / district",
     "— اختر المحافظة —": "— Choose a governorate —",
     "— اختر المحافظة الأول —": "— Choose a governorate first —",
+    "+ أضيفي منتج تاني من أي صنف": "+ Add something else",
+    "كمّلي تسوق": "Keep shopping",
+    "— اختاري المحافظة —": "— Choose your governorate —",
     "اختاري المحافظة": "Please choose your governorate",
     "اختاري المدينة": "Please choose your city",
     "تخطي للمحتوى": "Skip to content",
@@ -377,6 +380,7 @@
 /* Strings the site builds at runtime. Each rule rebuilds the English from the
      same parts, so a new product or a changed price needs no new entry. */
   var PATTERNS = [
+    [/^([\d,.]+ EGP) (للمجموعة|للقطعة)$/, function (m) { return m[1] + (m[2] === 'للمجموعة' ? ' per set' : ' each'); }],
     [/^عرض −(\d+)%$/, function (m) { return m[1] + '% off'; }],
     [/^اتضاف "(.+)" للطلب$/, function (m) { return '"' + m[1] + '" added to your order'; }],
     [/^اتشال "(.+)" من الطلب$/, function (m) { return '"' + m[1] + '" removed from your order'; }],
@@ -431,9 +435,13 @@
   var ATTRS = ['placeholder', 'aria-label', 'alt', 'title', 'data-wa-text'];
   var AR_RE = /[\u0600-\u06FF]/;
 
+  // headings whose emoji became a drawn icon arrive here as bare text
+  var LEAD = /^(?:[\u2600-\u27BF\u23E9-\u23FF\u2197]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF])\uFE0F?\s*/, BARE = {};
+  Object.keys(DICT).forEach(function (k) { if (LEAD.test(k)) BARE[k.replace(LEAD, '')] = DICT[k].replace(LEAD, ''); });
   function phrase(key) {
     if (!key) return null;
     if (DICT[key]) return DICT[key];
+    if (BARE[key]) return BARE[key];
     for (var i = 0; i < PATTERNS.length; i++) {
       var m = key.match(PATTERNS[i][0]);
       if (m) return PATTERNS[i][1](m);

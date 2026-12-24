@@ -43,15 +43,15 @@
       hint: 'تقدري تختاري لحد ٣',
       hintEn: 'Pick up to 3',
       a: [
-        { v: 'dry',      t: 'جفاف وقلة ترطيب',            tEn: 'Dryness and lack of moisture', ico: '🌵' },
-        { v: 'frizz',    t: 'هيشان وصعوبة في التحكم',      tEn: 'Frizz and hard to manage', ico: '🌀' },
-        { v: 'tangle',   t: 'تشابك وصعوبة في التسريح',     tEn: 'Tangling and hard to comb', ico: '🪮' },
-        { v: 'fragile',  t: 'تقصف وشعر ضعيف',             tEn: 'Breakage and fragile strands', ico: '✂️' },
-        { v: 'dull',     t: 'بهتان وقلة نعومة',            tEn: 'Dullness and lack of softness', ico: '🪞' },
-        { v: 'chem',     t: 'خشونة بعد صبغة أو معالجة',    tEn: 'Rough after colouring or chemicals', ico: '🎨' },
-        { v: 'salon',    t: 'عملت بروتين/كيراتين وعايزة عناية بعده', tEn: 'I had a protein or keratin treatment and need aftercare', ico: '💈' },
-        { v: 'routine',  t: 'عايزة روتين كامل ومنتظم',     tEn: 'A complete, regular routine', ico: '✨' },
-        { v: 'unsure',   t: 'مش عارفة شعري محتاج إيه',      tEn: "I'm not sure what my hair needs", ico: '🤷‍♀️', exclusive: true }
+        { v: 'dry',      t: 'جفاف وقلة ترطيب',            tEn: 'Dryness and lack of moisture', ico: '[[droplet-off]]' },
+        { v: 'frizz',    t: 'هيشان وصعوبة في التحكم',      tEn: 'Frizz and hard to manage', ico: '[[hair-frizz]]' },
+        { v: 'tangle',   t: 'تشابك وصعوبة في التسريح',     tEn: 'Tangling and hard to comb', ico: '[[comb]]' },
+        { v: 'fragile',  t: 'تقصف وشعر ضعيف',             tEn: 'Breakage and fragile strands', ico: '[[hair-split]]' },
+        { v: 'dull',     t: 'بهتان وقلة نعومة',            tEn: 'Dullness and lack of softness', ico: '[[sun-dim]]' },
+        { v: 'chem',     t: 'خشونة بعد صبغة أو معالجة',    tEn: 'Rough after colouring or chemicals', ico: '[[palette]]' },
+        { v: 'salon',    t: 'عملت بروتين/كيراتين وعايزة عناية بعده', tEn: 'I had a protein or keratin treatment and need aftercare', ico: '[[spray-can]]' },
+        { v: 'routine',  t: 'عايزة روتين كامل ومنتظم',     tEn: 'A complete, regular routine', ico: '[[sparkles]]' },
+        { v: 'unsure',   t: 'مش عارفة شعري محتاج إيه',      tEn: "I'm not sure what my hair needs", ico: '[[circle-help]]', exclusive: true }
       ]
     },
     {
@@ -61,11 +61,11 @@
       note: 'بنستخدمها كمعلومة مساعدة بس',
       noteEn: 'Used as supporting information only',
       a: [
-        { v: 'straight', t: 'ناعم', tEn: 'Straight', ico: '💁‍♀️' },
-        { v: 'wavy',     t: 'مموج', tEn: 'Wavy', ico: '🌊' },
-        { v: 'curly',    t: 'كيرلي', tEn: 'Curly', ico: '🌀' },
-        { v: 'coily',    t: 'كيرلي جداً', tEn: 'Coily', ico: '🧬' },
-        { v: 'unsure',   t: 'مش متأكدة', tEn: "I'm not sure", ico: '🤷‍♀️' }
+        { v: 'straight', t: 'ناعم', tEn: 'Straight', ico: '[[hair-straight]]' },
+        { v: 'wavy',     t: 'مموج', tEn: 'Wavy', ico: '[[hair-wavy]]' },
+        { v: 'curly',    t: 'كيرلي', tEn: 'Curly', ico: '[[hair-curly]]' },
+        { v: 'coily',    t: 'كيرلي جداً', tEn: 'Coily', ico: '[[hair-coily]]' },
+        { v: 'unsure',   t: 'مش متأكدة', tEn: "I'm not sure", ico: '[[circle-help]]' }
       ]
     },
     {
@@ -73,14 +73,14 @@
       q: 'عملتي أي معالجة في الصالون مؤخراً؟',
       qEn: 'Have you recently had any salon treatment?',
       a: [
-        { v: 'protein',   t: 'بروتين', tEn: 'Protein treatment', ico: '💈' },
-        { v: 'keratin',   t: 'كيراتين', tEn: 'Keratin treatment', ico: '💈' },
-        { v: 'smoothing', t: 'فرد أو تنعيم', tEn: 'Smoothing treatment', ico: '💈' },
-        { v: 'colour',    t: 'صبغة أو سحب لون', tEn: 'Colouring or bleaching', ico: '🎨' },
-        { v: 'relax',     t: 'معالجة كيميائية تانية', tEn: 'Another chemical treatment', ico: '🧪' },
-        { v: 'multi',     t: 'أكتر من واحدة من دول', tEn: 'More than one of these', ico: '➕' },
-        { v: 'none',      t: 'ولا واحدة', tEn: 'None of these', ico: '🚫' },
-        { v: 'unsure',    t: 'مش عارفة اتعمل إيه بالظبط', tEn: "I'm not sure what was used", ico: '🤷‍♀️' }
+        { v: 'protein',   t: 'بروتين', tEn: 'Protein treatment', ico: '[[test-tube]]' },
+        { v: 'keratin',   t: 'كيراتين', tEn: 'Keratin treatment', ico: '[[spray-can]]' },
+        { v: 'smoothing', t: 'فرد أو تنعيم', tEn: 'Smoothing treatment', ico: '[[wind]]' },
+        { v: 'colour',    t: 'صبغة أو سحب لون', tEn: 'Colouring or bleaching', ico: '[[palette]]' },
+        { v: 'relax',     t: 'معالجة كيميائية تانية', tEn: 'Another chemical treatment', ico: '[[flask-conical]]' },
+        { v: 'multi',     t: 'أكتر من واحدة من دول', tEn: 'More than one of these', ico: '[[layers]]' },
+        { v: 'none',      t: 'ولا واحدة', tEn: 'None of these', ico: '[[ban]]' },
+        { v: 'unsure',    t: 'مش عارفة اتعمل إيه بالظبط', tEn: "I'm not sure what was used", ico: '[[circle-help]]' }
       ]
     },
     {
@@ -88,10 +88,10 @@
       q: 'آخر معالجة كانت إمتى؟',
       qEn: 'When was your most recent treatment?',
       a: [
-        { v: 'week',   t: 'خلال آخر ٧ أيام', tEn: 'Within the last 7 days', ico: '📅' },
-        { v: 'month',  t: 'من أسبوع لشهر',   tEn: '1–4 weeks ago', ico: '🗓️' },
-        { v: 'older',  t: 'أكتر من شهر',     tEn: 'More than a month ago', ico: '📆' },
-        { v: 'unsure', t: 'مش فاكرة',        tEn: "I'm not sure", ico: '🤷‍♀️' }
+        { v: 'week',   t: 'خلال آخر ٧ أيام', tEn: 'Within the last 7 days', ico: '[[calendar-days]]' },
+        { v: 'month',  t: 'من أسبوع لشهر',   tEn: '1–4 weeks ago', ico: '[[calendar-range]]' },
+        { v: 'older',  t: 'أكتر من شهر',     tEn: 'More than a month ago', ico: '[[calendar]]' },
+        { v: 'unsure', t: 'مش فاكرة',        tEn: "I'm not sure", ico: '[[circle-help]]' }
       ]
     },
     {
@@ -99,12 +99,12 @@
       q: 'عايزة عناية إيه بعد المعالجة؟',
       qEn: 'What kind of care are you looking for after your treatment?',
       a: [
-        { v: 'maintain', t: 'أحافظ على نتيجة المعالجة', tEn: 'Maintain my treatment results', ico: '🛡️' },
-        { v: 'moisture', t: 'ترطيب ونعومة بعدها',       tEn: 'Moisture and softness', ico: '💧' },
-        { v: 'detangle', t: 'تسريح أسهل كل يوم',        tEn: 'Easier detangling', ico: '🪮' },
-        { v: 'full',     t: 'روتين عناية كامل بعد المعالجة', tEn: 'A complete aftercare routine', ico: '✨' },
-        { v: 'safe',     t: 'مش عارفة إيه الآمن استخدامه بعدها', tEn: "I'm unsure what is safe to use", ico: '❓' },
-        { v: 'reaction', t: 'عندي رد فعل غريب أو مشكلة في فروة الرأس', tEn: 'An unusual reaction or scalp problem', ico: '⚠️' }
+        { v: 'maintain', t: 'أحافظ على نتيجة المعالجة', tEn: 'Maintain my treatment results', ico: '[[shield-check]]' },
+        { v: 'moisture', t: 'ترطيب ونعومة بعدها',       tEn: 'Moisture and softness', ico: '[[droplets]]' },
+        { v: 'detangle', t: 'تسريح أسهل كل يوم',        tEn: 'Easier detangling', ico: '[[comb]]' },
+        { v: 'full',     t: 'روتين عناية كامل بعد المعالجة', tEn: 'A complete aftercare routine', ico: '[[sparkles]]' },
+        { v: 'safe',     t: 'مش عارفة إيه الآمن استخدامه بعدها', tEn: "I'm unsure what is safe to use", ico: '[[circle-help]]' },
+        { v: 'reaction', t: 'عندي رد فعل غريب أو مشكلة في فروة الرأس', tEn: 'An unusual reaction or scalp problem', ico: '[[triangle-alert]]' }
       ]
     },
     {
@@ -112,13 +112,13 @@
       q: 'إيه أهم نتيجة بالنسبالك؟',
       qEn: 'What result matters most to you?',
       a: [
-        { v: 'moisture', t: 'ترطيب ونعومة',        tEn: 'Moisture and softness', ico: '💧' },
-        { v: 'detangle', t: 'تسريح أسهل',          tEn: 'Easier detangling', ico: '🪮' },
-        { v: 'smooth',   t: 'مظهر أنعم وأسهل في التحكم', tEn: 'A smoother, more manageable look', ico: '✨' },
-        { v: 'fragile',  t: 'عناية بالشعر الضعيف',  tEn: 'Care for fragile strands', ico: '🧵' },
-        { v: 'maintain', t: 'أحافظ على معالجة الصالون', tEn: 'Maintain a salon treatment', ico: '🛡️' },
-        { v: 'routine',  t: 'روتين يومي كامل',      tEn: 'A complete everyday routine', ico: '🗓️' },
-        { v: 'unsure',   t: 'مش متأكدة',            tEn: "I'm not sure", ico: '🤷‍♀️' }
+        { v: 'moisture', t: 'ترطيب ونعومة',        tEn: 'Moisture and softness', ico: '[[droplets]]' },
+        { v: 'detangle', t: 'تسريح أسهل',          tEn: 'Easier detangling', ico: '[[comb]]' },
+        { v: 'smooth',   t: 'مظهر أنعم وأسهل في التحكم', tEn: 'A smoother, more manageable look', ico: '[[sparkles]]' },
+        { v: 'fragile',  t: 'عناية بالشعر الضعيف',  tEn: 'Care for fragile strands', ico: '[[hair-split]]' },
+        { v: 'maintain', t: 'أحافظ على معالجة الصالون', tEn: 'Maintain a salon treatment', ico: '[[shield-check]]' },
+        { v: 'routine',  t: 'روتين يومي كامل',      tEn: 'A complete everyday routine', ico: '[[calendar-days]]' },
+        { v: 'unsure',   t: 'مش متأكدة',            tEn: "I'm not sure", ico: '[[circle-help]]' }
       ]
     },
     {
@@ -126,10 +126,10 @@
       q: 'تفضّلي تبدئي بإيه؟',
       qEn: 'What kind of routine are you looking for?',
       a: [
-        { v: 'small', t: 'حجم صغير أجربه الأول',   tEn: 'A smaller collection to try', ico: '🧳' },
-        { v: 'full',  t: 'مجموعة كاملة',           tEn: 'A complete collection', ico: '📦' },
-        { v: 'large', t: 'حجم كبير للاستخدام المنتظم', tEn: 'A larger size for regular use', ico: '🏺' },
-        { v: 'help',  t: 'عايزة حد من YOURS يساعدني', tEn: 'Help from the YOURS team', ico: '💬' }
+        { v: 'small', t: 'حجم صغير أجربه الأول',   tEn: 'A smaller collection to try', ico: '[[luggage]]' },
+        { v: 'full',  t: 'مجموعة كاملة',           tEn: 'A complete collection', ico: '[[package]]' },
+        { v: 'large', t: 'حجم كبير للاستخدام المنتظم', tEn: 'A larger size for regular use', ico: '[[soap-dispenser-droplet]]' },
+        { v: 'help',  t: 'عايزة حد من YOURS يساعدني', tEn: 'Help from the YOURS team', ico: '[[message-circle]]' }
       ]
     }
   ];

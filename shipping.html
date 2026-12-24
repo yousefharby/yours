@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://firestore.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/yours-store.css?v=15">
-<link rel="stylesheet" href="assets/yours.css?v=25">
+<link rel="stylesheet" href="assets/yours.css?v=26">
 <title>الشحن والتوصيل — YOURS</title>
 <meta name="description" content="مصاريف الشحن حسب المحافظة ومدة التوصيل وطرق الدفع في YOURS. شحن لكل محافظات مصر والدفع عند الاستلام أو تحويل إلكتروني.">
 
@@ -58,7 +58,7 @@
     <p class="lead">بنوصّل لكل محافظات مصر.</p>
 
     <section class="info-card">
-      <h2>📦 مناطق التوصيل ومصاريف الشحن</h2>
+      <h2><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>مناطق التوصيل ومصاريف الشحن</h2>
       <p>بنوصّل لكل محافظات مصر، والمصاريف بتتحسب حسب المنطقة:</p>
       <div class="zone-list" id="zoneList"></div>
       <div class="ship-calc">
@@ -69,22 +69,22 @@
     </section>
 
     <section class="info-card">
-      <h2>⏱️ مدة التوصيل</h2>
+      <h2><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>مدة التوصيل</h2>
       <ul id="deliveryList"></ul>
     </section>
 
     <section class="info-card highlight">
-      <h2>👀 معاينة قبل الاستلام</h2>
+      <h2><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>معاينة قبل الاستلام</h2>
       <p>من حقك تفتحي الشحنة وتعايني المنتجات قدام مندوب الشحن قبل ما تستلمي وتدفعي. لو مش عاجباك ترجّعها وتدفع مصاريف الشحن بس. تفاصيل أكتر في <a href="returns.html">صفحة الاستبدال والاسترجاع</a>.</p>
     </section>
 
     <section class="info-card">
-      <h2>💵 طرق الدفع</h2>
+      <h2><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>طرق الدفع</h2>
       <ul id="payList"><li>الدفع عند الاستلام بعد المعاينة</li></ul>
     </section>
 
     <section class="info-card">
-      <h2>📍 تتبع الطلب</h2>
+      <h2><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>تتبع الطلب</h2>
       <p>هتوصلك رسالة فيها تفاصيل الطلب بعد التأكيد، ولأي استفسار كلمينا على <a data-wa-link target="_blank" rel="noopener" href="https://wa.me/201026212478"><span data-wa-display dir="ltr">01026212478</span></a>.</p>
     </section>
 
@@ -121,7 +121,8 @@
 <script src="assets/yours-data.js?v=18"></script>
 <script src="assets/yours-pixel.js?v=1"></script>
 <script src="assets/yours-store.js?v=25"></script>
-<script src="assets/yours-lang.js?v=25"></script>
+<script src="assets/yours-lang.js?v=26"></script>
+<script src="assets/yours-icons.js?v=1"></script>
 <script>
 function renderFooterCats(cat) {
   var el = document.getElementById('footerCats'); if (!el) return;

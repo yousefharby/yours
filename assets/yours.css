@@ -915,7 +915,6 @@ body .cat-hero-media img { mix-blend-mode: multiply; }
 .problem-card { display: block; } .problem-card span { line-height: 1.35; } 
 .problem-card small { line-height: 1.35; }
 .shop-card-img[href^="product"] img { padding: 0; object-fit: cover; }
-.menu-item-icon { display: none; }
 .drawer-head { background: #fff; color: var(--ink); border-bottom: 1px solid rgba(23,18,10,.08); }
 .drawer-head h3, .drawer-close { color: var(--ink); }
 
@@ -956,3 +955,9 @@ body .cat-hero-media img { mix-blend-mode: multiply; }
   .slide-btn.prev { left: 5px; } .slide-btn.next { right: 5px; }
   .shop .rail-btn { top: 39vw; }
 }
+
+/* drawn icons in place of emoji */
+.ico { width: 1.2em; height: 1.2em; flex: none; display: inline-block; vertical-align: -.24em; }
+.ico.lead { margin-inline-end: .45em; } .ico.trail { margin-inline-start: .45em; }
+.menu-item-icon, .payment-opt-icon, .quiz-opt-ico, .cmp-icon, .drawer-empty > div, .success-icon, .quiz-assist-ico { color: #7A5F22; }
+.menu-item.active .menu-item-icon { color: var(--ink); }

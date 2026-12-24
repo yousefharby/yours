@@ -1349,6 +1349,11 @@
 .action-btn.danger { color: #8E1F19; } .action-btn.danger:hover { background: #8E1F19; border-color: #8E1F19; color: #fff; }
 .move-card { margin-bottom: 20px; } .move-card[hidden], .move-card [hidden] { display: none; } .move-card p { font-size: 14.5px; line-height: 1.8; color: var(--soft); }
 .move-card .save-settings-btn { width: auto; margin: 0; } #moveStatus { margin-top: 10px; font-weight: 700; }
+
+/* drawn icons in place of emoji */
+.ico { width: 1.2em; height: 1.2em; flex: none; display: inline-block; vertical-align: -.24em; }
+.ico.lead { margin-inline-end: .45em; } .ico.trail { margin-inline-start: .45em; }
+.stat-icon, .settings-card h3 .ico { color: #7A5F22; }
 </style>
 </head>
 <body>
@@ -1380,23 +1385,23 @@
       <div class="sidebar-logo-text"><span>YOURS</span><span>لوحة التحكم</span></div>
     </div>
     <nav class="sidebar-nav">
-      <div class="nav-item" data-tab="overview"><span class="nav-item-icon">📊</span> نظرة عامة</div>
-      <div class="nav-item" data-tab="orders"><span class="nav-item-icon">🛍️</span> الأوردرات <span class="nav-badge" id="navNewOrders" hidden>0</span></div>
+      <div class="nav-item" data-tab="overview"><span class="nav-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span> نظرة عامة</div>
+      <div class="nav-item" data-tab="orders"><span class="nav-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg></span> الأوردرات <span class="nav-badge" id="navNewOrders" hidden>0</span></div>
       <div class="nav-section-label">المتجر</div>
-      <div class="nav-item" data-tab="categories"><span class="nav-item-icon">📂</span> الأصناف</div>
-      <div class="nav-item" data-tab="products"><span class="nav-item-icon">🖼️</span> المنتجات</div>
+      <div class="nav-item" data-tab="categories"><span class="nav-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span> الأصناف</div>
+      <div class="nav-item" data-tab="products"><span class="nav-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span> المنتجات</div>
       <div class="nav-section-label">التقارير</div>
-      <div class="nav-item" data-tab="analytics"><span class="nav-item-icon">📈</span> الإحصائيات</div>
+      <div class="nav-item" data-tab="analytics"><span class="nav-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg></span> الإحصائيات</div>
       <div class="nav-section-label">الإعدادات</div>
-      <div class="nav-item" data-tab="settings"><span class="nav-item-icon">⚙️</span> إعدادات الموقع</div>
-      <a class="nav-item" href="index.html" target="_blank" rel="noopener"><span class="nav-item-icon">🔗</span> فتح المتجر</a>
+      <div class="nav-item" data-tab="settings"><span class="nav-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></span> إعدادات الموقع</div>
+      <a class="nav-item" href="index.html" target="_blank" rel="noopener"><span class="nav-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></svg></span> فتح المتجر</a>
     </nav>
-    <div class="sidebar-footer"><button class="logout-btn" type="button" id="logoutBtn"><span>🚪</span> تسجيل الخروج</button></div>
+    <div class="sidebar-footer"><button class="logout-btn" type="button" id="logoutBtn"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg></span> تسجيل الخروج</button></div>
   </aside>
 
   <main class="main-content">
     <div class="topbar">
-      <button class="menu-toggle" type="button" id="menuToggle" aria-label="القائمة">☰</button>
+      <button class="menu-toggle" type="button" id="menuToggle" aria-label="القائمة"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
       <div class="topbar-title" id="pageTitle">نظرة عامة</div>
       <div class="topbar-right">
         <span class="online-pill" title="زوار دخلوا الموقع في آخر 15 دقيقة"><i></i><b id="onlineCount">0</b> زائر حديث</span>
@@ -1420,30 +1425,30 @@
         </div>
         <div class="health-bar" id="healthBar" hidden></div>
         <div class="stats-grid">
-          <div class="stat-card gold"><div class="stat-icon">🛍️</div><div class="stat-label">إجمالي الأوردرات</div><div class="stat-value" id="statTotal">0</div><div class="stat-sub">كل الأوردرات</div></div>
-          <div class="stat-card green"><div class="stat-icon">💰</div><div class="stat-label">مبيعات تم تسليمها</div><div class="stat-value" id="statRevenue">0 ج</div><div class="stat-sub">شامل الشحن</div></div>
-          <div class="stat-card blue"><div class="stat-icon">📦</div><div class="stat-label">أوردرات النهارده</div><div class="stat-value" id="statToday">0</div><div class="stat-sub" id="statTodayValue">0 ج</div></div>
-          <div class="stat-card orange"><div class="stat-icon">⏳</div><div class="stat-label">محتاجة تجهيز</div><div class="stat-value" id="statPending">0</div><div class="stat-sub">جديد + قيد التجهيز</div></div>
+          <div class="stat-card gold"><div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg></div><div class="stat-label">إجمالي الأوردرات</div><div class="stat-value" id="statTotal">0</div><div class="stat-sub">كل الأوردرات</div></div>
+          <div class="stat-card green"><div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></div><div class="stat-label">مبيعات تم تسليمها</div><div class="stat-value" id="statRevenue">0 ج</div><div class="stat-sub">شامل الشحن</div></div>
+          <div class="stat-card blue"><div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></div><div class="stat-label">أوردرات النهارده</div><div class="stat-value" id="statToday">0</div><div class="stat-sub" id="statTodayValue">0 ج</div></div>
+          <div class="stat-card orange"><div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></div><div class="stat-label">محتاجة تجهيز</div><div class="stat-value" id="statPending">0</div><div class="stat-sub">جديد + قيد التجهيز</div></div>
         </div>
         <div class="stats-grid">
-          <div class="stat-card purple"><div class="stat-icon">🚚</div><div class="stat-label">تم الشحن</div><div class="stat-value" id="statShipped">0</div><div class="stat-sub">في الطريق</div></div>
-          <div class="stat-card green"><div class="stat-icon">✅</div><div class="stat-label">تم التسليم</div><div class="stat-value" id="statDelivered">0</div><div class="stat-sub">مكتملة</div></div>
-          <div class="stat-card red"><div class="stat-icon">↩️</div><div class="stat-label">مرتجع / ملغي</div><div class="stat-value" id="statReturned">0</div><div class="stat-sub">مرتجع + ملغي</div></div>
-          <div class="stat-card gold"><div class="stat-icon">📊</div><div class="stat-label">نسبة التسليم</div><div class="stat-value" id="statRate">0%</div><div class="stat-sub">من إجمالي الأوردرات</div></div>
+          <div class="stat-card purple"><div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><div class="stat-label">تم الشحن</div><div class="stat-value" id="statShipped">0</div><div class="stat-sub">في الطريق</div></div>
+          <div class="stat-card green"><div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></div><div class="stat-label">تم التسليم</div><div class="stat-value" id="statDelivered">0</div><div class="stat-sub">مكتملة</div></div>
+          <div class="stat-card red"><div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg></div><div class="stat-label">مرتجع / ملغي</div><div class="stat-value" id="statReturned">0</div><div class="stat-sub">مرتجع + ملغي</div></div>
+          <div class="stat-card gold"><div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div><div class="stat-label">نسبة التسليم</div><div class="stat-value" id="statRate">0%</div><div class="stat-sub">من إجمالي الأوردرات</div></div>
         </div>
         <div class="overview-row">
-          <div class="chart-card"><h3>📂 المبيعات حسب الصنف</h3><div id="catSales"></div></div>
-          <div class="chart-card"><h3>🏆 أكثر التصاميم طلباً</h3><div class="top-designs" id="topDesignsOverview"></div></div>
+          <div class="chart-card"><h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>المبيعات حسب الصنف</h3><div id="catSales"></div></div>
+          <div class="chart-card"><h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></svg>أكثر التصاميم طلباً</h3><div class="top-designs" id="topDesignsOverview"></div></div>
         </div>
         <div class="overview-row">
-          <div class="chart-card"><h3>📊 حالات الأوردرات</h3><div class="status-bars" id="statusBars"></div></div>
-          <div class="chart-card"><h3>⚠️ محتاج انتباهك</h3><div id="attentionList"></div></div>
+          <div class="chart-card"><h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>حالات الأوردرات</h3><div class="status-bars" id="statusBars"></div></div>
+          <div class="chart-card"><h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>محتاج انتباهك</h3><div id="attentionList"></div></div>
         </div>
         <div class="table-card">
           <div class="table-header"><div class="table-title">آخر الأوردرات</div><button class="btn-ghost" type="button" data-goto="orders">عرض الكل</button></div>
           <div class="table-scroll"><table>
             <thead><tr><th>الكود</th><th>العميل</th><th>المنتجات</th><th>المحافظة</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead>
-            <tbody id="recentOrdersBody"><tr><td colspan="7"><div class="empty-state"><p>⏳ جاري التحميل...</p></div></td></tr></tbody>
+            <tbody id="recentOrdersBody"><tr><td colspan="7"><div class="empty-state"><p><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>جاري التحميل...</p></div></td></tr></tbody>
           </table></div>
         </div>
       </section>
@@ -1459,13 +1464,13 @@
               <select class="filter-select" id="orderCatFilter"><option value="">كل الأصناف</option></select>
               <select class="filter-select" id="orderGovFilter"><option value="">كل المحافظات</option></select>
               <select class="filter-select" id="orderCityFilter"><option value="">كل المناطق</option></select>
-              <button class="btn-ghost" type="button" id="exportCsvBtn">⬇️ تصدير Excel</button>
+              <button class="btn-ghost" type="button" id="exportCsvBtn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>تصدير Excel</button>
             </div>
           </div>
           <div class="route-bar" id="routeBar" hidden></div>
           <div class="table-scroll"><table class="orders-table">
             <thead><tr><th>الكود</th><th>العميل</th><th>المنتجات</th><th>العنوان</th><th>الإجمالي</th><th>الدفع</th><th>الحالة</th><th>التاريخ</th><th>إجراء</th></tr></thead>
-            <tbody id="ordersTableBody"><tr><td colspan="9"><div class="empty-state"><p>⏳ جاري تحميل الأوردرات...</p></div></td></tr></tbody>
+            <tbody id="ordersTableBody"><tr><td colspan="9"><div class="empty-state"><p><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>جاري تحميل الأوردرات...</p></div></td></tr></tbody>
           </table></div>
         </div>
       </section>
@@ -1475,10 +1480,10 @@
         <div class="info-note">الأصناف هي اللي بتظهر في قائمة التلت شرط وفي الصفحة الرئيسية بنفس الترتيب هنا. سعر الصنف بيتطبق على كل منتجاته إلا لو حددت للمنتج سعر خاص.</div>
         <div class="table-card">
           <div class="table-header">
-            <div class="table-title">📂 الأصناف <span class="muted" id="catsCount"></span></div>
+            <div class="table-title"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>الأصناف <span class="muted" id="catsCount"></span></div>
             <button class="add-product-btn" type="button" data-act="new-cat">+ إضافة صنف</button>
           </div>
-          <div id="catsList" class="cats-list"><div class="empty-state"><p>⏳ جاري التحميل...</p></div></div>
+          <div id="catsList" class="cats-list"><div class="empty-state"><p><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>جاري التحميل...</p></div></div>
         </div>
       </section>
 
@@ -1486,36 +1491,36 @@
       <section class="tab-panel" id="tab-products">
         <div class="table-card" style="overflow:visible">
           <div class="table-header wrap">
-            <div class="table-title">🖼️ المنتجات <span class="muted" id="prodsCount"></span></div>
+            <div class="table-title"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>المنتجات <span class="muted" id="prodsCount"></span></div>
             <div class="table-actions">
               <input type="search" class="search-input" id="prodSearch" placeholder="بحث باسم المنتج أو اللون">
               <select class="filter-select" id="prodVisFilter">
                 <option value="all">الكل</option><option value="visible">الظاهر فقط</option><option value="hidden">المخفي فقط</option>
               </select>
-              <button class="btn-ghost" type="button" id="scanImagesBtn">🔍 فحص الصور</button>
-              <button class="btn-ghost" type="button" id="repairImagesBtn">🖼️ ربط الصور الناقصة</button>
+              <button class="btn-ghost" type="button" id="scanImagesBtn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>فحص الصور</button>
+              <button class="btn-ghost" type="button" id="repairImagesBtn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>ربط الصور الناقصة</button>
               <button class="add-product-btn" type="button" data-act="new-prod">+ إضافة منتج</button>
             </div>
           </div>
           <div class="chips" id="prodCatChips"></div>
           <div class="reorder-hint" id="reorderHint" hidden>اختار صنف واحد (ومن غير بحث) عشان تقدر ترتب المنتجات بالأسهم.</div>
-          <div class="products-admin-grid" id="productsAdminGrid"><div class="empty-state"><p>⏳ جاري التحميل...</p></div></div>
+          <div class="products-admin-grid" id="productsAdminGrid"><div class="empty-state"><p><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>جاري التحميل...</p></div></div>
         </div>
       </section>
 
       <!-- ============ ANALYTICS ============ -->
       <section class="tab-panel" id="tab-analytics">
         <div class="table-header-lite">
-          <button class="btn-ghost" type="button" id="refreshAnalyticsBtn">🔄 تحديث الأرقام</button>
+          <button class="btn-ghost" type="button" id="refreshAnalyticsBtn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>تحديث الأرقام</button>
         </div>
         <div class="analytics-grid">
-          <div class="analytics-card"><h3>🔄 رحلة العميل</h3><div id="funnel"></div></div>
-          <div class="analytics-card"><h3>⏱️ متوسط الوقت</h3><div class="time-blocks" id="timeBlocks"></div></div>
-          <div class="analytics-card"><h3>📍 أكثر المحافظات طلباً</h3><div id="analyticsTopGovs"></div></div>
+          <div class="analytics-card"><h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>رحلة العميل</h3><div id="funnel"></div></div>
+          <div class="analytics-card"><h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>متوسط الوقت</h3><div class="time-blocks" id="timeBlocks"></div></div>
+          <div class="analytics-card"><h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>أكثر المحافظات طلباً</h3><div id="analyticsTopGovs"></div></div>
         </div>
         <div class="analytics-grid two">
-          <div class="analytics-card"><h3>🏆 أكثر التصاميم طلباً (بالقطعة)</h3><div id="analyticsTopDesigns"></div></div>
-          <div class="analytics-card"><h3>📂 الأصناف</h3><div id="analyticsCats"></div></div>
+          <div class="analytics-card"><h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></svg>أكثر التصاميم طلباً (بالقطعة)</h3><div id="analyticsTopDesigns"></div></div>
+          <div class="analytics-card"><h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>الأصناف</h3><div id="analyticsCats"></div></div>
         </div>
         <div class="table-card">
           <div class="table-header"><div class="table-title">الحالات والإيرادات</div></div>
@@ -1530,7 +1535,7 @@
       <section class="tab-panel" id="tab-settings">
         <div class="settings-grid">
           <form class="settings-card" id="storeSettingsForm">
-            <h3>🏪 بيانات المتجر</h3>
+            <h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg>بيانات المتجر</h3>
             <div class="setting-row"><label class="setting-label" for="settingName">اسم المتجر</label><input type="text" class="setting-input" id="settingName"></div>
             <div class="setting-row"><label class="setting-label" for="settingWA">رقم واتساب (اللي بيوصله استفسارات العملاء)</label><input type="tel" class="setting-input" id="settingWA" dir="ltr" placeholder="01026212478"></div>
             <div class="setting-row"><label class="setting-label" for="settingPixel">رقم بيكسل فيسبوك (Meta Pixel ID)</label><input type="text" class="setting-input" id="settingPixel" dir="ltr" placeholder="مثلاً 123456789012345"><small class="hint">حطي رقم البيكسل بتاع YOURS من مدير الأحداث (Events Manager). لو سبتيه فاضي هيستخدم الرقم المكتوب في الكود لو موجود، ولو كتبتي <b>off</b> التتبع يقف تماماً. صفحة الأدمن نفسها مش بتتسجل في البيكسل.</small></div>
@@ -1539,11 +1544,11 @@
             <div class="setting-row"><label class="setting-label" for="settingInstapayHandle">حساب إنستاباي</label><input type="text" class="setting-input" id="settingInstapayHandle" dir="ltr" placeholder="monagalal8811@instapay"></div>
             <div class="setting-row"><label class="setting-label" for="settingWallet">رقم فودافون كاش / المحفظة</label><input type="text" class="setting-input" id="settingWallet" dir="ltr" placeholder="01XXXXXXXXX"></div>
             <div class="setting-row"><label class="setting-label" for="settingShipCo">شركة الشحن (اختياري)</label><input type="text" class="setting-input" id="settingShipCo"></div>
-            <button class="save-settings-btn" type="submit">💾 حفظ بيانات المتجر</button>
+            <button class="save-settings-btn" type="submit"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>حفظ بيانات المتجر</button>
           </form>
 
           <div class="settings-card" id="offersCard">
-            <h3>🔥 عروض بوقت محدود</h3>
+            <h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>عروض بوقت محدود</h3>
             <p class="hint" style="margin-bottom:12px">
               سعر عرض على مجموعة، والعميلة بتشوف عداد بيعدّ للوقت اللي العرض بينتهي فيه فعلاً.
               <b>كل يوم</b> يعني السعر شغال لحد ١٢ بالليل وبيبدأ من أول وجديد لوحده كل يوم — مش محتاجة تعملي حاجة،
@@ -1570,7 +1575,7 @@
           </div>
 
           <div class="settings-card" id="productReviewsCard">
-            <h3>⭐ تقييمات المنتجات</h3>
+            <h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg>تقييمات المنتجات</h3>
             <p style="font-size:13px;line-height:1.8;color:#8d8378;margin-bottom:12px">العميلة بتكتب رأيها من صفحة المنتج ويوصلك على واتساب. انقله هنا زي ما كتبته وهينزل بالنجوم على صفحة المنتج.</p>
             <div class="pr-add">
               <select class="setting-input" id="prProduct" aria-label="المنتج"></select>
@@ -1583,7 +1588,7 @@
             <div id="prList"></div>
           </div>
           <div class="settings-card" id="discountsCard">
-            <h3>🎟️ أكواد الخصم</h3>
+            <h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M9 9h.01"/><path d="m15 9-6 6"/><path d="M15 15h.01"/></svg>أكواد الخصم</h3>
             <p class="hint" style="margin-bottom:12px">كل كود ليه نسبة خصم خاصة بيه. الخصم بيتحسب على المنتجات بس، من غير الشحن، وبيظهرلك في رسالة الأوردر عشان تشوفيه قبل ما تأكدي.</p>
             <div class="discount-add">
               <input type="text" class="setting-input" id="discCode" dir="ltr" placeholder="الكود (مثلاً WELCOME50)" maxlength="24" autocomplete="off">
@@ -1596,7 +1601,7 @@
           </div>
 
           <form class="settings-card wide" id="shippingForm" novalidate>
-            <h3>🚚 الشحن والتوصيل</h3>
+            <h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>الشحن والتوصيل</h3>
             <p class="hint" style="margin-bottom:12px">سعر الشحن بيتحسب على العميل تلقائي حسب المحافظة اللي بيختارها في الأوردر، وبيظهر في صفحة "الشحن والتوصيل".</p>
             <div class="zones-head"><span>اسم المنطقة</span><span>السعر (ج)</span><span>المحافظات</span><span></span></div>
             <div id="zonesEditor"></div>
@@ -1605,23 +1610,23 @@
             <div class="gov-grid" id="govGrid"></div>
             <div class="setting-row" style="margin-top:14px"><label class="setting-label" for="deliveryText">مدة التوصيل (كل سطر بيظهر كنقطة في صفحة الشحن)</label><textarea class="setting-input" id="deliveryText" rows="4"></textarea></div>
             <div class="form-error" id="shippingFormError"></div>
-            <button class="save-settings-btn" type="submit" id="saveShippingBtn">💾 حفظ أسعار الشحن</button>
+            <button class="save-settings-btn" type="submit" id="saveShippingBtn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>حفظ أسعار الشحن</button>
           </form>
 
           <form class="settings-card" id="themeForm">
-            <h3>🎨 الألوان ونص الواجهة</h3>
+            <h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg>الألوان ونص الواجهة</h3>
             <div class="setting-row"><label class="setting-label">اللون الذهبي</label><div class="color-row"><input type="color" class="color-swatch" id="colorGold"><input type="text" class="setting-input" id="colorGoldText" dir="ltr"></div></div>
             <div class="setting-row"><label class="setting-label">لون الخلفية</label><div class="color-row"><input type="color" class="color-swatch" id="colorBg"><input type="text" class="setting-input" id="colorBgText" dir="ltr"></div></div>
             <div class="setting-row"><label class="setting-label">لون الهيدر والفوتر</label><div class="color-row"><input type="color" class="color-swatch" id="colorHeader"><input type="text" class="setting-input" id="colorHeaderText" dir="ltr"></div></div>
             <div class="setting-row"><label class="setting-label" for="settingHeroText">عنوان الصفحة الرئيسية</label><input type="text" class="setting-input" id="settingHeroText" placeholder="صلِّ بكل|راحة وخشوع"><small class="hint">استخدم علامة | عشان تقسم العنوان سطرين (السطر التاني بيظهر ذهبي). سيبه فاضي للعنوان الافتراضي.</small></div>
             <div class="btn-row">
-              <button class="save-settings-btn" type="submit">💾 حفظ الألوان</button>
-              <button class="save-settings-btn danger" type="button" id="resetThemeBtn">↩️ الألوان الافتراضية</button>
+              <button class="save-settings-btn" type="submit"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>حفظ الألوان</button>
+              <button class="save-settings-btn danger" type="button" id="resetThemeBtn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg>الألوان الافتراضية</button>
             </div>
           </form>
 
           <div class="settings-card">
-            <h3>📸 رفع الصور</h3>
+            <h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg>رفع الصور</h3>
             <div class="setting-row">
               <label class="setting-label" for="imgModeSelect">مكان حفظ الصور اللي بترفعها من الأدمن</label>
               <select class="setting-input" id="imgModeSelect">
@@ -1635,25 +1640,25 @@
           </div>
 
           <div class="settings-card">
-            <h3>🧰 أدوات الكتالوج</h3>
+            <h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>أدوات الكتالوج</h3>
             <p class="hint" style="margin-bottom:12px">لو مسحت منتج أو صنف من الأصناف الأساسية بالغلط، الزرار ده بيرجّع الناقص بس من غير ما يغير أي حاجة عدلتها.</p>
-            <button class="save-settings-btn" type="button" id="restoreDefaultsBtn">♻️ رجّع الأصناف والمنتجات الأساسية الناقصة</button>
+            <button class="save-settings-btn" type="button" id="restoreDefaultsBtn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.79 1.79 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.78 1.78 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.78 1.78 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></svg>رجّع الأصناف والمنتجات الأساسية الناقصة</button>
             <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
-            <h3 style="margin-bottom:6px">🔄 نسخة الموقع</h3>
+            <h3 style="margin-bottom:6px"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>نسخة الموقع</h3>
             <p class="hint" style="margin-bottom:12px">الموقع بيقرأ نسخة واحدة مجمّعة من المنتجات بدل ما يقرأ كل منتج لوحده، وده بيقلل استهلاك فايربيز جداً. بتتحدث تلقائي بعد أي تعديل، والزرار ده لو حبيت تحدّثها بنفسك.</p>
-            <button class="save-settings-btn" type="button" id="publishSnapshotBtn">🔄 تحديث نسخة الموقع دلوقتي</button>
+            <button class="save-settings-btn" type="button" id="publishSnapshotBtn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>تحديث نسخة الموقع دلوقتي</button>
             <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
-            <h3 style="margin-bottom:6px">📢 كتالوج فيسبوك</h3>
+            <h3 style="margin-bottom:6px"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg>كتالوج فيسبوك</h3>
             <p class="hint" style="margin-bottom:12px">نزّل ملف المنتجات وارفعه في Meta Commerce Manager عشان إعلانات المنتجات الديناميكية تشتغل. نزّله تاني بعد أي تعديل في الأسعار أو المنتجات.</p>
-            <button class="save-settings-btn" type="button" id="exportFeedBtn">⬇️ تنزيل فيد الكتالوج (CSV)</button>
+            <button class="save-settings-btn" type="button" id="exportFeedBtn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>تنزيل فيد الكتالوج (CSV)</button>
           </div>
 
           <div class="settings-card danger-zone">
-            <h3>⚠️ منطقة الحذف</h3>
+            <h3><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>منطقة الحذف</h3>
             <p class="hint">الحاجات دي مفيهاش رجوع.</p>
             <div class="btn-col">
-              <button class="save-settings-btn danger" type="button" id="resetAnalyticsBtn">🗑️ مسح الإحصائيات (الأوردرات مش هتتمسح)</button>
-              <button class="save-settings-btn danger" type="button" id="resetOrdersBtn">🗑️ مسح كل الأوردرات وتصفير الكود</button>
+              <button class="save-settings-btn danger" type="button" id="resetAnalyticsBtn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>مسح الإحصائيات (الأوردرات مش هتتمسح)</button>
+              <button class="save-settings-btn danger" type="button" id="resetOrdersBtn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>مسح كل الأوردرات وتصفير الكود</button>
             </div>
           </div>
         </div>
@@ -1664,16 +1669,16 @@
 </div>
 
 <!-- ============ MODALS ============ -->
-<div class="img-popup-overlay" id="imgPopupOverlay"><button class="img-popup-close" type="button" aria-label="إغلاق">✕</button><img id="imgPopupImg" src="" alt=""></div>
+<div class="img-popup-overlay" id="imgPopupOverlay"><button class="img-popup-close" type="button" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><img id="imgPopupImg" src="" alt=""></div>
 
 <!-- Category editor -->
 <div class="add-modal-overlay" id="catModal">
   <form class="add-modal wide" id="catForm" novalidate>
-    <div class="modal-top"><h2 id="catModalTitle">إضافة صنف</h2><button class="x-btn" type="button" data-close-modal aria-label="إغلاق">✕</button></div>
+    <div class="modal-top"><h2 id="catModalTitle">إضافة صنف</h2><button class="x-btn" type="button" data-close-modal aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div class="form-grid">
       <div class="add-modal-field span2"><label for="cName">اسم الصنف *</label><input type="text" id="cName" maxlength="80" placeholder="مثال: YOURS Repair"></div>
       <div class="add-modal-field"><label for="cShort">اسم مختصر (للتبويبات)</label><input type="text" id="cShort" maxlength="30" placeholder="مثال: Repair"></div>
-      <div class="add-modal-field"><label for="cIcon">أيقونة</label><input type="text" id="cIcon" maxlength="8" placeholder="✨" style="font-size:18px"></div>
+      <div class="add-modal-field" hidden style="display:none"><label for="cIcon">أيقونة</label><input type="text" id="cIcon" maxlength="8" placeholder="✨" style="font-size:18px"></div>
       <div class="add-modal-field span2"><label for="cTagline">جملة بتميز الصنف (بتظهر تحت الاسم)</label><input type="text" id="cTagline" maxlength="90" placeholder="مثال: ترميم وتغذية للشعر التالف"></div>
       <div class="add-modal-field span2"><label for="cDesc">وصف الصنف</label><textarea id="cDesc" rows="3" maxlength="600"></textarea></div>
       <div class="add-modal-field"><label for="cBestFor">مناسبة لمين؟ (بتظهر في المقارنة)</label><input type="text" id="cBestFor" maxlength="80" placeholder="مثال: الشعر المصبوغ والتالف"></div>
@@ -1682,7 +1687,7 @@
       <div class="add-modal-field"><label for="cOldPrice">السعر قبل الخصم (اختياري)</label><input type="number" id="cOldPrice" min="0" step="1"></div>
       <div class="add-modal-field"><label for="cBadge">شارة على الكارت</label><input type="text" id="cBadge" maxlength="20" placeholder="مثال: جديد"></div>
       <div class="add-modal-field span2">
-        <label>📦 طريقة البيع</label>
+        <label><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>طريقة البيع</label>
         <label class="switch-row"><input type="checkbox" id="cSetOnly" checked> <span>تتباع كمجموعة كاملة (العميلة بتاخد كل منتجاتها مع بعض بالسعر اللي فوق)</span></label>
         <small class="hint">لو شلتي العلامة دي، كل منتج في المجموعة هيتباع لوحده بسعره الخاص.<br>
           وعشان تخلي منتج معيّن يتباع لوحده كمان من غير المجموعة، افتحي المنتج نفسه وعلّمي "يتباع لوحده كمان".</small>
@@ -1701,7 +1706,7 @@
             <label for="cFit">عرض الصورة جوه الكارت</label>
             <select id="cFit"><option value="contain">الصورة كاملة من غير قص (مناسب للخلفية البيضا)</option><option value="cover">تملا الكارت (ممكن يتقص جزء من الأطراف)</option></select>
           </div>
-          <button type="button" class="btn-ghost" id="cDetectRatio">📐 اضبط الشكل تلقائي من صور منتجات الصنف</button>
+          <button type="button" class="btn-ghost" id="cDetectRatio"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>اضبط الشكل تلقائي من صور منتجات الصنف</button>
           <small class="hint" id="cDetectHint"></small>
         </div>
         <div class="ratio-preview"><div class="rp-card"><div class="rp-img" id="cPreviewImg"></div><div class="rp-body"><b>معاينة الكارت</b><span id="cPreviewPrice">0 ج</span></div></div></div>
@@ -1713,7 +1718,7 @@
       <div class="single-img">
         <div class="single-img-thumb" id="cCoverThumb"></div>
         <div class="single-img-tools">
-          <label class="btn-ghost file-btn">📤 رفع صورة<input type="file" accept="image/*" id="cCoverFile" hidden></label>
+          <label class="btn-ghost file-btn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>رفع صورة<input type="file" accept="image/*" id="cCoverFile" hidden></label>
           <div class="url-add"><input type="text" id="cCoverUrl" dir="ltr" placeholder="أو مسار/رابط: images/categories/luxury.jpg"><button type="button" class="btn-ghost" id="cCoverUrlBtn">استخدام</button></div>
           <button type="button" class="link-btn danger" id="cCoverClear">إزالة الصورة (هيستخدم صورة أول منتج)</button>
           <div class="upload-status" id="cCoverStatus"></div>
@@ -1730,7 +1735,7 @@
     <label class="switch-row"><input type="checkbox" id="cVisible"> <span>الصنف ظاهر للعملاء</span></label>
     <div class="form-error" id="catFormError"></div>
     <div class="add-modal-actions sticky">
-      <button class="btn-modal-save" type="submit" id="catSaveBtn">💾 حفظ الصنف</button>
+      <button class="btn-modal-save" type="submit" id="catSaveBtn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>حفظ الصنف</button>
       <button class="btn-modal-cancel" type="button" data-close-modal>إلغاء</button>
     </div>
   </form>
@@ -1739,7 +1744,7 @@
 <!-- Product editor -->
 <div class="add-modal-overlay" id="prodModal">
   <form class="add-modal wide" id="prodForm" novalidate>
-    <div class="modal-top"><h2 id="prodModalTitle">إضافة منتج</h2><button class="x-btn" type="button" data-close-modal aria-label="إغلاق">✕</button></div>
+    <div class="modal-top"><h2 id="prodModalTitle">إضافة منتج</h2><button class="x-btn" type="button" data-close-modal aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div class="form-grid">
       <div class="add-modal-field"><label for="pCategory">الصنف *</label><select id="pCategory"></select></div>
       <div class="add-modal-field"><label for="pName">اسم التصميم *</label><input type="text" id="pName" maxlength="90" placeholder="مثال: شامبو Luxury — 500 مل"></div>
@@ -1763,7 +1768,7 @@
       <legend>الصور <small>(أول صورة هي الأساسية اللي بتظهر في الكارت — الباقي زوايا بتظهر في صفحة المنتج)</small></legend>
       <div class="img-list" id="pImages"></div>
       <div class="img-add-row">
-        <label class="btn-ghost file-btn">📤 رفع صور (تقدر تختار أكتر من صورة)<input type="file" accept="image/*" id="pFiles" multiple hidden></label>
+        <label class="btn-ghost file-btn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>رفع صور (تقدر تختار أكتر من صورة)<input type="file" accept="image/*" id="pFiles" multiple hidden></label>
         <div class="url-add"><input type="text" id="pUrl" dir="ltr" placeholder="أو مسار/رابط صورة: images/luxury/main.jpg"><button type="button" class="btn-ghost" id="pUrlBtn">إضافة</button></div>
       </div>
       <div class="upload-status" id="pUploadStatus"></div>
@@ -1772,7 +1777,7 @@
 
     <div class="form-error" id="prodFormError"></div>
     <div class="add-modal-actions sticky">
-      <button class="btn-modal-save" type="submit" id="prodSaveBtn">💾 حفظ المنتج</button>
+      <button class="btn-modal-save" type="submit" id="prodSaveBtn"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>حفظ المنتج</button>
       <button class="btn-modal-cancel" type="button" data-close-modal>إلغاء</button>
     </div>
   </form>
@@ -1781,7 +1786,7 @@
 <!-- Delete category -->
 <div class="add-modal-overlay" id="catDeleteModal">
   <div class="add-modal">
-    <div class="modal-top"><h2>حذف صنف</h2><button class="x-btn" type="button" data-close-modal aria-label="إغلاق">✕</button></div>
+    <div class="modal-top"><h2>حذف صنف</h2><button class="x-btn" type="button" data-close-modal aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <p id="catDeleteText" style="margin-bottom:14px;line-height:1.8"></p>
     <div id="catDeleteOptions">
       <label class="radio-row"><input type="radio" name="catDelMode" value="move" checked> <span>انقل المنتجات لصنف تاني:</span></label>
@@ -1790,7 +1795,7 @@
     </div>
     <div class="form-error" id="catDeleteError"></div>
     <div class="add-modal-actions">
-      <button class="btn-modal-save danger" type="button" id="catDeleteConfirm">🗑️ حذف الصنف</button>
+      <button class="btn-modal-save danger" type="button" id="catDeleteConfirm"><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>حذف الصنف</button>
       <button class="btn-modal-cancel" type="button" data-close-modal>إلغاء</button>
     </div>
   </div>
@@ -1812,7 +1817,7 @@
 <!-- Order detail -->
 <div class="add-modal-overlay" id="detailModal">
   <div class="add-modal wide">
-    <div class="modal-top"><h2 id="detailTitle">تفاصيل الأوردر</h2><button class="x-btn" type="button" data-close-modal aria-label="إغلاق">✕</button></div>
+    <div class="modal-top"><h2 id="detailTitle">تفاصيل الأوردر</h2><button class="x-btn" type="button" data-close-modal aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div class="detail-grid" id="detailGrid"></div>
     <div class="detail-products-list" id="detailProductsList"></div>
     <div id="detailTotals"></div>
@@ -1824,8 +1829,8 @@
 <!-- Image scan report -->
 <div class="add-modal-overlay" id="scanModal">
   <div class="add-modal wide">
-    <div class="modal-top"><h2>🔍 فحص صور المنتجات</h2><button class="x-btn" type="button" data-close-modal aria-label="إغلاق">✕</button></div>
-    <div id="scanBody"><div class="empty-state"><p>⏳ جاري الفحص...</p></div></div>
+    <div class="modal-top"><h2><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>فحص صور المنتجات</h2><button class="x-btn" type="button" data-close-modal aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div id="scanBody"><div class="empty-state"><p><svg class="ico lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>جاري الفحص...</p></div></div>
     <div class="add-modal-actions"><button class="btn-modal-cancel" type="button" data-close-modal>إغلاق</button></div>
   </div>
 </div>
@@ -1833,5 +1838,6 @@
 
 <script src="assets/yours-data.js?v=18"></script>
 <script src="assets/admin.js?v=18"></script>
+<script src="assets/yours-icons.js?v=1"></script>
 </body>
 </html>
