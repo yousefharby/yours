@@ -157,6 +157,186 @@
     };
   });
 
+  /* ---------------- YOURS Care: announced, not on sale yet --------------
+     Every one carries stock 'soon', so nothing here can be ordered. The admin
+     writes them to the database on its first run (meta/extras); until then
+     the storefront adds them itself. After that the owner's copy is the only
+     one, including anything he deletes. */
+  var EXTRA_CATEGORY = {"id": "care", "order": 3, "visible": true, "icon": "🎁", "name": "YOURS Care", "nameEn": "YOURS Care", "shortName": "Care", "tagline": "إكسسوارات الشعر والعناية بالجسم", "taglineEn": "Hair accessories and body care", "description": "منتجات جديدة بنجهزها دلوقتي. دوسي \"بلّغيني\" على اللي يعجبك وهنكلمك أول ما ينزل.", "descriptionEn": "New products on the way. Tap \"Tell me when it's here\" on the ones you like and we will message you as soon as they arrive.", "price": 0, "oldPrice": null, "setOnly": false, "imageFit": "cover", "cardRatio": "1/1", "coverImg": "images/products/care-towel-cream.jpg", "specs": []};
+  var EXTRA_PRODUCTS = [
+   {
+    "id": "care-towel-olive",
+    "categoryId": "care",
+    "name": "تربون مايكروفايبر — زيتي",
+    "nameEn": "Microfiber Hair Towel — Olive",
+    "color": "لف الشعر بعد الشاور",
+    "colorEn": "Hair wrap for after the shower",
+    "price": 249,
+    "oldPrice": null,
+    "solo": true,
+    "stock": "soon",
+    "description": "تربون مايكروفايبر بيتلف على الشعر المبلول ويتقفل بزرار، بلوجو YOURS مطرز.",
+    "descriptionEn": "A microfiber turban that wraps wet hair and fastens with a button, with the YOURS logo embroidered.",
+    "order": 0,
+    "visible": true,
+    "mainImg": "images/products/care-towel-olive.jpg",
+    "gallery": [
+     "images/products/care-towel-olive-2.jpg"
+    ]
+   },
+   {
+    "id": "care-towel-cream",
+    "categoryId": "care",
+    "name": "تربون مايكروفايبر — كريمي",
+    "nameEn": "Microfiber Hair Towel — Cream",
+    "color": "لف الشعر بعد الشاور",
+    "colorEn": "Hair wrap for after the shower",
+    "price": 249,
+    "oldPrice": null,
+    "solo": true,
+    "stock": "soon",
+    "description": "تربون مايكروفايبر بيتلف على الشعر المبلول ويتقفل بزرار، بلوجو YOURS مطرز.",
+    "descriptionEn": "A microfiber turban that wraps wet hair and fastens with a button, with the YOURS logo embroidered.",
+    "order": 1,
+    "visible": true,
+    "mainImg": "images/products/care-towel-cream.jpg",
+    "gallery": [
+     "images/products/care-towel-cream-2.jpg"
+    ]
+   },
+   {
+    "id": "care-towel-black",
+    "categoryId": "care",
+    "name": "تربون مايكروفايبر — أسود",
+    "nameEn": "Microfiber Hair Towel — Black",
+    "color": "لف الشعر بعد الشاور",
+    "colorEn": "Hair wrap for after the shower",
+    "price": 249,
+    "oldPrice": null,
+    "solo": true,
+    "stock": "soon",
+    "description": "تربون مايكروفايبر بيتلف على الشعر المبلول ويتقفل بزرار، بلوجو YOURS مطرز.",
+    "descriptionEn": "A microfiber turban that wraps wet hair and fastens with a button, with the YOURS logo embroidered.",
+    "order": 2,
+    "visible": true,
+    "mainImg": "images/products/care-towel-black.jpg",
+    "gallery": []
+   },
+   {
+    "id": "care-bonnet-black",
+    "categoryId": "care",
+    "name": "بونيه شعر — أسود",
+    "nameEn": "Hair Bonnet — Black",
+    "color": "بونيه واسع بأستك مريح",
+    "colorEn": "Roomy bonnet with a soft elastic edge",
+    "price": 180,
+    "oldPrice": null,
+    "solo": true,
+    "stock": "soon",
+    "description": "بونيه واسع بأستك حوالين الشعر، بلوجو YOURS مطرز.",
+    "descriptionEn": "A roomy bonnet with an elastic edge and the YOURS logo embroidered.",
+    "order": 3,
+    "visible": true,
+    "mainImg": "images/products/care-bonnet-black.jpg",
+    "gallery": []
+   },
+   {
+    "id": "care-comb-wide",
+    "categoryId": "care",
+    "name": "مشط أسنان واسعة",
+    "nameEn": "Wide-Tooth Comb",
+    "color": "لتسريح الشعر وفك التشابك",
+    "colorEn": "For combing and detangling",
+    "price": 120,
+    "oldPrice": null,
+    "solo": true,
+    "stock": "soon",
+    "description": "مشط شفاف بأسنان واسعة، لتسريح الشعر من غير شد.",
+    "descriptionEn": "A clear comb with wide-set teeth, for combing without pulling.",
+    "order": 4,
+    "visible": true,
+    "mainImg": "images/products/care-comb-wide.jpg",
+    "gallery": []
+   },
+   {
+    "id": "care-comb-handle",
+    "categoryId": "care",
+    "name": "مشط أسنان واسعة بإيد",
+    "nameEn": "Wide-Tooth Comb with Handle",
+    "color": "مسكة أسهل وفتحة للتعليق",
+    "colorEn": "Easy grip, with a hole for hanging",
+    "price": 140,
+    "oldPrice": null,
+    "solo": true,
+    "stock": "soon",
+    "description": "مشط شفاف بأسنان واسعة وإيد مريحة وفتحة للتعليق.",
+    "descriptionEn": "A clear wide-tooth comb with a handle and a hole for hanging.",
+    "order": 5,
+    "visible": true,
+    "mainImg": "images/products/care-comb-handle.jpg",
+    "gallery": []
+   },
+   {
+    "id": "care-souffle-500",
+    "categoryId": "care",
+    "name": "بودي سوفليه — 500 مل",
+    "nameEn": "Body Soufflé — 500 ml",
+    "color": "كريم ترطيب للجسم",
+    "colorEn": "Moisturising body cream",
+    "price": 390,
+    "oldPrice": null,
+    "solo": true,
+    "stock": "soon",
+    "description": "كريم ترطيب للجسم في عبوة 500 مل بمضخة.",
+    "descriptionEn": "A moisturising body cream in a 500 ml pump bottle.",
+    "order": 6,
+    "visible": true,
+    "mainImg": "images/products/care-souffle-500.jpg",
+    "gallery": []
+   },
+   {
+    "id": "care-souffle-300",
+    "categoryId": "care",
+    "name": "بودي سوفليه — 300 مل",
+    "nameEn": "Body Soufflé — 300 ml",
+    "color": "كريم ترطيب للجسم",
+    "colorEn": "Moisturising body cream",
+    "price": 280,
+    "oldPrice": null,
+    "solo": true,
+    "stock": "soon",
+    "description": "كريم ترطيب للجسم في عبوة 300 مل بمضخة.",
+    "descriptionEn": "A moisturising body cream in a 300 ml pump bottle.",
+    "order": 7,
+    "visible": true,
+    "mainImg": "images/products/care-souffle-300.jpg",
+    "gallery": []
+   },
+   {
+    "id": "care-polish-300",
+    "categoryId": "care",
+    "name": "بودي بوليش — 300 مل",
+    "nameEn": "Body Polish — 300 ml",
+    "color": "مقشر للجسم",
+    "colorEn": "Body scrub",
+    "price": 300,
+    "oldPrice": null,
+    "solo": true,
+    "stock": "soon",
+    "description": "مقشر للجسم في برطمان 300 مل.",
+    "descriptionEn": "A body scrub in a 300 ml jar.",
+    "order": 8,
+    "visible": true,
+    "mainImg": "images/products/care-polish-300.jpg",
+    "gallery": []
+   }
+  ];
+  function withExtras(rows, extra, settings) {
+    if (settings && settings.extrasV1 === true) return rows;
+    var have = {}; rows.forEach(function (r) { have[r.id] = 1; });
+    return rows.concat(extra.filter(function (x) { return !have[x.id]; }).map(function (x) { return { id: x.id, data: x }; }));
+  }
+
   /* ---------------- Shipping zones ---------------- */
   var GOVERNORATES = ['القاهرة', 'الجيزة', 'الإسكندرية', 'القليوبية', 'الشرقية', 'الدقهلية', 'المنوفية', 'الغربية', 'كفر الشيخ', 'البحيرة',
     'الإسماعيلية', 'السويس', 'بورسعيد', 'دمياط', 'بني سويف', 'الفيوم', 'المنيا', 'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان',
@@ -479,6 +659,8 @@
       // solo: this product may also be bought on its own, at its own price.
       // Everything else in a set-only line is sold as part of the set.
       solo: d.solo === true && num(d.price, 0) > 0,
+      // '' on sale, 'out' sold out for now, 'soon' announced but never sold yet
+      stock: d.stock === 'soon' || d.stock === 'out' ? d.stock : '',
       mainImg: main,
       gallery: gallery,
       order: num(d.order, 999),
@@ -696,6 +878,7 @@
   var CACHE_KEY = 'yours_catalog_v4';   // bumped with the collection pricing: no visitor keeps an old cached price
 
   function buildCatalog(rawCats, rawProds, settings, source) {
+    rawCats = withExtras(rawCats, [EXTRA_CATEGORY], settings); rawProds = withExtras(rawProds, EXTRA_PRODUCTS, settings);
     var categories = rawCats.map(function (c) { return normalizeCategory(c.id, c.data); }).sort(byOrder);
     var products = rawProds.map(function (p) { return normalizeProduct(p.id, p.data); }).sort(byOrder);
     var s = settings || {};
@@ -955,8 +1138,14 @@
     return true;
   }
   // may go into the cart on its own: a collection set, or a product marked solo
+  // A set is only as available as its pieces: one sold out stops the set.
+  function stockOf(cat, p) {
+    if (!p) return '';
+    if (p.isSet || !p.categoryId) return productsOf(cat, p.categoryId || p.id).some(function (x) { return x.stock; }) ? 'out' : '';
+    return p.stock || '';
+  }
   function isBuyable(cat, p) {
-    if (!isProductAvailable(cat, p)) return false;
+    if (!isProductAvailable(cat, p) || stockOf(cat, p)) return false;
     if (p.isSet) return true;
     var c = categoryById(cat, p.categoryId);
     return !isSetCategory(c) || p.solo === true;
@@ -1165,7 +1354,7 @@
     primeMedia: function (key, dataUrl) { mediaCache[key] = dataUrl; }, mediaDocId: mediaDocId, absoluteUrl: absoluteUrl, BLANK: BLANK,
     loadCatalog: loadCatalog, refreshCatalog: refreshCatalog, seedCatalog: seedCatalog,
     visibleCategories: visibleCategories, categoryById: categoryById, productById: productById, normalizeReviews: normalizeReviews, reviewsOf: reviewsOf, productsOf: productsOf, setSaving: setSaving,
-    isProductAvailable: isProductAvailable, isBuyable: isBuyable, effectivePrice: effectivePrice, effectiveOldPrice: effectiveOldPrice, productImages: productImages,
+    isProductAvailable: isProductAvailable, isBuyable: isBuyable, stockOf: stockOf, EXTRA_CATEGORY: EXTRA_CATEGORY, EXTRA_PRODUCTS: EXTRA_PRODUCTS, effectivePrice: effectivePrice, effectiveOldPrice: effectiveOldPrice, productImages: productImages,
     isSetId: isSetId, setIdOf: setIdOf, categoryOfSetId: categoryOfSetId, isSetCategory: isSetCategory,
     setProductOf: setProductOf, buyableById: buyableById, buyables: buyables,
     bundleFor: bundleFor, priceForQty: priceForQty, bundleSaving: bundleSaving,

@@ -81,7 +81,7 @@
         var count = D.productsOf(cat, c.id).length;
         items += '<a class="menu-item' + (state.activeCategory === c.id ? ' active' : '') + '" href="category.html?c=' + encodeURIComponent(c.id) + '">' +
           '<span class="menu-item-icon">' + esc(c.icon) + '</span>' +
-          '<span class="menu-item-text">' + esc(D.pick(c, 'name')) + '<span class="menu-item-sub">' + count + ' منتج' + (c.tagline ? ' — ' + esc(c.tagline) : '') + '</span></span>' +
+          '<span class="menu-item-text">' + esc(D.pick(c, 'name')) + '<span class="menu-item-sub">' + count + ' منتج' + (c.tagline ? ' — ' + esc(D.pick(c, 'tagline')) : '') + '</span></span>' +
           (c.price ? '<span class="menu-item-price">' + money(c.price) + '</span>' : '') + '</a>';
       });
     }
@@ -258,9 +258,15 @@
 
   /* ================= PICKER ================= */
   var pickerCat = null;
+  function pickerCats() {
+    var cat = state.catalog;
+    return D.visibleCategories(cat).filter(function (c) {
+      return (D.isSetCategory(c) && D.isBuyable(cat, D.setProductOf(cat, c))) || D.productsOf(cat, c.id).some(function (p) { return D.isBuyable(cat, p); });
+    });
+  }
   function openPicker(categoryId) {
     var cat = state.catalog; if (!cat) return;
-    var cats = D.visibleCategories(cat);
+    var cats = pickerCats();
     pickerCat = categoryId || state.activeCategory || (cats[0] && cats[0].id);
     renderPicker();
     $('#pickerOverlay').classList.add('open');
@@ -269,8 +275,8 @@
   function closePicker() { $('#pickerOverlay').classList.remove('open'); closeLayer('picker'); }
   function renderPicker() {
     var cat = state.catalog;
-    var cats = D.visibleCategories(cat);
-    if (!D.categoryById(cat, pickerCat) && cats[0]) pickerCat = cats[0].id;
+    var cats = pickerCats();
+    if (!cats.some(function (c) { return c.id === pickerCat; }) && cats[0]) pickerCat = cats[0].id;
     $('#pickerTabs').innerHTML = cats.map(function (c) {
       return '<button type="button" class="tab' + (c.id === pickerCat ? ' active' : '') + '" data-picker-tab="' + esc(c.id) + '">' +
         esc(c.icon) + ' ' + esc(c.shortName || D.pick(c, 'name')) + '<small>' + money(c.price) + '</small></button>';
@@ -281,6 +287,7 @@
     if (c) {
       if (D.isSetCategory(c)) list.push(D.setProductOf(cat, c));
       D.productsOf(cat, c.id).forEach(function (p) { if (!D.isSetCategory(c) || p.solo) list.push(p); });
+      list = list.filter(function (p) { return D.isBuyable(cat, p); });
     }
     $('#pickerGrid').innerHTML = list.length ? list.map(function (p) {
       var q = inCartQty(p.id);
@@ -1000,6 +1007,14 @@
       '</div>';
   }
 
+  function stockBadgeHTML(thing) {
+    var st = D.stockOf(state.catalog, thing);
+    return st ? '<span class="stock-badge">' + (st === 'soon' ? 'قريبًا' : 'نفذ من المخزون') + '</span>' : '';
+  }
+  // takes the place of every buy button on something that cannot be bought
+  function notifyHTML(thing, cls) {
+    return '<a class="' + cls + ' notify" target="_blank" rel="noopener" href="' + esc(waLink('السلام عليكم، بلّغوني لما يتوفر: ' + thing.name)) + '">بلّغيني لما يتوفر</a>';
+  }
   function savingHTML(c) {
     var v = D.setSaving(state.catalog, c);
     return v ? '<div class="set-saving"><span>المجموعة كاملة قبل الخصم ' + money(v.apart) + '</span><b>وفّري ' + money(v.saves) + '</b></div>' : '';
@@ -1007,7 +1022,7 @@
   // the nudge from pieces to the whole set: how little is left to pay
   function upgradeHTML(c, paid, attr) {
     var v = D.setSaving(state.catalog, c);
-    if (!v) return '';
+    if (!v || D.stockOf(state.catalog, c)) return '';
     var more = c.price - paid;
     return '<div class="set-upgrade"><div><b>' + esc(D.pick(c, 'setName') || D.pick(c, 'name')) + ' ' + money(c.price) + '</b><span>' +
       (more > 0 ? 'زوّدي ' + money(more) + ' وخدي المجموعة كلها' : 'المجموعة كلها أوفر من القطع اللي اخترتيها') + '</span></div>' +
@@ -1101,7 +1116,7 @@
     var q = inCartQty(p.id);
     return '<article class="p-card' + (inSet ? ' in-set' : '') + '" style="--ratio:' + c.cardRatio + ';--fit:' + c.imageFit + '">' +
       '<a href="' + href + '" class="p-img' + (c.imageFit === 'contain' ? ' fit-contain' : '') + '" aria-label="' + esc(D.pick(p, 'name')) + '">' +
-        D.imgTag(p.mainImg, { alt: D.pick(p, 'name'), variant: 't', loading: opts.eager ? 'eager' : 'lazy' }) +
+        D.imgTag(p.mainImg, { alt: D.pick(p, 'name'), variant: 't', loading: opts.eager ? 'eager' : 'lazy' }) + stockBadgeHTML(p) +
       '</a>' +
       '<div class="p-info">' +
         '<a href="' + href + '" style="text-decoration:none;color:inherit"><h3 class="p-name">' + esc(D.pick(p, 'name')) + '</h3></a>' +
@@ -1109,6 +1124,7 @@
         (inSet
           ? '<div class="p-foot set-note"><span class="in-set-tag">ضمن مجموعة ' + esc(D.pick(c, 'name')) + '</span>' +
               '<button type="button" class="p-add" data-add="' + esc(D.setIdOf(c.id)) + '">+ أضف المجموعة</button></div>'
+          : D.stockOf(cat, p) ? '<div class="p-foot">' + priceHTML(p) + notifyHTML(p, 'p-notify') + '</div>'
           : '<div class="p-foot">' + priceHTML(p) +
             '<button type="button" class="p-add' + (q ? ' added' : '') + '" data-add="' + esc(p.id) + '">' + (q ? '✓ في الطلب' : '+ أضف للطلب') + '</button></div>') +
       '</div></article>';
@@ -1121,7 +1137,7 @@
     var inCart = isSet ? inCartQty(D.setIdOf(c.id)) : 0;
     return '<article class="cat-card' + (isSet ? ' set-card' : '') + '">' +
       '<a class="cat-card-media banner" href="category.html?c=' + encodeURIComponent(c.id) + '">' +
-        D.imgTag(cover, { alt: D.pick(c, 'name'), variant: 't' }) + offerBadgeHTML(c) +
+        D.imgTag(cover, { alt: D.pick(c, 'name'), variant: 't' }) + (isSet && stockBadgeHTML(c) || offerBadgeHTML(c)) +
         '<span class="cat-card-count">' + list.length + ' منتجات</span></a>' +
       '<div class="cat-card-body">' +
         '<a class="cat-card-name" href="category.html?c=' + encodeURIComponent(c.id) + '">' + esc(c.icon) + ' ' + esc(D.pick(c, 'name')) + '</a>' +
@@ -1129,8 +1145,9 @@
         (isSet && list.length ? '<ul class="set-contents">' + list.map(function (p) {
           return '<li>' + esc(D.pick(p, 'name')) + '</li>';
         }).join('') + '</ul>' : '') +
-        '<div class="cat-card-foot">' + priceHTML(c) + savingHTML(c) + offerTimerHTML(c, { small: true }) + '</div>' +
-        (isSet
+        '<div class="cat-card-foot">' + (c.price ? priceHTML(c) : '') + savingHTML(c) + offerTimerHTML(c, { small: true }) + '</div>' +
+        (isSet && D.stockOf(cat, c) ? '<div class="cat-card-actions">' + notifyHTML(c, 'btn btn-outline btn-block') + '</div>'
+          : isSet
           ? '<div class="cat-card-actions">' +
               '<button type="button" class="btn btn-gold btn-block p-add' + (inCart ? ' added' : '') + '" data-add="' + esc(D.setIdOf(c.id)) + '">' +
                 (inCart ? '✓ المجموعة في الطلب' : '+ أضف المجموعة للطلب') + '</button>' +
@@ -1143,7 +1160,7 @@
   /* ================= COMPARE / CHOOSER ================= */
   function compareHTML(opts) {
     opts = opts || {};
-    var cat = state.catalog, cats = D.visibleCategories(cat);
+    var cat = state.catalog, cats = D.visibleCategories(cat).filter(D.isSetCategory);
     if (cats.length < 2) return '';
     // spec rows shared by every category → no empty cells
     var labels = [];
@@ -1363,6 +1380,8 @@
     ratioValue: ratioValue,
     waLink: waLink,
     savingHTML: savingHTML,
+    stockBadgeHTML: stockBadgeHTML,
+    notifyHTML: notifyHTML,
     upgradeHTML: upgradeHTML,
     starsHTML: starsHTML,
     ratingHTML: ratingHTML,

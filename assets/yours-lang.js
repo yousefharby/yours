@@ -119,6 +119,14 @@
     "في طلبك:": "In your order:",
     "من المنتج ده": "of this product",
     "من المجموعة دي": "of this set",
+    "قريبًا": "Coming soon",
+    "نفذ من المخزون": "Sold out",
+    "بلّغيني لما يتوفر": "Tell me when it's here",
+    "جاي قريب من YOURS": "Coming soon from YOURS",
+    "جاي قريب": "Coming soon",
+    "المنتج ده لسه منزلش. ابعتيلنا وهنكلمك أول ما يتوفر.": "This one isn't out yet. Message us and we will tell you when it arrives.",
+    "المنتج ده خلص دلوقتي. ابعتيلنا وهنكلمك أول ما يرجع.": "This one is sold out right now. Message us and we will tell you when it is back.",
+    "كل المنتجات": "All products",
     "اختاري المحافظة": "Please choose your governorate",
     "اختاري المدينة": "Please choose your city",
     "تخطي للمحتوى": "Skip to content",
@@ -387,6 +395,7 @@
 /* Strings the site builds at runtime. Each rule rebuilds the English from the
      same parts, so a new product or a changed price needs no new entry. */
   var PATTERNS = [
+    [/^(?:📷 )?(\d+) صور من زوايا مختلفة — دوسي على الصورة لتكبيرها$/, function (m) { return m[1] + ' photos from different angles. Tap one to enlarge it'; }],
     [/^المجموعة كاملة قبل الخصم ([\d,.]+ EGP)$/, function (m) { return 'Full set before discount ' + m[1]; }],
     [/^وفّري ([\d,.]+ EGP)$/, function (m) { return 'Save ' + m[1]; }],
     [/^زوّدي ([\d,.]+ EGP) وخدي المجموعة كلها$/, function (m) { return 'Add ' + m[1] + ' and get the whole set'; }],

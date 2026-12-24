@@ -974,3 +974,12 @@ body .cat-hero-media img { mix-blend-mode: multiply; }
 .pieces .shop-card-name { font-size: 17px; }
 @media (min-width: 1000px) { #catGrid .shop-card { flex: 1 1 0; max-width: 560px; } #catGrid { justify-content: center; } }
 @media (max-width: 699px) { .pieces { padding-top: 40px; } .pieces .shop-card { flex-basis: 58vw; } .shop .pieces .rail-btn { top: 29vw; } }
+
+/* coming soon / sold out */
+.stock-badge { position: absolute; z-index: 2; top: 14px; inset-inline-start: 14px; padding: 5px 14px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 13.5px; font-weight: 700; }
+.p-notify { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid rgba(23,18,10,.3); border-radius: 999px; color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; }
+.shop-card .notify { color: var(--ink); border: 1.5px solid rgba(23,18,10,.3); background: #fff; justify-content: center; }
+.p-notify:hover, .shop-card .notify:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.shop-card-img[href^="product"] img[src*="/care-"] { mix-blend-mode: normal; }
+.stock-box { margin: 16px 0; padding: 20px; border-radius: 20px; background: var(--cream); } .stock-box .stock-badge { position: static; display: inline-block; } .stock-box p { margin: 12px 0 14px; font-size: 15.5px; line-height: 1.8; color: var(--ink); } .stock-box .btn { justify-content: center; }
+.no-stock .buy-row, .no-stock .btn-stack, .no-stock #stickyBuy, .no-stock .viewers, .no-stock .price-ship { display: none !important; }

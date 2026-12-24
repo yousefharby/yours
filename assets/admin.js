@@ -352,6 +352,7 @@
         reviews: D.normalizeReviews(S.store.reviews),
         // The offers are prices and deadlines — public by nature, and the
         // storefront needs them to show the right price and the right clock.
+        extrasV1: S.extrasDone === true,
         offersV1: S.store.offersV1 === true,
         offers: D.normalizeOffers(S.store.offersV1 === true ? S.store.offers : D.SEED_OFFERS)
       },
@@ -367,9 +368,25 @@
     });
   }
 
+  // adds the announced products to the database once, on a shop that already has its lines
+  function ensureExtras() {
+    if (S.extrasAsked || !S.categories.some(function (c) { return c.setOnly; }) || !S.products.length) return;
+    S.extrasAsked = true;
+    var ref = db.collection('meta').doc('extras');
+    ref.get().then(function (d) {
+      if (d.exists) return;
+      var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); delete o.id; o.createdAt = serverTs(); return o; };
+      var ops = [];
+      if (!catById(D.EXTRA_CATEGORY.id)) ops.push({ type: 'set', col: 'categories', id: D.EXTRA_CATEGORY.id, data: strip(D.EXTRA_CATEGORY) });
+      D.EXTRA_PRODUCTS.forEach(function (p) { if (!prodById(p.id)) ops.push({ type: 'set', col: 'products', id: p.id, data: strip(p) }); });
+      ops.push({ type: 'set', col: 'meta', id: 'extras', data: { addedAt: serverTs() } });
+      return commitOps(ops);
+    }).then(function () { S.extrasDone = true; scheduleSnapshot(); }).catch(function (e) { S.extrasAsked = false; console.warn('extras', e); });
+  }
   function renderCatalogViews() {
     scheduleSnapshot();
     if (!S.catsLoaded || !S.prodsLoaded) return;
+    ensureExtras();
     renderCategories(); renderProducts(); renderOverview(); fillOrderFilters(); renderOffers(); renderProductReviews();
     if (S.tab === 'analytics') renderAnalytics();
     if ($('#prodModal').classList.contains('open')) fillProdCategorySelect($('#pCategory').value);
@@ -1119,7 +1136,7 @@
       var n = D.productImages(p).length;
       return '<div class="pa-card' + (p.visible ? '' : ' is-hidden') + '">' +
         '<div class="pa-img" data-zoom="' + esc(p.mainImg) + '" style="--ratio:' + (c ? c.cardRatio : '1/1') + ';--fit:' + (c ? c.imageFit : 'contain') + '">' + img(p.mainImg, { alt: p.name, variant: 't' }) +
-          '<div class="pa-flag">' + (p.visible ? '' : '<span class="tag red">مخفي</span>') + (c && !c.visible ? '<span class="tag red">الصنف مخفي</span>' : '') + (!c ? '<span class="tag red">بدون صنف</span>' : '') + (p.mainImg ? '' : '<span class="tag red">بدون صورة</span>') + '</div>' +
+          '<div class="pa-flag">' + (p.stock ? '<span class="tag red">' + (p.stock === 'soon' ? 'قريبًا' : 'نفذ') + '</span>' : '') + (p.visible ? '' : '<span class="tag red">مخفي</span>') + (c && !c.visible ? '<span class="tag red">الصنف مخفي</span>' : '') + (!c ? '<span class="tag red">بدون صنف</span>' : '') + (p.mainImg ? '' : '<span class="tag red">بدون صورة</span>') + '</div>' +
           (n > 1 ? '<span class="pa-count">📷 ' + n + '</span>' : '') + '</div>' +
         '<div class="pa-body">' +
           '<div class="pa-cat">' + (c ? esc(c.icon) + ' ' + esc(c.name) : '⚠️ صنف غير موجود') + '</div>' +
@@ -1208,6 +1225,7 @@
     $('#pColor').value = p ? p.color : '';
     $('#pDesc').value = p ? p.description : '';
     $('#pVisible').checked = p ? p.visible : true;
+    $('#pStock').value = p ? p.stock : '';
     $('#pUseCatPrice').checked = !(p && p.price);
     $('#pSolo').checked = !!(p && p.solo);
     $('#pPrice').value = p && p.price ? p.price : '';
@@ -1292,7 +1310,7 @@
       categoryId: catId, name: name, color: $('#pColor').value.trim(), description: $('#pDesc').value.trim(),
       price: useCat ? null : Math.round(price), oldPrice: useCat ? null : (old ? Math.round(old) : null),
       solo: setOnly ? solo : true, priceV2: true, priceV3: true, priceV4: true,
-      mainImg: PM.images[0], gallery: PM.images.slice(1), visible: $('#pVisible').checked, updatedAt: serverTs()
+      mainImg: PM.images[0], gallery: PM.images.slice(1), visible: $('#pVisible').checked, stock: $('#pStock').value, updatedAt: serverTs()
     };
     if (!existing || existing.categoryId !== catId) {
       data.order = productsIn(catId).filter(function (p) { return p.id !== PM.id; }).reduce(function (m, p) { return Math.max(m, p.order); }, -1) + 1;
