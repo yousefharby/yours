@@ -338,6 +338,7 @@
         discounts: (Array.isArray(S.store.discounts) ? S.store.discounts : [])
           .filter(function (d) { return d && d.hash && num(d.percent, 0) > 0; })
           .map(function (d) { return { hash: d.hash, percent: Math.round(num(d.percent, 0)), active: d.active !== false }; }),
+        reviews: D.normalizeReviews(S.store.reviews),
         // The offers are prices and deadlines — public by nature, and the
         // storefront needs them to show the right price and the right clock.
         offersV1: S.store.offersV1 === true,
@@ -358,7 +359,7 @@
   function renderCatalogViews() {
     scheduleSnapshot();
     if (!S.catsLoaded || !S.prodsLoaded) return;
-    renderCategories(); renderProducts(); renderOverview(); fillOrderFilters(); renderOffers();
+    renderCategories(); renderProducts(); renderOverview(); fillOrderFilters(); renderOffers(); renderProductReviews();
     if (S.tab === 'analytics') renderAnalytics();
     if ($('#prodModal').classList.contains('open')) fillProdCategorySelect($('#pCategory').value);
   }
@@ -1532,7 +1533,7 @@
       S.theme = r[1].exists ? (r[1].data() || {}) : {};
       S.shipping = D.normalizeShipping(r[2].exists ? r[2].data() : null);
       fillSettings();
-      renderDiscounts();
+      renderDiscounts(); renderProductReviews();
       renderOffers();
       scheduleSnapshot();
     }).catch(function (e) { toast('تعذر تحميل الإعدادات: ' + errMsg(e), 'error'); S.shipping = S.shipping || D.normalizeShipping(null); fillSettings(); });
@@ -1706,6 +1707,47 @@
       }
     });
   }
+  /* ---------------- Product reviews -----------------------------------
+     A customer sends hers on WhatsApp from the product page; the owner copies
+     it in here and it goes out with the public snapshot. */
+  function revList() { return Array.isArray(S.store.reviews) ? S.store.reviews.slice() : []; }
+  function revSave(list, msg) {
+    return db.collection('settings').doc('store').set({ reviews: list, updatedAt: serverTs() }, { merge: true }).then(function () {
+      S.store.reviews = list; renderProductReviews();
+      if (!S.catsLoaded || !S.prodsLoaded) { toast('اتسجل، بس نسخة الموقع لسه بتحمّل — استني ثانية وجرّبي تاني', 'error'); return; }
+      return publishSnapshot().then(function () { toast(msg); });
+    }).catch(function (err) { toast('تعذر الحفظ: ' + errMsg(err), 'error'); throw err; });
+  }
+  function renderProductReviews() {
+    var box = $('#prList'), sel = $('#prProduct'); if (!box || !sel) return;
+    var names = {}, keep = sel.value;
+    (S.products || []).forEach(function (p) { names[p.id] = p.name; });
+    sel.innerHTML = Object.keys(names).map(function (id) { return '<option value="' + esc(id) + '">' + esc(names[id]) + '</option>'; }).join('');
+    if (keep) sel.value = keep;
+    var list = revList();
+    box.innerHTML = list.length ? list.map(function (r, i) {
+      return '<div class="disc-row pr-row"><b>' + num(r.stars, 0) + ' ★</b><span>' + esc(names[r.productId] || r.productId) + (r.name ? ' · ' + esc(r.name) : '') + '<br>' + esc(r.text) + '</span>' +
+        '<button type="button" class="del" data-pr-del="' + i + '">حذف</button></div>';
+    }).join('') : '<div class="disc-empty">مفيش تقييمات لسه. لما عميلة تبعت رأيها على واتساب، ضيفه من هنا.</div>';
+  }
+  function bindProductReviews() {
+    var add = $('#prAdd'); if (!add) return;
+    add.addEventListener('click', function () {
+      var text = $('#prText').value.trim(), id = $('#prProduct').value;
+      $('#prError').textContent = id && text ? '' : 'اختار المنتج واكتب رأي العميلة.';
+      if (!id || !text) return;
+      var list = revList();
+      list.push({ productId: id, stars: num($('#prStars').value, 5), name: $('#prName').value.trim().slice(0, 40), text: text.slice(0, 600), at: Date.now() });
+      add.disabled = true;
+      revSave(list, '✅ التقييم نزل على صفحة المنتج').then(function () { $('#prText').value = ''; $('#prName').value = ''; }, function () {}).then(function () { add.disabled = false; });
+    });
+    $('#prList').addEventListener('click', function (e) {
+      var i = e.target.getAttribute('data-pr-del'), list = revList();
+      if (i === null || !list[+i] || !confirm('تحذف التقييم ده؟')) return;
+      list.splice(+i, 1); revSave(list, '🗑️ التقييم اتمسح').catch(function () {});
+    });
+  }
+
   /* ---------------- Timed offers -------------------------------------
      A collection runs at an offer price with a deadline the customer sees
      ticking on the site.
@@ -2017,6 +2059,7 @@
     // settings
     $('#storeSettingsForm').addEventListener('submit', saveStore);
     bindDiscounts();
+    bindProductReviews();
     bindOffers();
     $('#shippingForm').addEventListener('submit', saveShipping);
     $('#addZoneBtn').addEventListener('click', function () {

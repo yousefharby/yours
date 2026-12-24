@@ -720,6 +720,7 @@
         // Discount codes reach the storefront as hashes only: the snapshot is
         // public, so the codes themselves never leave the admin.
         discounts: normalizeDiscounts(s.discounts),
+        reviews: normalizeReviews(s.reviews),
         offers: offers
       },
       shipping: normalizeShipping(s.__shipping),
@@ -881,6 +882,17 @@
   /* ---------------- Catalog helpers ---------------- */
   function visibleCategories(cat) { return cat.categories.filter(function (c) { return c.visible; }); }
   function categoryById(cat, id) { return cat.categories.filter(function (c) { return c.id === id; })[0] || null; }
+  /* customer reviews the owner approved, one entry per message received */
+  function normalizeReviews(list) {
+    return (Array.isArray(list) ? list : []).map(function (r) {
+      r = r || {};
+      return { productId: String(r.productId || ''), name: String(r.name || '').slice(0, 40), text: String(r.text || '').slice(0, 600),
+               stars: Math.max(0, Math.min(5, Math.round(num(r.stars, 0)))), at: num(r.at, 0) };
+    }).filter(function (r) { return r.productId && r.stars && r.text; });
+  }
+  function reviewsOf(cat, ids) {
+    return ((cat && cat.settings && cat.settings.reviews) || []).filter(function (r) { return ids.indexOf(r.productId) > -1; });
+  }
   function productById(cat, id) {
     id = String(id || '');
     return cat.products.filter(function (p) { return p.id === id; })[0] || null;
@@ -1140,7 +1152,7 @@
     isMedia: isMedia, imgTag: imgTag, hydrateMedia: hydrateMedia,
     primeMedia: function (key, dataUrl) { mediaCache[key] = dataUrl; }, mediaDocId: mediaDocId, absoluteUrl: absoluteUrl, BLANK: BLANK,
     loadCatalog: loadCatalog, refreshCatalog: refreshCatalog, seedCatalog: seedCatalog,
-    visibleCategories: visibleCategories, categoryById: categoryById, productById: productById, productsOf: productsOf,
+    visibleCategories: visibleCategories, categoryById: categoryById, productById: productById, normalizeReviews: normalizeReviews, reviewsOf: reviewsOf, productsOf: productsOf,
     isProductAvailable: isProductAvailable, isBuyable: isBuyable, effectivePrice: effectivePrice, effectiveOldPrice: effectiveOldPrice, productImages: productImages,
     isSetId: isSetId, setIdOf: setIdOf, categoryOfSetId: categoryOfSetId, isSetCategory: isSetCategory,
     setProductOf: setProductOf, buyableById: buyableById, buyables: buyables,

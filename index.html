@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://firestore.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/yours-store.css?v=15">
-<link rel="stylesheet" href="assets/yours.css?v=20">
+<link rel="stylesheet" href="assets/yours.css?v=22">
 <title>YOURS — منتجات العناية بالشعر من خبرة الصالون | شحن لكل مصر</title>
 <meta name="description" content="YOURS: شامبو وبلسم وماسك وسيروم بتركيبات زيت الزيتون والأرچان. مجموعات Luxury و Hydration و Go كاملة بأسعار المجموعة. شحن لكل محافظات مصر والدفع عند الاستلام.">
 <link rel="canonical" href="https://yoursegypt.com/">
@@ -128,6 +128,17 @@
   </div>
 </section>
 
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <span class="hero-eyebrow">آراء العملاء</span>
+    <h2>اللي جرّبوا بيقولوا إيه</h2>
+    <p class="reviews-note">دي سكرين شوتس حقيقية من رسايل عملاء على واتساب وإنستجرام وفيسبوك، زي ما وصلت بالظبط.</p>
+    <div class="reviews-rail" id="reviewsRail" role="list"></div>
+    <div class="reviews-dots" id="reviewsDots" aria-hidden="true"></div>
+    <p class="reviews-hint">دوسي على أي صورة تكبر</p>
+  </div>
+</section>
+
 <section class="problems" id="problems">
   <div class="problems-inner">
     <div class="section-head">
@@ -209,17 +220,6 @@
       <li><span class="step-no">3</span><h3>ماسك</h3><p>مرة أو مرتين في الأسبوع من 5 لـ 10 دقايق للشعر الجاف والتالف.</p><small>تغذية · ترميم · استعادة</small></li>
       <li><span class="step-no">4</span><h3>سيروم</h3><p>على الشعر النص نشفان، وركّزي على الأطراف من غير الجذور.</p><small>نعومة · لمعان · حماية</small></li>
     </ol>
-  </div>
-</section>
-
-<section class="reviews" id="reviews">
-  <div class="reviews-inner">
-    <span class="hero-eyebrow">آراء العملاء</span>
-    <h2>اللي جرّبوا بيقولوا إيه</h2>
-    <p class="reviews-note">دي سكرين شوتس حقيقية من رسايل عملاء على واتساب وإنستجرام وفيسبوك، زي ما وصلت بالظبط.</p>
-    <div class="reviews-rail" id="reviewsRail" role="list"></div>
-    <div class="reviews-dots" id="reviewsDots" aria-hidden="true"></div>
-    <p class="reviews-hint">دوسي على أي صورة تكبر</p>
   </div>
 </section>
 
@@ -333,12 +333,12 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 </a>
 
-<script src="assets/yours-data.js?v=16"></script>
+<script src="assets/yours-data.js?v=17"></script>
 <script src="assets/yours-pixel.js?v=1"></script>
-<script src="assets/yours-store.js?v=20"></script>
-<script src="assets/yours-reviews.js?v=1"></script>
+<script src="assets/yours-store.js?v=22"></script>
+<script src="assets/yours-reviews.js?v=3"></script>
 <script src="assets/yours-quiz.js?v=15"></script>
-<script src="assets/yours-lang.js?v=20"></script>
+<script src="assets/yours-lang.js?v=22"></script>
 <script>
 function renderFooterCats(cat) {
   var el = document.getElementById('footerCats'); if (!el) return;
@@ -354,7 +354,7 @@ function shopCard(o) {
   var e = D.esc;
   return '<article class="shop-card" role="listitem">' +
     '<a class="shop-card-img" href="' + o.href + '">' + D.imgTag(o.img, { alt: o.name, variant: 't' }) + '</a>' +
-    '<div class="shop-card-body"><a class="shop-card-name" href="' + o.href + '">' + e(o.name) + '</a>' +
+    '<div class="shop-card-body"><a class="shop-card-name" href="' + o.href + '">' + e(o.name) + '</a>' + YoursStore.ratingHTML(o.ids) +
     '<p>' + e(o.tag || '') + '</p>' + YoursStore.priceHTML(o.thing) +
     (o.timer ? YoursStore.offerTimerHTML(o.thing, { small: true }) : '') +
     (o.add ? '<button type="button" class="btn btn-gold btn-block p-add" data-add="' + e(o.add) + '">' + o.label + '</button>'
@@ -369,14 +369,14 @@ function renderHome(cat) {
       thing: c, href: 'category.html?c=' + encodeURIComponent(c.id),
       img: c.coverImg || (list[0] && list[0].mainImg) || '', name: D.pick(c, 'name'),
       tag: D.pick(c, 'tagline') || D.pick(c, 'description'),
-      add: set ? D.setIdOf(c.id) : '', label: '+ أضف المجموعة للطلب', timer: true
+      ids: list.map(function (p) { return p.id; }), add: set ? D.setIdOf(c.id) : '', label: '+ أضف المجموعة للطلب', timer: true
     });
   });
   cats.forEach(function (c) {
     D.productsOf(cat, c.id).forEach(function (p) {
       if (p.solo) cards.push(shopCard({
         thing: p, href: 'product.html?id=' + encodeURIComponent(p.id), img: p.mainImg, name: D.pick(p, 'name'),
-        tag: D.pick(p, 'color') || D.pick(c, 'tagline'), add: p.id, label: '+ أضف للطلب'
+        tag: D.pick(p, 'color') || D.pick(c, 'tagline'), ids: [p.id], add: p.id, label: '+ أضف للطلب'
       }));
     });
   });

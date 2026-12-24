@@ -918,3 +918,26 @@ body .cat-hero-media img { mix-blend-mode: multiply; }
 .menu-item-icon { display: none; }
 .drawer-head { background: #fff; color: var(--ink); border-bottom: 1px solid rgba(23,18,10,.08); }
 .drawer-head h3, .drawer-close { color: var(--ink); }
+
+.reviews { background: #fff; padding-bottom: 20px; }
+
+/* product ratings and the review form */
+.stars { display: inline-flex; direction: ltr; font-size: 17px; line-height: 1; letter-spacing: 1px; }
+.stars i { font-style: normal; color: #D8D1C3; } .stars i.on { color: #B98A2C; }
+.rating { display: inline-flex; align-items: center; gap: 7px; } .rating b { font-size: 15px; color: var(--ink); } .rating small { font-size: 13.5px; color: var(--soft); }
+.p-reviews { max-width: 900px; margin: 56px auto; padding: 0 16px; text-align: center; }
+.p-reviews h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.p-reviews-empty { color: var(--soft); font-size: 16px; }
+.p-reviews-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; text-align: start; }
+.p-review { background: var(--cream); border-radius: 22px; padding: 22px; } .p-review p { margin: 12px 0; font-size: 16px; line-height: 1.8; color: var(--ink); overflow-wrap: anywhere; } .p-review b { font-size: 14.5px; }
+.p-review-form { max-width: 520px; margin: 28px auto 0; padding: 26px 22px; background: var(--cream); border-radius: 24px; display: flex; flex-direction: column; text-align: start; }
+.p-review-form h3 { font-size: 20px; text-align: center; color: var(--ink); }
+.p-review-form > label { margin: 10px 0 5px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.p-review-form input[type="text"], .p-review-form textarea { width: 100%; padding: 12px 14px; border: 1px solid rgba(23,18,10,.2); border-radius: 14px; background: #fff; font-size: 16px; color: var(--ink); resize: vertical; }
+.p-review-form .btn { justify-content: center; margin-top: 12px; min-height: 50px; } .p-review-form small { margin-top: 10px; text-align: center; font-size: 13px; color: var(--soft); }
+.rv-err { min-height: 20px; margin-top: 6px; font-size: 14px; font-weight: 700; color: #8E1F19; }
+/* drawn 5 to 1 and flipped, so a checked star lights itself and the ones before it */
+.star-pick { display: flex; flex-direction: row-reverse; justify-content: center; direction: ltr; }
+.star-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; } .star-pick label { padding: 4px 5px; font-size: 36px; line-height: 1.1; color: #CFC6B5; cursor: pointer; }
+.star-pick input:checked ~ label, .star-pick label:hover, .star-pick label:hover ~ label { color: #B98A2C; }
+.star-pick input:focus-visible + label { outline: 2px solid var(--ink); border-radius: 8px; }

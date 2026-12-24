@@ -1268,6 +1268,8 @@
 .disc-row { display: grid; grid-template-columns: 1fr 70px auto auto; gap: 8px; align-items: center;
   padding: 10px 12px; border: 1px solid #e6e1d8; border-radius: 11px; margin-top: 8px; background: #fff; }
 .disc-row.off { opacity: .55; }
+.pr-add { display: grid; gap: 8px; }
+#prList .pr-row { grid-template-columns: 50px 1fr auto; }
 .disc-row code { font-weight: 900; letter-spacing: 1px; direction: ltr; }
 .disc-row b { color: #8a6d2f; font-weight: 900; direction: ltr; }
 .disc-row button { border: 1px solid #e0d9cc; background: #faf7f1; border-radius: 8px; padding: 6px 11px;
@@ -1469,7 +1471,7 @@
             <p class="hint" style="margin-bottom:12px">
               سعر عرض على مجموعة، والعميلة بتشوف عداد بيعدّ للوقت اللي العرض بينتهي فيه فعلاً.
               <b>كل يوم</b> يعني السعر شغال لحد ١٢ بالليل وبيبدأ من أول وجديد لوحده كل يوم — مش محتاجة تعملي حاجة،
-              والموقع بيقول للعميلة "سعر العرض النهارده — لحد ١٢ بالليل" وده كلام صح في أي وقت تفتح فيه.
+              والموقع بيقول للعميلة "سعر العرض النهارده" وجنبه العداد وده كلام صح في أي وقت تفتح فيه.
               <b>بتاريخ</b> يعني العرض بينتهي خلاص في الوقت اللي تحدديه والسعر يرجع لوحده.
             </p>
             <div class="offer-add">
@@ -1491,6 +1493,19 @@
             </p>
           </div>
 
+          <div class="settings-card" id="productReviewsCard">
+            <h3>⭐ تقييمات المنتجات</h3>
+            <p style="font-size:13px;line-height:1.8;color:#8d8378;margin-bottom:12px">العميلة بتكتب رأيها من صفحة المنتج ويوصلك على واتساب. انقله هنا زي ما كتبته وهينزل بالنجوم على صفحة المنتج.</p>
+            <div class="pr-add">
+              <select class="setting-input" id="prProduct" aria-label="المنتج"></select>
+              <select class="setting-input" id="prStars" aria-label="النجوم"><option value="5">5 نجوم</option><option value="4">4 نجوم</option><option value="3">3 نجوم</option><option value="2">نجمتين</option><option value="1">نجمة</option></select>
+              <input type="text" class="setting-input" id="prName" maxlength="40" placeholder="اسم العميلة (اختياري)">
+              <textarea class="setting-input" id="prText" rows="3" maxlength="600" placeholder="رأي العميلة زي ما كتبته"></textarea>
+              <button type="button" class="btn-ghost" id="prAdd">+ إضافة التقييم</button>
+            </div>
+            <div class="form-error" id="prError"></div>
+            <div id="prList"></div>
+          </div>
           <div class="settings-card" id="discountsCard">
             <h3>🎟️ أكواد الخصم</h3>
             <p class="hint" style="margin-bottom:12px">كل كود ليه نسبة خصم خاصة بيه. الخصم بيتحسب على المنتجات بس، من غير الشحن، وبيظهرلك في رسالة الأوردر عشان تشوفيه قبل ما تأكدي.</p>
@@ -1740,7 +1755,7 @@
 </div>
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
-<script src="assets/yours-data.js?v=16"></script>
-<script src="assets/admin.js?v=15"></script>
+<script src="assets/yours-data.js?v=17"></script>
+<script src="assets/admin.js?v=16"></script>
 </body>
 </html>

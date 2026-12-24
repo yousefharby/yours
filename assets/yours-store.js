@@ -1015,11 +1015,23 @@
     var p = countdownParts(o.endsAt - Date.now());
     return '<div class="offer-timer' + (opts.small ? ' small' : '') + '" data-ends="' + o.endsAt + '">' +
       '<span class="offer-timer-label">' +
-        (o.mode === 'daily' ? 'سعر العرض النهارده — لحد ١٢ بالليل' : 'العرض بينتهي خلال') +
+        (o.mode === 'daily' ? 'سعر العرض النهارده' : 'العرض بينتهي خلال') +
       '</span>' +
       '<span class="offer-clock" aria-live="off">' +
         '<b class="t-h">' + twoDigits(p.h) + '</b><i>:</i><b class="t-m">' + twoDigits(p.m) + '</b><i>:</i><b class="t-s">' + twoDigits(p.s) + '</b>' +
       '</span></div>';
+  }
+  function starsHTML(n) {
+    var out = '';
+    for (var i = 1; i <= 5; i++) out += '<i class="' + (i <= n ? 'on' : '') + '">★</i>';
+    return '<span class="stars" aria-hidden="true">' + out + '</span>';
+  }
+  // average of the approved reviews; draws nothing until there is one
+  function ratingHTML(ids) {
+    var list = D.reviewsOf(state.catalog, ids || []);
+    if (!list.length) return '';
+    var avg = list.reduce(function (s, r) { return s + r.stars; }, 0) / list.length;
+    return '<span class="rating">' + starsHTML(avg) + '<b>' + avg.toFixed(1) + '</b><small>(' + list.length + ')</small></span>';
   }
   function offerBadgeHTML(thing) {
     var o = offerOf(thing);
@@ -1284,6 +1296,8 @@
     gridAttrs: gridAttrs,
     ratioValue: ratioValue,
     waLink: waLink,
+    starsHTML: starsHTML,
+    ratingHTML: ratingHTML,
     on: onEvent,
     refreshAddButtons: refreshAddButtons,
     refreshWaLinks: refreshWaLinks,
