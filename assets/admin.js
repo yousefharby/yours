@@ -161,21 +161,30 @@
     $('#adminEmail').textContent = label || 'أدمن';
     startApp();
   }
+  // say why, so a blocked network never looks like a wrong password
+  function loginMsg(err) {
+    var code = String((err && err.code) || ''), all = code + ' ' + ((err && err.message) || '');
+    if (/wrong-password|user-not-found|invalid-credential|invalid.login.credentials|invalid-email/i.test(all)) return 'الاسم أو كلمة المرور غلط.';
+    if (/too-many-requests/i.test(code)) return 'محاولات كتير ورا بعض، فالدخول اتقفل مؤقتاً. استنى شوية وجرّب تاني.';
+    if (/user-disabled/i.test(code)) return 'الحساب ده موقوف من Firebase.';
+    if (/network|unavailable|timeout/i.test(code)) return 'مفيش اتصال بـ Firebase. اتأكد من النت، ولو شغال VPN اقفله.';
+    return 'Firebase رفض الدخول. السبب: ' + (code || 'غير معروف');
+  }
   function doLogin(e) {
     if (e) e.preventDefault();
     var u = $('#loginEmail').value.trim(), p = $('#loginPass').value;
     var errEl = $('#loginError'), btn = $('#loginBtn');
+    var fail = function (msg) { errEl.textContent = msg; errEl.classList.add('show'); };
     errEl.classList.remove('show');
-    if (u === ADMIN_USERNAME) u = FIREBASE_ADMIN_EMAIL;
-    if (auth && u.indexOf('@') > -1) {
-      btn.disabled = true; btn.textContent = 'جاري الدخول...';
-      auth.signInWithEmailAndPassword(u, p).then(function (cred) {
-        try { sessionStorage.setItem('yours_admin_logged', '1'); } catch (x) {}
-        showDashboard(cred.user.email);
-      }).catch(function () { errEl.classList.add('show'); }).then(function () { btn.disabled = false; btn.textContent = 'دخول'; });
-      return;
-    }
-    errEl.classList.add('show');
+    if (u.toLowerCase() === ADMIN_USERNAME) u = FIREBASE_ADMIN_EMAIL;
+    if (!auth) return fail('صفحة الدخول محمّلتش كاملة. اتأكد من النت وحدّث الصفحة.');
+    if (u.indexOf('@') < 0) return fail('اكتب admin أو الإيميل كامل.');
+    if (p.length < 6) return fail('كلمة المرور ناقصة: أقل حاجة 6 حروف أو أرقام.');
+    btn.disabled = true; btn.textContent = 'جاري الدخول...';
+    auth.signInWithEmailAndPassword(u, p).then(function (cred) {
+      try { sessionStorage.setItem('yours_admin_logged', '1'); } catch (x) {}
+      showDashboard(cred.user.email);
+    }).catch(function (err) { fail(loginMsg(err)); }).then(function () { btn.disabled = false; btn.textContent = 'دخول'; });
   }
   function logout() {
     try { sessionStorage.removeItem('yours_admin_logged'); } catch (x) {}
@@ -1944,6 +1953,10 @@
   function bind() {
     bindBrokenImages();
     $('#loginForm').addEventListener('submit', doLogin);
+    $('#passToggle').addEventListener('click', function () {
+      var f = $('#loginPass'), show = f.type === 'password';
+      f.type = show ? 'text' : 'password'; this.textContent = show ? 'إخفاء' : 'إظهار'; this.setAttribute('aria-pressed', String(show)); f.focus();
+    });
     $('#logoutBtn').addEventListener('click', logout);
     $('#menuToggle').addEventListener('click', function () { setSidebar(!$('#sidebar').classList.contains('open')); });
     $('#sideOverlay').addEventListener('click', function () { setSidebar(false); });

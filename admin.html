@@ -8,7 +8,7 @@
 <link rel="icon" href="images/brand/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
@@ -1285,22 +1285,87 @@
 .disc-row { grid-template-columns: 1fr 60px auto auto auto; }
 .disc-used { font-size: 11.5px; color: #8d8378; white-space: nowrap; }
 @media (max-width: 560px) { .disc-row { grid-template-columns: 1fr auto; row-gap: 6px; } .disc-used { grid-column: 1 / -1; } }
+
+/* =====================================================================
+   Light look, matching the storefront
+   ===================================================================== */
+:root { --ink: #17120A; --soft: #5C5347; --sidebar-bg: #fff; --page-bg: #F7F4EF; --gold-dark: #7A5F22; --radius: 20px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.login-page { padding: 0; background: #fff; align-items: stretch; }
+.login-photo { flex: 1.25; min-width: 0; position: relative; background: #E6E3DC; }
+.login-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 80%; }
+.login-card { flex: 1; max-width: none; background: #fff; border: 0; border-radius: 0; padding: 40px 24px; display: flex; flex-direction: column; justify-content: center; text-align: start; }
+.login-card > * { width: 100%; max-width: 380px; margin-inline: auto; }
+.login-logo { margin-bottom: 34px; display: flex; flex-direction: column; align-items: center; direction: ltr; color: var(--ink); }
+.login-logo b { font: 700 40px/1 'Playfair Display', Georgia, serif; letter-spacing: 7px; margin-right: -7px; }
+.login-logo span { margin-top: 8px; font-size: 11px; letter-spacing: 3px; color: var(--gold-dark); }
+.login-card h1 { font-size: 27px; font-weight: 800; color: var(--ink); margin-bottom: 14px; }
+.login-card label { margin-top: 12px; margin-bottom: 6px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.login-input { height: 54px; padding: 0 18px; background: #fff; border: 1.5px solid rgba(23,18,10,.2); border-radius: 16px; color: var(--ink); font-size: 16px; }
+.login-input:-webkit-autofill { -webkit-box-shadow: 0 0 0 60px #fff inset; -webkit-text-fill-color: var(--ink); }
+.login-pass { position: relative; }
+.login-pass .login-input { padding-right: 84px; }
+.login-pass button { position: absolute; right: 7px; top: 7px; height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--page-bg); color: var(--ink); font: 700 13.5px 'Cairo', sans-serif; cursor: pointer; }
+.login-btn { height: 54px; margin-top: 20px; padding: 0; border-radius: 999px; background: #CFAA5E; color: var(--ink); font-size: 17px; transition: background-color .2s, color .2s; }
+.login-btn:hover { opacity: 1; background: var(--ink); color: #F3E3BC; }
+.login-btn:disabled { background: #EADBB8; color: var(--soft); cursor: wait; }
+.login-error { margin-top: 14px; padding: 12px 16px; border-radius: 14px; background: #FBEDEB; color: #8E1F19; font-size: 14.5px; font-weight: 700; line-height: 1.7; }
+@media (max-width: 860px) {
+  .login-page { flex-direction: column; } .login-photo { flex: 0 0 30vh; }
+  .login-card { flex: 1; justify-content: flex-start; padding: 30px 20px 40px; } .login-logo { margin-bottom: 22px; }
+}
+
+/* panel shell */
+.sidebar { border-left: 1px solid rgba(23,18,10,.08); }
+.sidebar-logo { border-color: rgba(23,18,10,.08); } .sidebar-logo img { border-radius: 50%; }
+.sidebar-logo-text span:first-child { color: var(--ink); font-size: 16px; letter-spacing: 1px; } .sidebar-logo-text span:last-child { color: var(--soft); font-size: 12px; }
+.nav-section-label { color: var(--soft); font-size: 12px; letter-spacing: 0; }
+.nav-item { border-radius: 999px; padding: 10px 16px; font-size: 14.5px; color: var(--ink); }
+.nav-item:hover { background: var(--page-bg); color: var(--ink); }
+.nav-item.active { background: var(--ink); color: #fff; }
+.sidebar-footer { border-color: rgba(23,18,10,.08); } .logout-btn { color: var(--soft); font-size: 14px; } .logout-btn:hover { color: #8E1F19; }
+
+/* one button family: gold for the main action, outline for the rest */
+.btn-ghost, .save-settings-btn, .btn-modal-save, .btn-modal-cancel, .add-product-btn, .btn-small, .btn-edit-product { border-radius: 999px; font-family: 'Cairo', sans-serif; font-weight: 700; transition: background-color .2s, color .2s, border-color .2s; }
+.save-settings-btn, .btn-modal-save, .add-product-btn { background: #CFAA5E; color: var(--ink); border: 1.5px solid #CFAA5E; min-height: 44px; padding: 0 22px; font-size: 15px; }
+.save-settings-btn:hover, .btn-modal-save:hover, .add-product-btn:hover { opacity: 1; background: var(--ink); border-color: var(--ink); color: #F3E3BC; }
+.save-settings-btn.danger, .btn-modal-save.danger { background: #fff; border-color: #8E1F19; color: #8E1F19; }
+.save-settings-btn.danger:hover, .btn-modal-save.danger:hover { background: #8E1F19; border-color: #8E1F19; color: #fff; }
+.btn-ghost, .btn-modal-cancel { background: #fff; border: 1.5px solid rgba(23,18,10,.2); color: var(--ink); min-height: 40px; padding: 0 18px; font-size: 14px; justify-content: center; }
+.btn-ghost:hover, .btn-modal-cancel:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.disc-row button { border-radius: 999px; background: #fff; border-color: rgba(23,18,10,.2); padding: 7px 16px; }
+.setting-input { border-radius: 14px; }
+
+/* offer rows: name and price on top, buttons under them, inside the card */
+.disc-row.offer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.disc-row.offer-row .disc-used { flex: 1 1 100%; order: 2; white-space: normal; }
+.disc-row.offer-row button { order: 3; }
+.offer-row code { flex: 1; font-family: inherit; font-size: 15px; letter-spacing: 0; text-align: start; }
+.disc-row.offer-row b { direction: rtl; }
+.offer-add { grid-template-columns: 1fr 1fr; } .offer-add #offerCat, .offer-add #offerAddBtn { grid-column: 1 / -1; }
+.icon-action, .action-btn { border-radius: 999px; background: #fff; border: 1.5px solid rgba(23,18,10,.16); color: var(--ink); font-family: 'Cairo', sans-serif; font-weight: 700; transition: background-color .2s, color .2s, border-color .2s; }
+.icon-action:hover:not(:disabled), .action-btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.action-btn.danger { color: #8E1F19; } .action-btn.danger:hover { background: #8E1F19; border-color: #8E1F19; color: #fff; }
 </style>
 </head>
 <body>
 
 <!-- LOGIN -->
 <div class="login-page" id="loginPage">
+  <div class="login-photo" aria-hidden="true"><img src="images/hero/collections-1600.webp" alt=""></div>
   <form class="login-card" id="loginForm" autocomplete="on">
-    <div class="login-logo">
-      <img src="images/brand/logo.jpg" alt="">
-      <h2>YOURS</h2>
-      <p>لوحة التحكم</p>
+    <div class="login-logo"><b>YOURS</b><span>BEAUTY TREATMENT</span></div>
+    <h1>لوحة التحكم</h1>
+    <label for="loginEmail">اسم المستخدم أو الإيميل</label>
+    <input type="text" class="login-input" id="loginEmail" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="loginPass">كلمة المرور</label>
+    <div class="login-pass">
+      <input type="password" class="login-input" id="loginPass" autocomplete="current-password" required>
+      <button type="button" id="passToggle" aria-pressed="false">إظهار</button>
     </div>
-    <div class="login-field"><input type="text" class="login-input" id="loginEmail" placeholder="اسم المستخدم" autocomplete="username" required></div>
-    <div class="login-field"><input type="password" class="login-input" id="loginPass" placeholder="كلمة المرور" autocomplete="current-password" required></div>
+    <p class="login-error" id="loginError" role="alert"></p>
     <button class="login-btn" type="submit" id="loginBtn">دخول</button>
-    <p class="login-error" id="loginError">اسم المستخدم أو كلمة المرور غلط</p>
   </form>
 </div>
 
@@ -1756,6 +1821,6 @@
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
 <script src="assets/yours-data.js?v=17"></script>
-<script src="assets/admin.js?v=16"></script>
+<script src="assets/admin.js?v=17"></script>
 </body>
 </html>
